@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DUET-VLA: Two Motion Codebooks, One Whole-Body Humanoid VLA</title>
+<meta name="description" content="DUET-VLA trains a whole-body humanoid vision-language-action model with two discrete motion codebooks, so that human video, human-humanoid motion pairs and humanoid demonstrations each supervise what they can.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="DUET-VLA: Two Motion Codebooks, One Whole-Body Humanoid VLA">
+<meta property="og:description" content="Two discrete motion codebooks turn human video, human-humanoid motion pairs and humanoid demonstrations into training targets for one whole-body VLA.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="static/images/method_overview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<!-- DRAFT BANNER: delete this block before the page goes public. -->
+<div class="draft" role="note">
+  <strong>Draft for internal review.</strong>
+  Title, author list, links and the summary text are placeholders to be confirmed.
+</div>
+
+<header class="hero wrap">
+  <p class="eyebrow">Whole-body humanoid vision-language-action learning</p>
+  <h1><span class="wordmark">DUET-VLA</span>Two Motion Codebooks, One Whole-Body Humanoid VLA</h1>
+  <p class="authors">
+    <span>Hyunjin Cho</span>
+    <span>Kangmin Kim</span>
+    <span>Kyoobin Lee</span>
+  </p>
+  <p class="affil">Gwangju Institute of Science and Technology (GIST)</p>
+  <nav class="links" aria-label="Paper resources">
+    <span class="btn is-off" aria-disabled="true">Paper <small>soon</small></span>
+    <span class="btn is-off" aria-disabled="true">Code <small>soon</small></span>
+    <a class="btn" href="#results">Results</a>
+    <a class="btn" href="#limits">Limits</a>
+    <a class="btn" href="#bibtex">BibTeX</a>
+  </nav>
+  <p class="lede">
+    Human video has images but no robot actions. Motion capture has paired human and humanoid motion but no images.
+    Humanoid demonstrations have everything and are scarce. DUET-VLA gives each source the supervision it can carry,
+    through <span class="t-vis">a Visual</span> and <span class="t-kin">a Kinematic</span> motion codebook whose codes
+    the policy predicts during training only.
+  </p>
+</header>
+
+<section class="wrap" aria-label="Closed-loop rollouts on the seven tasks">
+  <div class="tiles">
+    <figure class="tile">
+      <video muted loop playsinline preload="none" poster="static/images/posters/hero_football.jpg" src="static/videos/hero/football.mp4" aria-label="Rollout on Football"></video>
+      <figcaption><b>Football<sup>‡</sup></b><span>“Kick the football into the goal.”</span></figcaption>
+    </figure>
+    <figure class="tile">
+      <video muted loop playsinline preload="none" poster="static/images/posters/hero_doubledesk.jpg" src="static/videos/hero/doubledesk.mp4" aria-label="Rollout on DoubleDesk"></video>
+      <figcaption><b>DoubleDesk</b><span>“Put the hammer from the right table into the basket on the left table.”</span></figcaption>
+    </figure>
+    <figure class="tile">
+      <video muted loop playsinline preload="none" poster="static/images/posters/hero_ppbox.jpg" src="static/videos/hero/ppbox.mp4" aria-label="Rollout on P&amp;PBox with the corrected instruction"></video>
+      <figcaption><b>P&amp;PBox<sup>†</sup></b><span>“Move the box from the table onto the shelf.”</span></figcaption>
+    </figure>
+    <figure class="tile">
+      <video muted loop playsinline preload="none" poster="static/images/posters/hero_opendoor.jpg" src="static/videos/hero/opendoor.mp4" aria-label="Rollout on OpenDoor"></video>
+      <figcaption><b>OpenDoor</b><span>“Open the door.”</span></figcaption>
+    </figure>
+    <figure class="tile">
+      <video muted loop playsinline preload="none" poster="static/images/posters/hero_sitsofa.jpg" src="static/videos/hero/sitsofa.mp4" aria-label="Rollout on SitSofa"></video>
+      <figcaption><b>SitSofa</b><span>“Sit on the sofa.”</span></figcaption>
+    </figure>
+    <figure class="tile">
+      <video muted loop playsinline preload="none" poster="static/images/posters/hero_boxing.jpg" src="static/videos/hero/boxing.mp4" aria-label="Rollout on Boxing"></video>
+      <figcaption><b>Boxing</b><span>“Strike the green markers on the punching bag.”</span></figcaption>
+    </figure>
+    <figure class="tile">
+      <video muted loop playsinline preload="none" poster="static/images/posters/hero_visnavi.jpg" src="static/videos/hero/visnavi.mp4" aria-label="Rollout on VisNavi"></video>
+      <figcaption><b>VisNavi</b><span>“Avoid obstacles and move to the yellow marked area.”</span></figcaption>
+    </figure>
+    <div class="tile tile-note">
+      <p><b>7 tasks, one policy.</b> Closed-loop rollouts of Ours-J on HumanoidArena, seen from the robot’s front
+      camera: the image the policy sees. Real time.</p>
+      <p>One recorded success per task, fixed by rule: the success of median length.</p>
+    </div>
+  </div>
+  <p class="fine">
+    <sup>†</sup> P&amp;PBox run with the corrected instruction; not the official protocol (see
+    <a href="#ppbox">the instruction case</a>).
+    <sup>‡</sup> Football: our server sends the training sentence; the released server says “soccer ball”.
+  </p>
+</section>
+
+<section class="wrap prose" id="summary">
+  <h2>Summary</h2>
+  <p>
+    Training a whole-body humanoid vision-language-action (VLA) model has to combine sources that do not share the same
+    information. Egocentric human video shows scenes and body pose but has no robot actions. Retargeted motion capture
+    gives a human motion and its humanoid counterpart, without any image. Humanoid demonstrations have images and
+    whole-body actions, and there are few of them.
+  </p>
+  <p>
+    DUET-VLA uses two discrete motion codebooks so that each source supervises what it can. The
+    <b class="t-vis">Visual Motion Codebook</b> summarises what changes in the egocentric view between two frames,
+    together with the motion chunk. The <b class="t-kin">Kinematic Motion Codebook</b> summarises how the whole body
+    moves from joints alone, with one encoder for the human and one for the humanoid, aligned on paired motion capture.
+    A π0.5 vision-language model is trained to predict both token sets through a small readout, on human and on robot
+    rows, while a flow-matching action expert learns whole-body action chunks from robot rows.
+  </p>
+  <p>
+    The predicted codes are not fed to the action expert. At test time only the π0.5 action path runs, so the method
+    adds nothing to inference.
+  </p>
+  <ul class="stats" aria-label="Headline measurements">
+    <li><b>43.1&nbsp;%</b><span>of slots get the same level-1 Kinematic code for a held-out human–humanoid motion pair; 0.87&nbsp;% for shuffled pairs</span></li>
+    <li><b>90.0&nbsp;%</b><span>average closed-loop success of Ours-J on the four HSI tasks of HumanoidArena (240 episodes)</span></li>
+    <li><b>0</b><span>extra parameters or steps at test time; the code readout exists in training only</span></li>
+  </ul>
+  <p class="callout">
+    What these numbers do not show: we have not run a π0.5 of our own on HumanoidArena and there is no ablation, so the
+    closed-loop results do not isolate the effect of the code targets. <a href="#limits">Limits are listed below.</a>
+  </p>
+</section>
+
+<section class="wrap" id="method">
+  <div class="prose">
+    <h2>Method</h2>
+    <p>
+      Two tokenizers are trained first and then frozen. They turn every training window into 8 slots × 2 residual-VQ
+      levels of 256 codes. The VLA is then trained to predict those codes next to its actions.
+    </p>
+  </div>
+  <figure class="fig">
+    <a href="static/images/method_overview.png" target="_blank" rel="noopener">
+      <img src="static/images/method_overview.png" width="2400" height="1418" loading="lazy"
+           alt="Overview diagram. Left: the data sources. Top: the Visual Motion Tokenizer. Middle: the whole-body VLA with a code readout that is used in training only. Bottom: the Kinematic Motion Tokenizer with a human and a humanoid encoder.">
+    </a>
+    <figcaption>
+      <b>Overview.</b> (a) Human egocentric video, humanoid demonstrations and human–G1 motion-capture pairs; the dots
+      mark which part trains on each dataset. (b) The Visual Motion Tokenizer predicts the features of the future frame
+      from a frame pair and a motion chunk (frozen DINOv2 encoder). (d) The Kinematic Motion Tokenizer reads joints
+      only and has one encoder per embodiment. (c) A π0.5 VLM predicts both token sets through one small readout
+      (dashed: training only), while the action expert predicts 20-step, 40-D whole-body chunks for the SONIC
+      controller. Stick figures and token grids are schematic. The motion pair in (a) is drawn from BONES-SEED data
+      (Motion Data by Bones Studio).
+    </figcaption>
+  </figure>
+
+  <div class="cols3">
+    <article class="card card-vis">
+      <h3>Visual Motion Codebook</h3>
+      <p class="tag">what changes in the view</p>
+      <p>Encodes a frame pair and the motion chunk between the frames. It is trained on human egocentric video
+      (EgoStandard, Ego-Exo4D) and on humanoid demonstrations (SIMPLE, HumanoidArena, GRAIL).</p>
+    </article>
+    <article class="card card-kin">
+      <h3>Kinematic Motion Codebook</h3>
+      <p class="tag">how the whole body moves</p>
+      <p>Encodes joints only, with no image. A human encoder and a humanoid encoder are aligned by the paired motion
+      capture of BONES-SEED. Every Kinematic target of the VLA comes from a single encoder.</p>
+    </article>
+    <article class="card">
+      <h3>Codes as training targets</h3>
+      <p class="tag">nothing added at test time</p>
+      <p>The VLM predicts both token sets through 8 slot queries, one cross-attention and 4 linear heads: 1.06&nbsp;M of
+      3.35&nbsp;B parameters. Human rows train the codes only; robot rows also train the actions.</p>
+    </article>
+  </div>
+
+  <details class="more">
+    <summary>Training recipe and the two variants, Ours-J and Ours-C</summary>
+    <figure class="fig">
+      <a href="static/images/training_recipe.png" target="_blank" rel="noopener">
+        <img src="static/images/training_recipe.png" width="2400" height="1051" loading="lazy"
+             alt="Diagram of the two training stages for the two variants, and a bar chart of the rows that enter the action loss.">
+      </a>
+      <figcaption>
+        <b>Two stages, two variants.</b> Stage 1 trains for 40k steps on batches of 32 rows: 50&nbsp;% HumanoidArena,
+        25&nbsp;% EgoStandard, 25&nbsp;% Ego-Exo4D. Stage 2 trains for 80k steps on HumanoidArena rows only. Both code
+        losses (Visual, weight 0.1; Kinematic, weight 0.05) stay on in both stages. <b>Ours-J</b> also trains the
+        action expert in stage 1 and carries all weights into stage 2. <b>Ours-C</b> trains codes only in stage 1 and
+        restarts the action expert from the π0.5 base weights in stage 2. One training run per variant (seed 42).
+      </figcaption>
+    </figure>
+  </details>
+</section>
+
+<section class="wrap" id="evidence">
+  <div class="prose">
+    <h2>Does pairing align human and humanoid motion?</h2>
+    <p>
+      Yes for paired motion, and only there. On held-out motion-capture pairs, the human encoder and the humanoid
+      encoder choose the same level-1 code far more often than for shuffled pairs or for a tokenizer trained without
+      pairing. A probe can still read the embodiment from a token, so the token space is not “shared” in a stronger
+      sense.
+    </p>
+  </div>
+  <ul class="stats stats4" aria-label="Pairing measurements">
+    <li><b>43.1&nbsp;%</b><span>same level-1 code, held-out mocap pair</span></li>
+    <li><b>0.87&nbsp;%</b><span>same code, pairs shuffled (control)</span></li>
+    <li><b>83.2&nbsp;%</b><span>paired window retrieved among 1,024; 0.05&nbsp;% without pairing</span></li>
+    <li class="is-limit"><b>71–97&nbsp;%</b><span>accuracy of a probe that reads the embodiment from a token (chance 50&nbsp;%)</span></li>
+  </ul>
+  <figure class="fig">
+    <a href="static/images/pairing_evidence.png" target="_blank" rel="noopener">
+      <img src="static/images/pairing_evidence.png" width="2100" height="1208" loading="lazy"
+           alt="Six panels. Share of slots with the same code per tokenizer arm, retrieval accuracy, decoding error, unpaired sources near the paired code, embodiment probe accuracy, and two t-SNE maps.">
+    </a>
+    <figcaption>
+      <b>Pairing aligns paired motion in the Kinematic Motion Codebook, and where it stops.</b> (a–c) Held-out
+      BONES-SEED takes, 16,384 moving windows per tokenizer arm, one training seed per arm; D = no pairing, B = the
+      tokenizer used. (d) Unpaired windows of each source land near the paired code of the other embodiment more often
+      than chance. (e) A probe still reads the embodiment from a token. (f) Two separate t-SNE maps, for illustration
+      only: read the printed numbers.
+    </figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>Does the VLM learn to predict the codes?</h2>
+    <p>
+      On training batches, yes. At the end of stage 1 the readout of Ours-J is above a predictor that sees only task
+      and phase by 37.9 and 12.2 points for the two Visual levels and by 26.4 and 5.3 points for the two Kinematic
+      levels. On human rows the Visual-code loss falls below the code-free prior for the same mixture of rows (2.23
+      against 3.29 nats).
+    </p>
+  </div>
+  <figure class="fig">
+    <a href="static/images/code_targets_learning.png" target="_blank" rel="noopener">
+      <img src="static/images/code_targets_learning.png" width="2100" height="1149" loading="lazy"
+           alt="Five panels. Top-1 accuracy of the Visual and Kinematic code readout over training, effective number of codes per source, Visual-code loss on human and robot rows, and the action loss of the two variants.">
+    </a>
+    <figcaption>
+      <b>The VLM predicts both token sets above a code-free prior.</b> Accuracy on training batches; no held-out
+      HumanoidArena episodes exist, so this is not a statement about generalisation. The steps in stage 2 mark each
+      new pass over the robot rows.
+    </figcaption>
+  </figure>
+</section>
+
+<section class="wrap" id="results">
+  <div class="prose">
+    <h2>Closed loop on HumanoidArena</h2>
+    <p>
+      Seven whole-body tasks in simulation, a Unitree G1 driven through the SONIC controller. Each bar is 60
+      episodes: 3 evaluation seeds × 20 randomised scenes, base test mode. Both of our models are one 7-task policy.
+    </p>
+  </div>
+
+  <div class="legend" aria-hidden="true">
+    <span><i class="sw sw-ref"></i>π0.5, reported (not run by us)</span>
+    <span><i class="sw sw-c"></i>Ours-C</span>
+    <span><i class="sw sw-j"></i>Ours-J</span>
+    <span><i class="sw sw-cd"></i><i class="sw sw-jd"></i>† corrected P&amp;PBox instruction</span>
+    <span><i class="sw sw-tick"></i>best other reported baseline, where above π0.5</span>
+  </div>
+  <div class="charts">
+    <div class="chart">
+      <h3>Success per task <small>60 episodes per bar</small></h3>
+      <div class="chart-scroll"><div id="chart-tasks" class="chart-box"></div></div>
+    </div>
+    <div class="chart">
+      <h3>Suite averages</h3>
+      <div id="chart-suites" class="chart-box"></div>
+    </div>
+  </div>
+  <div id="tip" class="tip" role="status" aria-live="polite" hidden></div>
+
+  <div class="notes">
+    <p><b>The π0.5 bars are quoted, not measured by us.</b> They are the numbers the benchmark paper reports for one
+      π0.5 trained on the seven tasks (its Table S8). That model is another π0.5 implementation and, if it used the
+      settings of that paper’s Table S6, saw about twice our action-supervised samples: 6.4&nbsp;M against 3.20&nbsp;M
+      (Ours-J) and 2.56&nbsp;M (Ours-C). A gap between a filled and a hollow bar mixes method, implementation, recipe
+      and evaluation machine.</p>
+    <p><b>Intervals.</b> Whiskers are 95&nbsp;% Wilson intervals over the 60 evaluation episodes. Each model comes
+      from one training run (seed 42), so the intervals do not cover training variance. Suite averages carry no
+      interval here.</p>
+    <p><b>Not the best everywhere.</b> Under the official protocol both of our models score 0 of 60 on P&amp;PBox, and
+      their HOI averages (24.4 and 31.1) are below the reported 38.3. Most of the HSI margin over the reported value
+      comes from VisNavi. A reported Diffusion Policy (DP) is above the reported π0.5 on Football, DoubleDesk, SitSofa
+      and VisNavi.</p>
+  </div>
+
+  <details class="more">
+    <summary>Numbers behind the chart</summary>
+    <div class="table-scroll">
+      <table class="num" id="table-tasks">
+        <caption>Successes out of 60 episodes. π0.5: rate reported in the benchmark paper.</caption>
+        <thead><tr><th scope="col">Task</th><th scope="col">Suite</th><th scope="col">π0.5, reported</th><th scope="col">Ours-C</th><th scope="col">Ours-J</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </details>
+
+  <div class="prose" id="ppbox">
+    <h3>P&amp;PBox: the instruction that reaches the policy</h3>
+    <p>
+      Under the official protocol the evaluator sends the environment id as the task, and the released alias table does
+      not resolve it. The policy therefore receives the id string as its instruction:
+    </p>
+    <p class="code-line"><code>Isaac-Move-PickPlace-Box-G129-Dex3-Wholedoby</code><span>official protocol · Ours-C 0/60 · Ours-J 0/60</span></p>
+    <p class="code-line"><code>Move the box from the table onto the shelf.</code><span>corrected<sup>†</sup> · Ours-C 38/60 · Ours-J 41/60</span></p>
+    <p>
+      The corrected run uses the same evaluator with one alias added in our server, so that the training sentence
+      arrives. It is not the official protocol and is never pooled with it. The benchmark paper reports 75.0 for π0.5
+      on this task; which instruction that run received is not known to us.
+    </p>
+  </div>
+
+  <div class="prose">
+    <h3>How episodes end</h3>
+    <p>
+      One success and one failure of Ours-J per task. The episodes are fixed by rule and never exchanged for a
+      better-looking one: the recorded success of median length, and the first recorded episode with the most frequent
+      failure reason.
+    </p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Task" id="task-tabs"></div>
+  <div class="pair" id="task-panel" role="tabpanel" tabindex="0"></div>
+  <noscript><p class="fine">The task browser needs JavaScript. The clips are in <code>static/videos/rollouts/</code>.</p></noscript>
+</section>
+
+<section class="wrap prose" id="limits">
+  <h2>What these results do not show</h2>
+  <ul class="limits">
+    <li><b>No cause for the closed-loop result.</b> There is no ablation without the code targets, without the human
+      rows or with one codebook only, and no π0.5 of our own on HumanoidArena.</li>
+    <li><b>No claim that two codebooks beat one.</b> No such run exists for this design.</li>
+    <li><b>No “shared” token space.</b> Probes find the embodiment at 71 to 97&nbsp;%. The supported statement is about
+      paired motions.</li>
+    <li><b>No pairing test for the Visual tokenizer.</b> It has no held-out evaluation of human–humanoid alignment.</li>
+    <li><b>No generalisation claim from code accuracy.</b> The readout accuracy is measured on training rows.</li>
+    <li><b>Ours-J against Ours-C is a comparison of two checkpoints.</b> Each comes from a single training run, and the
+      two also differ in action-supervised samples.</li>
+    <li><b>One test mode.</b> Base test mode with the SONIC controller only; no perturbation modes.</li>
+  </ul>
+  <h3>A controlled comparison on GRAIL</h3>
+  <p>
+    On GRAIL, 13 simulated whole-body manipulation tasks, we did train our own π0.5 on the same robot data and
+    evaluated every model on the same scenes and seeds (60 trials per task and condition). There, Ours-J did not exceed
+    the baseline.
+  </p>
+  <div class="table-scroll">
+    <table class="num">
+      <caption>GRAIL, 13 tasks, successes out of 780 trials per condition. One training run per model.</caption>
+      <thead><tr><th scope="col">Model</th><th scope="col">Training scenes</th><th scope="col">Unseen object placements</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">π0.5, our own run</th><td>559 <small>72&nbsp;%</small></td><td>317 <small>41&nbsp;%</small></td></tr>
+        <tr><th scope="row">Ours-J</th><td>452 <small>58&nbsp;%</small></td><td>268 <small>34&nbsp;%</small></td></tr>
+        <tr><th scope="row">Ours-J, code loss off in stage 2</th><td>545 <small>70&nbsp;%</small></td><td>323 <small>41&nbsp;%</small></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    With the code loss kept on in stage 2 the policy was below the baseline; with it switched off in stage 2 it
+    matched the baseline. Whether the same holds on HumanoidArena has not been tested.
+  </p>
+</section>
+
+<section class="wrap prose" id="bibtex">
+  <h2>BibTeX</h2>
+  <div class="bib">
+    <button type="button" id="copy-bib" class="btn btn-small">Copy</button>
+<pre id="bib-text">@misc{duetvla2026,
+  title  = {DUET-VLA: Two Motion Codebooks, One Whole-Body Humanoid VLA},
+  author = {Cho, Hyunjin and Kim, Kangmin and Lee, Kyoobin},
+  year   = {2026},
+  note   = {Preprint in preparation}
+}</pre>
+  </div>
+  <h2>Acknowledgements</h2>
+  <p>
+    Closed-loop evaluation uses HumanoidArena
+    (<a href="https://arxiv.org/abs/2606.17833" rel="noopener">arXiv:2606.17833</a>); the rollout videos show that
+    benchmark’s simulation assets. Motion Data by Bones Studio (<a href="https://bones.studio/" rel="noopener">bones.studio</a>).
+    The policy builds on π0.5.
+  </p>
+</section>
+
+<footer class="wrap foot">
+  <p>Results as of 2026-11-27 (HumanoidArena) and 2026-12-05 (GRAIL).</p>
+</footer>
+
+<script src="static/js/main.js" defer></script>
+</body>
+</html>

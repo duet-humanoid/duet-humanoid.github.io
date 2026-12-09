@@ -9,11 +9,11 @@
 <meta property="og:title" content="DUET-VLA: Two Motion Codebooks, One Whole-Body Humanoid VLA">
 <meta property="og:description" content="Two discrete motion codebooks turn human video, human-humanoid motion pairs and humanoid demonstrations into training targets for one whole-body VLA.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="static/images/method_overview.png">
+<meta property="og:image" content="static/images/method_merged.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="static/css/style.css?v=20261209h">
+<link rel="stylesheet" href="static/css/style.css?v=20261209i">
 </head>
 <body>
 
@@ -206,22 +206,31 @@
     <h2>Method</h2>
     <p>
       Two tokenizers are trained first and then frozen. They turn every training window into 8 slots × 2 residual-VQ
-      levels of 256 codes. The VLA is then trained to predict those codes next to its actions.
+      levels of 256 codes. The VLA is then trained in two stages: first to predict those codes next to its actions,
+      then on the actions alone.
     </p>
   </div>
   <figure class="fig">
-    <a href="static/images/method_overview.png" target="_blank" rel="noopener">
-      <img src="static/images/method_overview.png" width="2400" height="1418" loading="lazy"
-           alt="Overview diagram. Left: the data sources. Top: the Visual Motion Tokenizer. Middle: the whole-body VLA with a code readout that is used in training only. Bottom: the Kinematic Motion Tokenizer with a human and a humanoid encoder.">
+    <a href="static/images/method_merged.png" target="_blank" rel="noopener">
+      <img src="static/images/method_merged.png" width="2400" height="1418" loading="lazy"
+           alt="Overview diagram with five panels. Left: the data sources. Top: the Visual Motion Tokenizer. Middle left: stage 1, where a human video clip and a humanoid demonstration enter the vision-language model, which predicts Visual and Kinematic codes through a readout used in training only, and the action expert learns action chunks. Middle right: stage 2, where humanoid demonstrations alone train the same model on actions only. Bottom: the Kinematic Motion Tokenizer with a human and a humanoid encoder.">
     </a>
     <figcaption>
       <b>Overview.</b> (a) Human egocentric video, humanoid demonstrations and human–G1 motion-capture pairs; the dots
       mark which part trains on each dataset. (b) The Visual Motion Tokenizer predicts the features of the future frame
-      from a frame pair and a motion chunk (frozen DINOv2 encoder). (d) The Kinematic Motion Tokenizer reads joints
-      only and has one encoder per embodiment. (c) A π0.5 VLM predicts both token sets through one small readout
-      (dashed: training only), while the action expert predicts 20-step, 40-D whole-body chunks for the SONIC
-      controller. Stick figures and token grids are schematic. The motion pair in (a) is drawn from BONES-SEED data
-      (Motion Data by Bones Studio).
+      from a frame pair and a motion chunk (frozen DINOv2 encoder). (e) The Kinematic Motion Tokenizer reads joints only
+      and has one encoder per embodiment. Both tokenizers are trained first and then frozen.
+      (c) <b>Stage 1</b> (40k steps; batches of 32 rows: 25&nbsp;% EgoStandard, 25&nbsp;% Ego-Exo4D, 50&nbsp;% humanoid
+      demonstrations): a π0.5 VLM predicts both token sets through one small readout (dashed: training only; Visual
+      weight 0.1, Kinematic weight 0.05) on every row, and the action expert learns 20-step, 40-D whole-body chunks for
+      the SONIC controller on the robot rows. (d) <b>Stage 2</b> (80k steps; humanoid demonstrations only) continues
+      from all stage-1 weights and trains the actions alone; the readout is kept but neither trained nor used.
+      Rows that enter the action loss: 3.20&nbsp;M (0.64&nbsp;M + 2.56&nbsp;M), against 3.84&nbsp;M for our own π0.5 on
+      GRAIL and 6.40&nbsp;M for the π0.5 of the benchmark paper. One training run (seed 42). This is the recipe of
+      <b>Ours</b> in the GRAIL results; the HumanoidArena results below come from two earlier variants that kept both
+      code losses on in stage 2: <b>Ours-J</b>, otherwise as drawn here, and <b>Ours-C</b>, which trained codes only in
+      stage 1 and restarted the action expert from the π0.5 base weights in stage 2. Stick figures and token grids are
+      schematic. The motion pair in (a) is drawn from BONES-SEED data (Motion Data by Bones Studio).
     </figcaption>
   </figure>
 
@@ -246,28 +255,6 @@
       stage 2 trains the actions alone.</p>
     </article>
   </div>
-
-  <details class="more">
-    <summary>Training recipe: two stages</summary>
-    <figure class="fig">
-      <a href="static/images/training_stages.png?v=4" target="_blank" rel="noopener">
-        <img src="static/images/training_stages.png?v=4" width="2400" height="869" loading="lazy"
-             alt="Two stacked panels with the same model. (a) Stage 1: a human video clip and a humanoid demonstration enter the vision-language model, which is trained to predict Visual codes and Kinematic codes on every row and, through the action expert, action chunks on the robot rows. (b) Stage 2, one row: humanoid demonstrations only enter the same model, and only the action chunks are trained; the code readout is kept without a loss. An arrow carries the weights from stage 1 to stage 2.">
-      </a>
-      <figcaption>
-        <b>Two stages.</b> (a) Stage 1 (40k steps; batches of 32 rows: 25&nbsp;% EgoStandard, 25&nbsp;% Ego-Exo4D,
-        50&nbsp;% humanoid demonstrations) trains both code targets on every row (Visual, weight 0.1; Kinematic, weight
-        0.05) and the action chunks on the robot rows. (b) Stage 2 (80k steps; humanoid demonstrations only) continues
-        from all stage-1 weights and trains the actions alone: the code losses are off, and the readout is kept but
-        neither trained nor used. Rows that enter the action loss: 3.20&nbsp;M (0.64&nbsp;M + 2.56&nbsp;M), against
-        3.84&nbsp;M for our own π0.5 on GRAIL and 6.40&nbsp;M for the π0.5 of the benchmark paper. One training run
-        (seed 42). This is the recipe of <b>Ours</b> in the GRAIL results. The HumanoidArena results below come from two
-        earlier variants that kept both code losses on in stage 2: <b>Ours-J</b>, otherwise as drawn here, and
-        <b>Ours-C</b>, which trained codes only in stage 1 and restarted the action expert from the π0.5 base weights in
-        stage 2.
-      </figcaption>
-    </figure>
-  </details>
 </section>
 
 <section class="wrap" id="evidence">
@@ -329,7 +316,7 @@
       Seven whole-body tasks in simulation, a Unitree G1 driven through the SONIC controller. Each bar is 60
       episodes: 3 evaluation seeds × 20 randomised scenes, base test mode. Both of our models are one 7-task policy.
       Ours-J and Ours-C are two earlier variants of the recipe that kept the code losses on in stage 2 (see the
-      <a href="#method">training recipe</a>).
+      <a href="#method">method figure</a>).
     </p>
   </div>
 
@@ -467,6 +454,6 @@
   <p>Results as of 2026-11-27 (HumanoidArena) and 2026-12-05 (GRAIL).</p>
 </footer>
 
-<script src="static/js/main.js?v=20261209h" defer></script>
+<script src="static/js/main.js?v=20261209i" defer></script>
 </body>
 </html>

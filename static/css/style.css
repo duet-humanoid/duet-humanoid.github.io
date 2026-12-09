@@ -18,6 +18,7 @@
   --ours-j: #4a3f9f;
   --ours-j-light: #aea9d4;
   --ref: #9aa5b1;
+  --base: #7b8794;
   --good: #2f8f5b;
   --bad: #c0392b;
   --wrap: 1080px;
@@ -123,6 +124,7 @@ h1 { font-size: clamp(1.5rem, 3.4vw, 2.3rem); font-weight: 600; color: var(--sub
 .sw-ref { background: #fff; border: 1.5px solid var(--ref); }
 .sw-c { background: var(--ours-c); }
 .sw-j { background: var(--ours-j); }
+.sw-base { background: var(--base); }
 .sw-cd { background: var(--ours-c-light); border: 1.5px solid var(--ours-c); margin-right: -3px; }
 .sw-jd { background: var(--ours-j-light); border: 1.5px solid var(--ours-j); }
 .sw-tick { width: 16px; height: 2px; border-radius: 0; background: var(--sub); }
@@ -132,6 +134,8 @@ h1 { font-size: clamp(1.5rem, 3.4vw, 2.3rem); font-weight: 600; color: var(--sub
 .chart-scroll { overflow-x: auto; }
 .chart-box svg { width: 100%; height: auto; font-family: inherit; }
 #chart-tasks svg { min-width: 700px; }
+.chart-grail { max-width: 780px; }
+.chart-grail svg { min-width: 700px; }
 .chart-box .hit { cursor: default; }
 .chart-box .hit:hover, .chart-box .hit:focus { opacity: 0.82; outline: none; }
 .tip { position: fixed; z-index: 10; pointer-events: none; background: var(--ink); color: #fff; font-size: 0.85rem; line-height: 1.35; padding: 6px 10px; border-radius: 6px; max-width: 260px; }

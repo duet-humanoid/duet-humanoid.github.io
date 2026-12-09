@@ -55,7 +55,20 @@
       no: { file: "visnavi_failure", reason: "fall", note: "seed 0, scene 8 · 13.2 s" } }
   ];
 
-  var COL = { ink: "#1f2933", sub: "#4a5562", muted: "#5b6776", line: "#e3e7ec", ref: "#9aa5b1",
+  // GRAIL, seven of the 13 tasks (the tiles under the HumanoidArena tiles). Successes out of 60 trials on
+  // [training scenes, unseen object placements]. base = our own π0.5 (120k steps); ours = Ours-J with the code
+  // loss switched off in stage 2 (80k steps), the model the page calls "Ours" in this block.
+  var GRAIL = [
+    { label: ["Kick"], base: [55, 37], ours: [58, 45] },
+    { label: ["Crate to", "table"], base: [41, 11], ours: [30, 15] },
+    { label: ["Under table", "retrieve"], base: [40, 20], ours: [41, 18] },
+    { label: ["Pickup", "ground"], base: [29, 13], ours: [30, 15] },
+    { label: ["Pickup", "table"], base: [50, 37], ours: [51, 37] },
+    { label: ["Manip", "ground"], base: [59, 50], ours: [59, 49] },
+    { label: ["Manip", "table"], base: [59, 42], ours: [55, 48] }
+  ];
+
+  var COL = { ink: "#1f2933", sub: "#4a5562", muted: "#5b6776", line: "#e3e7ec", ref: "#9aa5b1", base: "#7b8794",
               c: "#c4609a", cl: "#e4b7d2", j: "#4a3f9f", jl: "#aea9d4" };
 
   // ---------------------------------------------------------------- helpers
@@ -222,6 +235,33 @@
     box.appendChild(f.svg);
   }
 
+  // ---------------------------------------------------------------- GRAIL chart (one panel per condition)
+  function drawGrail(box, k, cond) {
+    var W = 820, H = 372, m = { l: 50, r: 10, t: 48, b: 66 };
+    var f = frame(W, H, m);
+    var gw = 88, bw = 28, gap = 4, pad = (gw - 2 * bw - gap) / 2, shift = 38;
+    var groups = GRAIL.map(function (t) { return { label: t.label, n: N, base: t.base[k], ours: t.ours[k] }; });
+    var sum = { label: ["These 7 tasks"], n: N * GRAIL.length, base: 0, ours: 0, sum: true };
+    GRAIL.forEach(function (t) { sum.base += t.base[k]; sum.ours += t.ours[k]; });
+    groups.push(sum);
+    groups.forEach(function (g, i) {
+      var gx = m.l + 6 + i * gw + (g.sum ? shift : 0), x0 = gx + pad;
+      [["base", x0, "π0.5, our own run", COL.base, { fill: COL.sub }], ["ours", x0 + bw + gap, "Ours", COL.j, { bold: true }]].forEach(function (q) {
+        var n = g[q[0]], v = pct(n, g.n), ci = wilson(n, g.n);
+        var r = bar(f, q[1], bw, v, q[3]);
+        whisker(f, q[1] + bw / 2, ci[0], ci[1]);
+        label(f, q[1] + bw / 2, f.y(ci[1]) - 6, fmt(v, 0), q[4]);
+        hit(r, q[2] + " · " + g.label.join(" ") + ", " + cond + ": " + n + " of " + g.n + " = " + fmt(v) +
+               " % (95 % interval " + fmt(ci[0]) + " to " + fmt(ci[1]) + ")");
+      });
+      g.label.forEach(function (line, j) { label(f, gx + gw / 2, f.y0 + 22 + 17 * j, line, { size: 14, fill: COL.sub }); });
+      if (g.sum) bracket(f, gx + pad - 4, gx + gw - pad + 4, 20, g.n + " trials", true);
+    });
+    f.svg.setAttribute("aria-label", "Bar chart of success rate on seven GRAIL tasks, " + cond +
+      ", for our own π0.5 and Ours. The numbers are in the table below the charts.");
+    box.appendChild(f.svg);
+  }
+
   // ---------------------------------------------------------------- table
   function fillTable(table) {
     var body = table.tBodies[0];
@@ -328,6 +368,9 @@
   if (a) drawTasks(a);
   if (b) drawSuites(b);
   if (t) fillTable(t);
+  var ga = document.getElementById("chart-grail-a"), gb = document.getElementById("chart-grail-b");
+  if (ga) drawGrail(ga, 0, "training scenes");
+  if (gb) drawGrail(gb, 1, "unseen object placements");
   buildTabs();
   bindCopy();
   window.addEventListener("scroll", hideTip, { passive: true });

@@ -235,31 +235,66 @@
     box.appendChild(f.svg);
   }
 
-  // ---------------------------------------------------------------- GRAIL chart (one panel per condition)
+  // ---------------------------------------------------------------- GRAIL chart (one card per condition)
   function drawGrail(box, k, cond) {
-    var W = 820, H = 372, m = { l: 50, r: 10, t: 48, b: 66 };
-    var f = frame(W, H, m);
+    var W = 820, H = 392, m = { l: 62, r: 12, t: 42, b: 64 };
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "group" });
+    var ph = H - m.t - m.b;
+    function y(v) { return m.t + ph * (1 - v / 100); }
+    var y0 = y(0), f = { svg: svg, y: y, y0: y0 };
+    [0, 20, 40, 60, 80, 100].forEach(function (v) {
+      svg.appendChild(el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v === 0 ? COL.sub : COL.line, "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: m.l - 8, y: y(v) + 4.5, "text-anchor": "end", "font-size": 13, fill: COL.muted }, v + "%"));
+    });
+    svg.appendChild(el("text", { x: 14, y: m.t + ph / 2, "text-anchor": "middle", "font-size": 13, fill: COL.sub,
+                                 transform: "rotate(-90 14 " + (m.t + ph / 2) + ")" }, "Success rate"));
+    function rbar(x, w, v, fill) {   // rounded at the data end, square on the baseline
+      var top = y(v), r = Math.max(0, Math.min(4, y0 - top));
+      var p = el("path", { fill: fill, d: "M" + x + " " + y0 + " V" + (top + r) + " Q" + x + " " + top + " " + (x + r) + " " + top +
+        " H" + (x + w - r) + " Q" + (x + w) + " " + top + " " + (x + w) + " " + (top + r) + " V" + y0 + " Z" });
+      svg.appendChild(p);
+      return p;
+    }
+    function tick(xc, lo, hi) {
+      svg.appendChild(el("line", { x1: xc, x2: xc, y1: y(hi), y2: y(lo), stroke: COL.ink, "stroke-width": 1.3 }));
+    }
+    function delta(d, digits) {
+      var a = Math.abs(d).toFixed(digits);
+      return (Number(a) === 0 ? "±" : d > 0 ? "+" : "−") + a;
+    }
     var gw = 88, bw = 28, gap = 4, pad = (gw - 2 * bw - gap) / 2, shift = 38;
     var groups = GRAIL.map(function (t) { return { label: t.label, n: N, base: t.base[k], ours: t.ours[k] }; });
-    var sum = { label: ["These 7 tasks"], n: N * GRAIL.length, base: 0, ours: 0, sum: true };
+    var sum = { label: ["7-task", "average"], n: N * GRAIL.length, base: 0, ours: 0, sum: true };
     GRAIL.forEach(function (t) { sum.base += t.base[k]; sum.ours += t.ours[k]; });
     groups.push(sum);
     groups.forEach(function (g, i) {
-      var gx = m.l + 6 + i * gw + (g.sum ? shift : 0), x0 = gx + pad;
-      [["base", x0, "π0.5, our own run", COL.base, { fill: COL.sub }], ["ours", x0 + bw + gap, "Ours", COL.j, { bold: true }]].forEach(function (q) {
-        var n = g[q[0]], v = pct(n, g.n), ci = wilson(n, g.n);
-        var r = bar(f, q[1], bw, v, q[3]);
-        whisker(f, q[1] + bw / 2, ci[0], ci[1]);
-        label(f, q[1] + bw / 2, f.y(ci[1]) - 6, fmt(v, 0), q[4]);
-        hit(r, q[2] + " · " + g.label.join(" ") + ", " + cond + ": " + n + " of " + g.n + " = " + fmt(v) +
-               " % (95 % interval " + fmt(ci[0]) + " to " + fmt(ci[1]) + ")");
+      var gx = m.l + 6 + i * gw + (g.sum ? shift : 0), xb = gx + pad, xo = xb + bw + gap;
+      var vb = pct(g.base, g.n), vo = pct(g.ours, g.n), cb = wilson(g.base, g.n), co = wilson(g.ours, g.n);
+      var name = g.label.join(" ");
+      [[xb, g.base, vb, cb, "π0.5, our own run", COL.base], [xo, g.ours, vo, co, "Ours", COL.j]].forEach(function (q) {
+        var r = rbar(q[0], bw, q[2], q[5]);
+        tick(q[0] + bw / 2, q[3][0], q[3][1]);
+        hit(r, q[4] + " · " + name + ", " + cond + ": " + q[1] + " of " + g.n + " = " + fmt(q[2]) +
+               " % (95 % interval " + fmt(q[3][0]) + " to " + fmt(q[3][1]) + ")");
       });
-      g.label.forEach(function (line, j) { label(f, gx + gw / 2, f.y0 + 22 + 17 * j, line, { size: 14, fill: COL.sub }); });
-      if (g.sum) bracket(f, gx + pad - 4, gx + gw - pad + 4, 20, g.n + " trials", true);
+      var top = Math.min(y(cb[1]), y(co[1]));
+      if (g.sum) {   // the level of Ours as a dashed line, and the step from the baseline to it
+        svg.appendChild(el("line", { x1: gx + pad - 12, x2: gx + gw - pad + 12, y1: y(vo), y2: y(vo), stroke: COL.j,
+                                     "stroke-width": 1.5, "stroke-dasharray": "5 4" }));
+        var ax = xb + bw / 2 - 8, dy = y(vo) - y(vb), dir = dy < 0 ? -1 : 1;
+        if (Math.abs(dy) >= 10) {
+          svg.appendChild(el("line", { x1: ax, x2: ax, y1: y(vb), y2: y(vo) - dir * 5, stroke: COL.ink, "stroke-width": 1.5, "stroke-dasharray": "3 3" }));
+          svg.appendChild(el("path", { d: "M" + (ax - 4.5) + " " + (y(vo) - dir * 6) + " L" + ax + " " + y(vo) + " L" + (ax + 4.5) + " " + (y(vo) - dir * 6) + " Z", fill: COL.ink }));
+        }
+        label(f, gx + gw / 2, top - 9, delta(vo - vb, 1) + " pt", { bold: true, size: 14.5 });
+      } else {
+        label(f, gx + gw / 2, top - 8, delta(vo - vb, 0), { size: 13, fill: COL.sub });
+      }
+      g.label.forEach(function (line, j) { label(f, gx + gw / 2, y0 + 22 + 17 * j, line, { size: 14, fill: COL.sub, bold: !!g.sum }); });
     });
-    f.svg.setAttribute("aria-label", "Bar chart of success rate on seven GRAIL tasks, " + cond +
-      ", for our own π0.5 and Ours. The numbers are in the table below the charts.");
-    box.appendChild(f.svg);
+    svg.setAttribute("aria-label", "Bar chart of success rate on seven GRAIL tasks and their average, " + cond +
+      ", for our own π0.5 and Ours. The numbers are in the table above the charts.");
+    box.appendChild(svg);
   }
 
   // ---------------------------------------------------------------- table

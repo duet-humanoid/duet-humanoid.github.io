@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="static/css/style.css?v=20261209f">
+<link rel="stylesheet" href="static/css/style.css?v=20261209g">
 </head>
 <body>
 
@@ -250,21 +250,21 @@
   <details class="more">
     <summary>Training recipe: two stages</summary>
     <figure class="fig">
-      <a href="static/images/training_stages.png" target="_blank" rel="noopener">
-        <img src="static/images/training_stages.png" width="2400" height="890" loading="lazy"
-             alt="Two panels showing the same model in stage 1 and in stage 2. Stage 1 takes human video and humanoid demonstrations and is trained to output Visual motion codes, Kinematic motion codes and action chunks. Stage 2 takes humanoid demonstrations only and is trained on action chunks alone; the code outputs are off. An arrow carries all weights from stage 1 to stage 2.">
+      <a href="static/images/training_stages.png?v=3" target="_blank" rel="noopener">
+        <img src="static/images/training_stages.png?v=3" width="2400" height="1003" loading="lazy"
+             alt="Two stacked panels with the same model. (a) Stage 1: a human video clip and a humanoid demonstration enter the vision-language model, which is trained to predict Visual codes and Kinematic codes on every row and, through the action expert, action chunks on the robot rows. (b) Stage 2: humanoid demonstrations only; the code outputs are off and only the action chunks are trained. An arrow carries the weights from stage 1 to stage 2.">
       </a>
       <figcaption>
-        <b>Two stages.</b> The same model is drawn once per stage, with example inputs below it and the outputs it is
-        trained on above it. <b>Stage 1</b> (40k steps; batches of 32 rows: 25&nbsp;% EgoStandard, 25&nbsp;% Ego-Exo4D,
+        <b>Two stages.</b> (a) Stage 1 (40k steps; batches of 32 rows: 25&nbsp;% EgoStandard, 25&nbsp;% Ego-Exo4D,
         50&nbsp;% humanoid demonstrations) trains both code targets on every row (Visual, weight 0.1; Kinematic, weight
-        0.05) and the action chunks on the robot rows. <b>Stage 2</b> (80k steps; humanoid demonstrations only) starts
-        from all stage-1 weights and trains the actions alone: the code losses are off, and the readout is kept but no
-        longer trained. Rows that enter the action loss: 3.20&nbsp;M (0.64&nbsp;M + 2.56&nbsp;M), against 3.84&nbsp;M
-        for our own π0.5 on GRAIL and 6.40&nbsp;M for the π0.5 of the benchmark paper. One training run (seed 42). This
-        is the recipe of <b>Ours</b> in the GRAIL results. The HumanoidArena results below come from two earlier
-        variants that kept both code losses on in stage 2: <b>Ours-J</b>, otherwise as drawn here, and <b>Ours-C</b>,
-        which trained codes only in stage 1 and restarted the action expert from the π0.5 base weights in stage 2.
+        0.05) and the action chunks on the robot rows. (b) Stage 2 (80k steps; humanoid demonstrations only) continues
+        from all stage-1 weights and trains the actions alone: the code losses are off, and the readout is kept but
+        neither trained nor used. Rows that enter the action loss: 3.20&nbsp;M (0.64&nbsp;M + 2.56&nbsp;M), against
+        3.84&nbsp;M for our own π0.5 on GRAIL and 6.40&nbsp;M for the π0.5 of the benchmark paper. One training run
+        (seed 42). This is the recipe of <b>Ours</b> in the GRAIL results. The HumanoidArena results below come from two
+        earlier variants that kept both code losses on in stage 2: <b>Ours-J</b>, otherwise as drawn here, and
+        <b>Ours-C</b>, which trained codes only in stage 1 and restarted the action expert from the π0.5 base weights in
+        stage 2.
       </figcaption>
     </figure>
   </details>
@@ -467,6 +467,6 @@
   <p>Results as of 2026-11-27 (HumanoidArena) and 2026-12-05 (GRAIL).</p>
 </footer>
 
-<script src="static/js/main.js?v=20261209f" defer></script>
+<script src="static/js/main.js?v=20261209g" defer></script>
 </body>
 </html>

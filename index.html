@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="static/css/style.css?v=20261209g">
+<link rel="stylesheet" href="static/css/style.css?v=20261209h">
 </head>
 <body>
 
@@ -250,9 +250,9 @@
   <details class="more">
     <summary>Training recipe: two stages</summary>
     <figure class="fig">
-      <a href="static/images/training_stages.png?v=3" target="_blank" rel="noopener">
-        <img src="static/images/training_stages.png?v=3" width="2400" height="1003" loading="lazy"
-             alt="Two stacked panels with the same model. (a) Stage 1: a human video clip and a humanoid demonstration enter the vision-language model, which is trained to predict Visual codes and Kinematic codes on every row and, through the action expert, action chunks on the robot rows. (b) Stage 2: humanoid demonstrations only; the code outputs are off and only the action chunks are trained. An arrow carries the weights from stage 1 to stage 2.">
+      <a href="static/images/training_stages.png?v=4" target="_blank" rel="noopener">
+        <img src="static/images/training_stages.png?v=4" width="2400" height="869" loading="lazy"
+             alt="Two stacked panels with the same model. (a) Stage 1: a human video clip and a humanoid demonstration enter the vision-language model, which is trained to predict Visual codes and Kinematic codes on every row and, through the action expert, action chunks on the robot rows. (b) Stage 2, one row: humanoid demonstrations only enter the same model, and only the action chunks are trained; the code readout is kept without a loss. An arrow carries the weights from stage 1 to stage 2.">
       </a>
       <figcaption>
         <b>Two stages.</b> (a) Stage 1 (40k steps; batches of 32 rows: 25&nbsp;% EgoStandard, 25&nbsp;% Ego-Exo4D,
@@ -467,6 +467,6 @@
   <p>Results as of 2026-11-27 (HumanoidArena) and 2026-12-05 (GRAIL).</p>
 </footer>
 
-<script src="static/js/main.js?v=20261209g" defer></script>
+<script src="static/js/main.js?v=20261209h" defer></script>
 </body>
 </html>

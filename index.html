@@ -130,8 +130,34 @@
   <p class="fine">
     The policy sees the robot’s head and wrist cameras. The third-person view was rendered afterwards by replaying the
     recorded robot and object states in the same scene; physics was not simulated again. The clips are from the
-    100k-step run (557 and 321 successes of 780; the table below lists the 80k run) and were picked among the scored
-    successes for a clear view, not by a fixed rule as in the tiles above.
+    100k-step run and were picked among the scored successes for a clear view, not by a fixed rule as in the tiles
+    above.
+  </p>
+  <p class="fine" id="grail7-cap">
+    <b>GRAIL, the seven tasks above.</b> Successes out of 60 trials: on training scenes / on unseen object placements.
+    Same scenes and seeds for every model; one training run per model.
+  </p>
+  <div class="table-scroll">
+    <table class="num" id="table-grail7" aria-describedby="grail7-cap">
+      <thead><tr><th scope="col">Task</th><th scope="col">π0.5, our own run</th><th scope="col">Ours-J</th><th scope="col">Ours-J, code loss off<br><small>80k steps</small></th><th scope="col">Ours-J, code loss off<br><small>100k steps, clips above</small></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Kick</th><td>55 / 37</td><td>47 / 36</td><td>58 / 45</td><td>59 / 46</td></tr>
+        <tr><th scope="row">Crate to table</th><td>41 / 11</td><td>27 / 8</td><td>30 / 15</td><td>31 / 15</td></tr>
+        <tr><th scope="row">Under table retrieve</th><td>40 / 20</td><td>39 / 17</td><td>41 / 18</td><td>43 / 18</td></tr>
+        <tr><th scope="row">Pickup ground</th><td>29 / 13</td><td>11 / 6</td><td>30 / 15</td><td>32 / 17</td></tr>
+        <tr><th scope="row">Pickup table</th><td>50 / 37</td><td>42 / 19</td><td>51 / 37</td><td>49 / 27</td></tr>
+        <tr><th scope="row">Manip ground</th><td>59 / 50</td><td>59 / 51</td><td>59 / 49</td><td>58 / 54</td></tr>
+        <tr><th scope="row">Manip table</th><td>59 / 42</td><td>52 / 39</td><td>55 / 48</td><td>56 / 47</td></tr>
+        <tr><th scope="row"><b>These 7 tasks</b> <small>of 420</small></th><td><b>333 / 210</b> <small>79 / 50&nbsp;%</small></td><td><b>277 / 176</b> <small>66 / 42&nbsp;%</small></td><td><b>324 / 227</b> <small>77 / 54&nbsp;%</small></td><td><b>328 / 224</b> <small>78 / 53&nbsp;%</small></td></tr>
+        <tr><th scope="row"><b>All 13 tasks</b> <small>of 780</small></th><td><b>559 / 317</b> <small>72 / 41&nbsp;%</small></td><td><b>452 / 268</b> <small>58 / 34&nbsp;%</small></td><td><b>545 / 323</b> <small>70 / 41&nbsp;%</small></td><td><b>557 / 321</b> <small>71 / 41&nbsp;%</small></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="fine">
+    The seven tasks are a subset of the 13. On the other six the baseline is ahead on unseen placements (107 of 360,
+    against 96 and 97 for the two code-loss-off runs), and over all 13 tasks the three are level. On this subset the
+    differences between the baseline and the code-loss-off runs are not statistically significant (two-sided Fisher
+    exact test on the sums, p&nbsp;&gt;&nbsp;0.25).
   </p>
 </section>
 

@@ -90,6 +90,51 @@
   </p>
 </section>
 
+<section class="wrap" aria-label="Closed-loop rollouts on seven GRAIL tasks">
+  <div class="tiles">
+    <figure class="tile">
+      <video muted loop playsinline preload="none" poster="static/images/posters/grail_kick.jpg" src="static/videos/grail/kick.mp4" aria-label="Third-person replay of a rollout on GRAIL Kick"></video>
+      <figcaption><b>Kick</b><span>“Kick the ball into the goal.”</span></figcaption>
+    </figure>
+    <figure class="tile">
+      <video muted loop playsinline preload="none" poster="static/images/posters/grail_crate_to_table.jpg" src="static/videos/grail/crate_to_table.mp4" aria-label="Third-person replay of a rollout on GRAIL Crate to table"></video>
+      <figcaption><b>Crate to table</b><span>“Pick up the box from the low crate, carry it to the table and set it down on the table while holding it with both hands.”</span></figcaption>
+    </figure>
+    <figure class="tile">
+      <video muted loop playsinline preload="none" poster="static/images/posters/grail_under_table_retrieve.jpg" src="static/videos/grail/under_table_retrieve.mp4" aria-label="Third-person replay of a rollout on GRAIL Under table retrieve"></video>
+      <figcaption><b>Under table retrieve</b><span>“Retrieve the box from under the table and lift it with both hands.”</span></figcaption>
+    </figure>
+    <figure class="tile">
+      <video muted loop playsinline preload="none" poster="static/images/posters/grail_pickup_ground.jpg" src="static/videos/grail/pickup_ground.mp4" aria-label="Third-person replay of a rollout on GRAIL Pickup ground"></video>
+      <figcaption><b>Pickup ground</b><span>“Pick up the alcohol from the ground.”</span></figcaption>
+    </figure>
+    <figure class="tile">
+      <video muted loop playsinline preload="none" poster="static/images/posters/grail_pickup_table.jpg" src="static/videos/grail/pickup_table.mp4" aria-label="Third-person replay of a rollout on GRAIL Pickup table"></video>
+      <figcaption><b>Pickup table</b><span>“Pick up the alcohol from the table.”</span></figcaption>
+    </figure>
+    <figure class="tile">
+      <video muted loop playsinline preload="none" poster="static/images/posters/grail_manip_ground.jpg" src="static/videos/grail/manip_ground.mp4" aria-label="Third-person replay of a rollout on GRAIL Manip ground"></video>
+      <figcaption><b>Manip ground</b><span>“Pick up the orange bucket from the ground with both hands.”</span></figcaption>
+    </figure>
+    <figure class="tile">
+      <video muted loop playsinline preload="none" poster="static/images/posters/grail_manip_table.jpg" src="static/videos/grail/manip_table.mp4" aria-label="Third-person replay of a rollout on GRAIL Manip table"></video>
+      <figcaption><b>Manip table</b><span>“Lift the casserole dish from the table with both hands.”</span></figcaption>
+    </figure>
+    <div class="tile tile-note">
+      <p><b>GRAIL, 7 of 13 tasks.</b> Closed-loop rollouts of Ours-J with the code loss off in stage 2, on object
+      placements not seen in training. Third-person replays of the recorded episodes. Real time.</p>
+      <p>One scored success per task. On GRAIL this model matched our own π0.5 and did not exceed it
+      (<a href="#grail">comparison</a>).</p>
+    </div>
+  </div>
+  <p class="fine">
+    The policy sees the robot’s head and wrist cameras. The third-person view was rendered afterwards by replaying the
+    recorded robot and object states in the same scene; physics was not simulated again. The clips are from the
+    100k-step run (557 and 321 successes of 780; the table below lists the 80k run) and were picked among the scored
+    successes for a clear view, not by a fixed rule as in the tiles above.
+  </p>
+</section>
+
 <section class="wrap prose" id="summary">
   <h2>Summary</h2>
   <p>
@@ -332,7 +377,7 @@
       two also differ in action-supervised samples.</li>
     <li><b>One test mode.</b> Base test mode with the SONIC controller only; no perturbation modes.</li>
   </ul>
-  <h3>A controlled comparison on GRAIL</h3>
+  <h3 id="grail">A controlled comparison on GRAIL</h3>
   <p>
     On GRAIL, 13 simulated whole-body manipulation tasks, we did train our own π0.5 on the same robot data and
     evaluated every model on the same scenes and seeds (60 trials per task and condition). There, Ours-J did not exceed

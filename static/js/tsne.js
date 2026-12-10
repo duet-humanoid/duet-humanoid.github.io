@@ -39,14 +39,6 @@
     if (ring) { c.lineWidth = 2; c.strokeStyle = "#fff"; c.stroke(); }
   }
 
-  function trail(m, i) {        // the whole path of one dot, hollow end at the map it is not on
-    var c = m.ctx, k, q, end = place(m, i, p < 0.5 ? 1 : 0);
-    c.beginPath();
-    for (k = 0; k <= 40; k++) { q = place(m, i, k / 40); if (k) c.lineTo(px(m, q[0]), py(m, q[1])); else c.moveTo(px(m, q[0]), py(m, q[1])); }
-    c.lineWidth = 1.6; c.strokeStyle = m.d.human[m.d.src[i]] ? COL.human : COL.humanoid; c.setLineDash([5, 4]); c.stroke(); c.setLineDash([]);
-    c.beginPath(); c.arc(px(m, end[0]), py(m, end[1]), 5, 0, 6.2832); c.fillStyle = "#fff"; c.fill(); c.stroke();
-  }
-
   function draw(m) {
     if (!m.size) return;
     var c = m.ctx, i, q, t, r = m.size < 380 ? 2 : 2.6, h = m.hover, w;
@@ -60,7 +52,6 @@
     c.globalAlpha = 1;
     if (h < 0) return;
     w = m.d.twin ? m.d.twin[h] : -1;
-    if (p === goal) { trail(m, h); if (w >= 0) trail(m, w); }
     if (w >= 0) {               // the same motion on the other embodiment
       c.beginPath(); c.moveTo(m.x[h], m.y[h]); c.lineTo(m.x[w], m.y[w]); c.lineWidth = 2.2; c.strokeStyle = COL.ink; c.stroke();
       dot(m, w, 6.5, true);
@@ -102,7 +93,7 @@
     setHover(m, hit);
     if (hit < 0) return;
     var s = m.d.src[hit], name = m.d.names[s];
-    tip.textContent = (m.d.human[s] ? "Human" : "Humanoid") + " · " + name + (m.d.twin && m.d.twin[hit] >= 0 ? ". Solid line: the same motion on the " + (m.d.human[s] ? "G1" : "human") + "." : "");
+    tip.textContent = (m.d.human[s] ? "Human" : "Humanoid") + " · " + name + (m.d.twin && m.d.twin[hit] >= 0 ? ". Line: the same motion on the " + (m.d.human[s] ? "G1" : "human") + "." : "");
     tip.hidden = false;
     var w = tip.offsetWidth, left = ev.clientX + 14; if (left + w > window.innerWidth - 8) left = ev.clientX - w - 14;
     tip.style.left = Math.max(8, left) + "px"; tip.style.top = (ev.clientY + 16) + "px";

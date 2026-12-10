@@ -6,16 +6,16 @@
   // ---------------------------------------------------------------- data
   // ref  = π0.5 rate reported in the benchmark paper (Table S8), not run by us.
   // other = best other reported baseline, listed only where it is above the reported π0.5.
-  // c, j = successes of Ours-C and Ours-J out of 60 episodes.  P&PBox: the runs with the corrected instruction (†);
-  // with the released alias table the policy receives the environment id and both models score 0 of 60.
+  // c, j, o = successes of Ours-C, Ours-J and Ours (code losses off in stage 2, 100k steps) out of 60 episodes.  P&PBox: the runs with the corrected instruction (†);
+  // with the released alias table the policy receives the environment id, and Ours-C and Ours-J score 0 of 60.
   var TASKS = [
-    { key: "football",   label: "Football‡",  sub: "",                      suite: "HOI", ref: 10.0, other: { name: "DP", v: 53.3 }, c: 27, j: 36 },
-    { key: "doubledesk", label: "DoubleDesk", sub: "",                      suite: "HOI", ref: 30.0, other: { name: "DP", v: 35.0 }, c: 17, j: 20 },
-    { key: "ppbox",      label: "P&PBox†",    sub: "",                      suite: "HOI", ref: 75.0, other: null, c: 38, j: 41 },
-    { key: "opendoor",   label: "OpenDoor",   sub: "",                      suite: "HSI", ref: 85.0, other: null, c: 48, j: 55 },
-    { key: "sitsofa",    label: "SitSofa",    sub: "",                      suite: "HSI", ref: 70.0, other: { name: "DP", v: 83.3 }, c: 48, j: 54 },
-    { key: "boxing",     label: "Boxing",     sub: "",                      suite: "HSI", ref: 71.7, other: null, c: 49, j: 53 },
-    { key: "visnavi",    label: "VisNavi",    sub: "",                      suite: "HSI", ref: 35.0, other: { name: "DP", v: 50.0 }, c: 50, j: 54 }
+    { key: "football",   label: "Football‡",  sub: "",                      suite: "HOI", ref: 10.0, other: { name: "DP", v: 53.3 }, c: 27, j: 36, o: 38 },
+    { key: "doubledesk", label: "DoubleDesk", sub: "",                      suite: "HOI", ref: 30.0, other: { name: "DP", v: 35.0 }, c: 17, j: 20, o: 25 },
+    { key: "ppbox",      label: "P&PBox†",    sub: "",                      suite: "HOI", ref: 75.0, other: null, c: 38, j: 41, o: 36 },
+    { key: "opendoor",   label: "OpenDoor",   sub: "",                      suite: "HSI", ref: 85.0, other: null, c: 48, j: 55, o: 50 },
+    { key: "sitsofa",    label: "SitSofa",    sub: "",                      suite: "HSI", ref: 70.0, other: { name: "DP", v: 83.3 }, c: 48, j: 54, o: 51 },
+    { key: "boxing",     label: "Boxing",     sub: "",                      suite: "HSI", ref: 71.7, other: null, c: 49, j: 53, o: 45 },
+    { key: "visnavi",    label: "VisNavi",    sub: "",                      suite: "HSI", ref: 35.0, other: { name: "DP", v: 50.0 }, c: 50, j: 54, o: 52 }
   ];
   var N = 60;
   // Suite averages = mean of the task rates above (benchmark format).
@@ -70,7 +70,7 @@
 
   // HumanoidArena in the same form.
   function arenaPairs() {
-    return TASKS.map(function (t) { return { label: [t.label], base: 0, baseRate: t.ref, ours: t.j }; });
+    return TASKS.map(function (t) { return { label: [t.label], base: 0, baseRate: t.ref, ours: t.o }; });
   }
 
   var COL = { ink: "#1f2933", sub: "#4a5562", muted: "#5b6776", line: "#e3e7ec", ref: "#9aa5b1", base: "#7b8794",
@@ -407,8 +407,8 @@
   if (gb) drawPairs(gb, { groups: GRAIL, base: "π0.5, our own run", ours: "Ours", cond: "unseen object placements",
     aria: "Bar chart of success rate on seven GRAIL tasks and their average, unseen object placements, for our own π0.5 and Ours." });
   var ab = document.getElementById("chart-arena");
-  if (ab) drawPairs(ab, { groups: arenaPairs(), quoted: true, base: "π0.5, reported", ours: "Ours-J", cond: "base test",
-    aria: "Bar chart of success rate on the seven HumanoidArena tasks and their average, for the π0.5 reported by the benchmark paper and Ours-J." });
+  if (ab) drawPairs(ab, { groups: arenaPairs(), quoted: true, base: "π0.5, reported", ours: "Ours", cond: "base test",
+    aria: "Bar chart of success rate on the seven HumanoidArena tasks and their average, for the π0.5 reported by the benchmark paper and Ours." });
   buildTabs();
   bindCopy();
   window.addEventListener("scroll", hideTip, { passive: true });

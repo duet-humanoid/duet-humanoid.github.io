@@ -171,15 +171,15 @@
   </p>
 
   <div class="board-head">
-    <h3>Results, task by task <span>Ours-J and the π0.5 reported by the benchmark paper on the seven HumanoidArena tasks, base test</span></h3>
+    <h3>Results, task by task <span>Ours and the π0.5 reported by the benchmark paper on the seven HumanoidArena tasks, base test</span></h3>
     <p>Success rate (%) <small>with our successes: of 60 per task, 420 for the average</small></p>
   </div>
   <div class="table-scroll">
     <table class="board" id="table-arena7" aria-describedby="arena7-cap">
       <thead><tr><th scope="col">Policy</th><th scope="col">Football<sup>‡</sup></th><th scope="col">DoubleDesk</th><th scope="col">P&amp;PBox<sup>†</sup></th><th scope="col">OpenDoor</th><th scope="col">SitSofa</th><th scope="col">Boxing</th><th scope="col">VisNavi</th><th scope="col" class="agg">7-task avg</th></tr></thead>
       <tbody>
-        <tr><th scope="row">π0.5, reported <small>(not run by us)</small></th><td>10.0</td><td>30.0</td><td class="best">75.0</td><td>85.0</td><td>70.0</td><td>71.7</td><td>35.0</td><td class="agg">53.8</td></tr>
-        <tr class="ours"><th scope="row">Ours-J</th><td class="best">60.0 <small>36</small></td><td class="best">33.3 <small>20</small></td><td>68.3 <small>41</small></td><td class="best">91.7 <small>55</small></td><td class="best">90.0 <small>54</small></td><td class="best">88.3 <small>53</small></td><td class="best">90.0 <small>54</small></td><td class="best agg">74.5 <small>313</small></td></tr>
+        <tr><th scope="row">π0.5, reported <small>(not run by us)</small></th><td>10.0</td><td>30.0</td><td class="best">75.0</td><td class="best">85.0</td><td>70.0</td><td>71.7</td><td>35.0</td><td class="agg">53.8</td></tr>
+        <tr class="ours"><th scope="row">Ours</th><td class="best">63.3 <small>38</small></td><td class="best">41.7 <small>25</small></td><td>60.0 <small>36</small></td><td>83.3 <small>50</small></td><td class="best">85.0 <small>51</small></td><td class="best">75.0 <small>45</small></td><td class="best">86.7 <small>52</small></td><td class="best agg">70.7 <small>297</small></td></tr>
       </tbody>
     </table>
   </div>
@@ -187,20 +187,22 @@
     <h3>HumanoidArena, seven tasks: base test</h3>
     <div class="legend" aria-hidden="true">
       <span><i class="sw sw-ref"></i>π0.5, reported (not run by us)</span>
-      <span><i class="sw sw-j"></i>Ours-J</span>
-      <span>number above each pair: Ours-J − π0.5, percentage points</span>
+      <span><i class="sw sw-j"></i>Ours</span>
+      <span>number above each pair: Ours − π0.5, percentage points</span>
     </div>
     <div class="chart-scroll"><div id="chart-arena" class="chart-box"></div></div>
   </div>
   <p class="fine" id="arena7-cap">
     <b>This is not a controlled comparison like the one on GRAIL.</b> The π0.5 values are quoted from the benchmark
-    paper (Table S8, one π0.5 trained on the seven tasks): another implementation, with about twice our
-    action-supervised samples. <b>Ours-J</b> kept the code losses on in stage 2, so it is not the model called Ours in
-    the GRAIL block. One training run; the whiskers are 95&nbsp;% Wilson intervals over our evaluation episodes.
+    paper (Table S8, one π0.5 trained on the seven tasks): another implementation, with about 1.7 times our
+    action-supervised samples. <b>Ours</b> is the recipe of the GRAIL block with 100k steps in stage 2. An earlier
+    variant that kept the code losses on in stage 2, Ours-J, reached 74.5&nbsp;% (313 of 420); see
+    <a href="#results">the detailed results</a>. One training run; the whiskers are 95&nbsp;% Wilson intervals over our
+    evaluation episodes.
   </p>
   <p class="fine">
     <sup>†</sup> P&amp;PBox is run with the corrected instruction: the benchmark’s released alias table does not resolve
-    this task, so the policy would receive the environment id instead of a sentence, and then Ours-J scores 0 of 60.
+    this task, so the policy would receive the environment id instead of a sentence; Ours-J then scored 0 of 60.
     Which instruction the reported π0.5 received is not known to us. More in
     <a href="#ppbox">the instruction case</a>.
   </p>
@@ -228,7 +230,7 @@
   </p>
   <ul class="stats" aria-label="Headline measurements">
     <li><b>43.1&nbsp;%</b><span>of slots get the same level-1 Kinematic code for a held-out human–humanoid motion pair; 0.87&nbsp;% for shuffled pairs</span></li>
-    <li><b>90.0&nbsp;%</b><span>average closed-loop success of Ours-J on the four HSI tasks of HumanoidArena (240 episodes)</span></li>
+    <li><b>70.7&nbsp;%</b><span>average closed-loop success of Ours on the seven HumanoidArena tasks (420 episodes)</span></li>
     <li><b>0</b><span>extra parameters or steps at test time; the code readout exists in training only</span></li>
   </ul>
   <p class="callout">
@@ -263,8 +265,8 @@
       from all stage-1 weights and trains the actions alone; the readout is kept but neither trained nor used.
       Rows that enter the action loss: 3.20&nbsp;M (0.64&nbsp;M + 2.56&nbsp;M), against 3.84&nbsp;M for our own π0.5 on
       GRAIL and 6.40&nbsp;M for the π0.5 of the benchmark paper. One training run (seed 42). This is the recipe of
-      <b>Ours</b> in the GRAIL results; the HumanoidArena results below come from two earlier variants that kept both
-      code losses on in stage 2: <b>Ours-J</b>, otherwise as drawn here, and <b>Ours-C</b>, which trained codes only in
+      <b>Ours</b>; on HumanoidArena its stage 2 runs for 100k steps. The detailed HumanoidArena results below come from
+      two earlier variants that kept both code losses on in stage 2: <b>Ours-J</b>, otherwise as drawn here, and <b>Ours-C</b>, which trained codes only in
       stage 1 and restarted the action expert from the π0.5 base weights in stage 2. Stick figures and token grids are
       schematic. The motion pair in (a) is drawn from BONES-SEED data (Motion Data by Bones Studio).
     </figcaption>
@@ -396,6 +398,13 @@
       Ours-J and Ours-C are two earlier variants of the recipe that kept the code losses on in stage 2 (see the
       <a href="#method">method figure</a>).
     </p>
+    <p>
+      <b>Ours</b>, the model of the tiles and the table at the top, switches those losses off. Here that did not help:
+      297 successes of 420 (70.7&nbsp;%) against 313 (74.5&nbsp;%) for Ours-J. Over the seven tasks the difference is
+      not statistically significant (two-sided Fisher exact test, p&nbsp;=&nbsp;0.25); on the four HSI tasks alone Ours
+      is lower (198 against 216 of 240, p&nbsp;=&nbsp;0.02, not corrected for looking at a subset). The two runs also
+      differ in length: 100k and 80k steps in stage 2, one training run each.
+    </p>
   </div>
 
   <div class="legend" aria-hidden="true">
@@ -425,8 +434,8 @@
     <p><b>Intervals.</b> Whiskers are 95&nbsp;% Wilson intervals over the 60 evaluation episodes. Each model comes
       from one training run (seed 42), so the intervals do not cover training variance. Suite averages carry no
       interval here.</p>
-    <p><b>Not the best everywhere.</b> On P&amp;PBox both of our models (63.3 and 68.3, with the corrected instruction†)
-      are below the reported 75.0, and most of the HSI margin over the reported value comes from VisNavi. A reported
+    <p><b>Not the best everywhere.</b> On P&amp;PBox all of our models (63.3, 68.3 and Ours 60.0, with the corrected
+      instruction†) are below the reported 75.0, and most of the HSI margin over the reported value comes from VisNavi. A reported
       Diffusion Policy (DP) is above the reported π0.5 on Football, DoubleDesk, SitSofa and VisNavi.</p>
   </div>
 
@@ -449,7 +458,7 @@
       alias in our server, so that the training sentence arrives; all P&amp;PBox results on this page<sup>†</sup> use it.
     </p>
     <p class="code-line"><code>Isaac-Move-PickPlace-Box-G129-Dex3-Wholedoby</code><span>released alias table · Ours-C 0/60 · Ours-J 0/60</span></p>
-    <p class="code-line"><code>Move the box from the table onto the shelf.</code><span>corrected<sup>†</sup>, used here · Ours-C 38/60 · Ours-J 41/60</span></p>
+    <p class="code-line"><code>Move the box from the table onto the shelf.</code><span>corrected<sup>†</sup>, used here · Ours-C 38/60 · Ours-J 41/60 · Ours 36/60</span></p>
     <p>
       Everything else in the two runs is the same evaluator. The benchmark paper reports 75.0 for π0.5 on this task; which
       instruction that run received is not known to us.
@@ -503,7 +512,8 @@
   </div>
   <p>
     With the code loss kept on in stage 2 the policy was below the baseline; with it switched off in stage 2 it
-    matched the baseline. Whether the same holds on HumanoidArena has not been tested.
+    matched the baseline. On HumanoidArena switching it off brought no gain (<a href="#results">297 against 313 of
+    420</a>).
   </p>
 </section>
 
@@ -531,7 +541,7 @@
   <p>Results as of 2026-11-27 (HumanoidArena) and 2026-12-05 (GRAIL).</p>
 </footer>
 
-<script src="static/js/main.js?v=20261210b" defer></script>
+<script src="static/js/main.js?v=20261210g" defer></script>
 <script src="static/js/tsne.js?v=20261210f"></script>
 </body>
 </html>

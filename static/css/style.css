@@ -228,3 +228,32 @@ table.board tr.ours th { color: var(--ours-j); font-weight: 700; }
 
 /* second heading inside one section (BibTeX -> Acknowledgements) */
 .prose h2 ~ h2 { margin-top: 40px; }
+
+/* animated raw-motion -> token maps (static/js/tsne.js) */
+.morph { margin: 20px 0 8px; }
+.morph-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 14px; }
+.morph-bar .legend { margin: 0; font-size: 1rem; }
+.dot { width: 11px; height: 11px; border-radius: 50%; }
+.dot-h { background: #d1495b; }
+.dot-r { background: #33475b; }
+.seg { display: inline-flex; padding: 4px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); }
+.seg button { appearance: none; border: 0; border-radius: 7px; background: none; padding: 9px 22px; font: inherit; font-size: 1rem; font-weight: 600; color: var(--muted); cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+.seg button:hover:not(:disabled) { color: var(--ink); }
+.seg button[aria-pressed="true"], .seg button[aria-pressed="true"]:hover:not(:disabled) { background: var(--ink); color: #fff; }
+.seg button:disabled { cursor: default; }
+.morph-note { color: var(--bad); }
+.morph-maps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.morph-card { margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: 14px; background: #fff; padding: 16px 16px 14px; }
+.morph-card h3 { margin: 0 0 8px; text-align: center; font-size: 1.08rem; font-weight: 700; }
+.morph-card canvas { display: block; width: 100%; aspect-ratio: 1; border-radius: var(--radius); background: #fbfbfa; touch-action: manipulation; }
+.morph-card dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 12px 0 0; }
+.morph-card dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.morph-card dd { margin: 0; font-size: 1.5rem; line-height: 1.15; font-weight: 700; }
+.morph-card dt { font-size: 0.88rem; line-height: 1.35; color: var(--muted); }
+.morph-cap { margin: 12px 0 0; font-size: 0.93rem; line-height: 1.5; color: var(--sub); max-width: 900px; }
+.morph-cap b { color: var(--ink); }
+@media (max-width: 700px) {
+  .morph-maps { grid-template-columns: minmax(0, 1fr); }
+  .seg { display: flex; width: 100%; }
+  .seg button { flex: 1; padding-inline: 8px; }
+}

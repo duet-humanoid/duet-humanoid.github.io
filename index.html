@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="static/css/style.css?v=20261210b">
+<link rel="stylesheet" href="static/css/style.css?v=20261210c">
 </head>
 <body>
 
@@ -293,6 +293,49 @@
   </div>
 </section>
 
+<section class="wrap" id="tokens">
+  <div class="prose">
+    <h2>Where does each motion go?</h2>
+    <p>
+      Each dot is one half-second window of motion, from a human or from the G1 humanoid. Switch from the raw motion to
+      the tokens to watch where every window moves. The raw inputs are apart, partly because the two embodiments are
+      recorded in different formats. The tokens overlap much more, but they do not merge: a linear probe still tells
+      human from humanoid.
+    </p>
+  </div>
+  <div class="morph" id="morph">
+    <div class="morph-bar">
+      <div class="seg" role="group" aria-label="Which map to show">
+        <button type="button" data-view="raw" aria-pressed="true" disabled>Raw motion</button>
+        <button type="button" data-view="tok" aria-pressed="false" disabled>Motion tokens</button>
+      </div>
+      <p class="legend"><span><i class="dot dot-h"></i>human</span><span><i class="dot dot-r"></i>humanoid (G1)</span></p>
+    </div>
+    <p class="morph-note" hidden>The point data could not be loaded.</p>
+    <div class="morph-maps">
+      <figure class="morph-card" data-map="visual">
+        <h3 class="t-vis">Visual Motion Codebook</h3>
+        <canvas role="img" aria-label="Map of 1,800 motion windows for the Visual Motion Codebook, coloured by embodiment. Human and humanoid windows are separate in the raw motion and overlap in the tokens."></canvas>
+        <dl><div><dt>linear probe, human or humanoid</dt><dd data-num="probe">99.6&nbsp;%</dd></div><div><dt>neighbours from the other embodiment</dt><dd data-num="mix">1.9&nbsp;%</dd></div></dl>
+      </figure>
+      <figure class="morph-card" data-map="kinematic">
+        <h3 class="t-kin">Kinematic Motion Codebook</h3>
+        <canvas role="img" aria-label="Map of 1,800 motion windows for the Kinematic Motion Codebook, coloured by embodiment. Human and humanoid windows are separate in the raw motion and overlap in part in the tokens."></canvas>
+        <dl><div><dt>linear probe, human or humanoid</dt><dd data-num="probe">99.8&nbsp;%</dd></div><div><dt>neighbours from the other embodiment</dt><dd data-num="mix">3.0&nbsp;%</dd></div></dl>
+      </figure>
+    </div>
+    <div id="morph-tip" class="tip" hidden></div>
+    <p class="morph-cap">
+      <b>From raw motion to tokens (t-SNE).</b> Point at or tap a dot to see its path; in the Kinematic map a solid line
+      joins the two halves of a BONES-SEED motion-capture pair. For both numbers, 50&nbsp;% means fully mixed. They are
+      measured in the original spaces on all 7,510 (Visual) and 10,510 (Kinematic) moving windows; the maps show 1,800 of
+      them each, half human and half humanoid. Raw is the motion input of the tokenizer; the Visual tokens also use the
+      frame pair. Only the Kinematic set contains motion-capture pairs: on the five datasets both codebooks share, its
+      tokens give 90.5&nbsp;% and 18.9&nbsp;%. One training run per tokenizer. t-SNE shows neighbourhoods, not distances.
+    </p>
+  </div>
+</section>
+
 <section class="wrap" id="evidence">
   <div class="prose">
     <h2>Does pairing align human and humanoid motion?</h2>
@@ -490,5 +533,6 @@
 </footer>
 
 <script src="static/js/main.js?v=20261210b" defer></script>
+<script src="static/js/tsne.js?v=20261210d"></script>
 </body>
 </html>

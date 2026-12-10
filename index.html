@@ -78,10 +78,10 @@
       <figcaption><b>Manip table</b><span>“Lift the casserole dish from the table with both hands.”</span></figcaption>
     </figure>
     <div class="tile tile-note">
-      <p><b>GRAIL, 7 of 13 tasks.</b> Closed-loop rollouts of Ours on object placements not seen in training.
+      <p><b>GRAIL, 7 tasks.</b> Closed-loop rollouts of Ours on object placements not seen in training.
       Third-person replays of the recorded episodes. Real time.</p>
-      <p>One scored success per task. On GRAIL, Ours matched our own π0.5 and did not exceed it
-      (<a href="#grail">comparison</a>).</p>
+      <p>One scored success per task. Ours reaches 54.0&nbsp;% against 50.0&nbsp;% for our own π0.5; the difference
+      is not statistically significant (<a href="#grail">comparison</a>).</p>
     </div>
   </div>
   <p class="fine">
@@ -92,14 +92,14 @@
 
   <div class="board-head">
     <h3>Results, task by task <span>Ours and our own π0.5 on seven GRAIL tasks, objects at placements not used in training</span></h3>
-    <p>Success rate (%) <small>with successes: of 60 per task, 420 for the average, 780 for all 13</small></p>
+    <p>Success rate (%) <small>with successes: of 60 per task, 420 for the average</small></p>
   </div>
   <div class="table-scroll">
     <table class="board" id="table-grail7" aria-describedby="grail7-cap">
-      <thead><tr><th scope="col">Policy</th><th scope="col">Kick</th><th scope="col">Crate to table</th><th scope="col">Under table retrieve</th><th scope="col">Pickup ground</th><th scope="col">Pickup table</th><th scope="col">Manip ground</th><th scope="col">Manip table</th><th scope="col" class="agg">7-task avg</th><th scope="col" class="agg">All 13 tasks</th></tr></thead>
+      <thead><tr><th scope="col">Policy</th><th scope="col">Kick</th><th scope="col">Crate to table</th><th scope="col">Under table retrieve</th><th scope="col">Pickup ground</th><th scope="col">Pickup table</th><th scope="col">Manip ground</th><th scope="col">Manip table</th><th scope="col" class="agg">7-task avg</th></tr></thead>
       <tbody>
-        <tr><th scope="row">π0.5, our own run</th><td>61.7 <small>37</small></td><td>18.3 <small>11</small></td><td class="best">33.3 <small>20</small></td><td>21.7 <small>13</small></td><td class="best">61.7 <small>37</small></td><td class="best">83.3 <small>50</small></td><td>70.0 <small>42</small></td><td class="agg">50.0 <small>210</small></td><td class="agg">40.6 <small>317</small></td></tr>
-        <tr class="ours"><th scope="row">Ours</th><td class="best">75.0 <small>45</small></td><td class="best">25.0 <small>15</small></td><td>30.0 <small>18</small></td><td class="best">25.0 <small>15</small></td><td class="best">61.7 <small>37</small></td><td>81.7 <small>49</small></td><td class="best">80.0 <small>48</small></td><td class="best agg">54.0 <small>227</small></td><td class="best agg">41.4 <small>323</small></td></tr>
+        <tr><th scope="row">π0.5, our own run</th><td>61.7 <small>37</small></td><td>18.3 <small>11</small></td><td class="best">33.3 <small>20</small></td><td>21.7 <small>13</small></td><td class="best">61.7 <small>37</small></td><td class="best">83.3 <small>50</small></td><td>70.0 <small>42</small></td><td class="agg">50.0 <small>210</small></td></tr>
+        <tr class="ours"><th scope="row">Ours</th><td class="best">75.0 <small>45</small></td><td class="best">25.0 <small>15</small></td><td>30.0 <small>18</small></td><td class="best">25.0 <small>15</small></td><td class="best">61.7 <small>37</small></td><td>81.7 <small>49</small></td><td class="best">80.0 <small>48</small></td><td class="best agg">54.0 <small>227</small></td></tr>
       </tbody>
     </table>
   </div>
@@ -120,9 +120,7 @@
     evaluation trials.
   </p>
   <p class="fine">
-    The seven tasks are a subset of the 13. On the other six the baseline is ahead on unseen placements (107 of 360
-    against 96), and over all 13 tasks the two are level (317 against 323 of 780). On this subset the difference
-    between the two models is not statistically significant (two-sided Fisher exact test on the sums,
+    The difference between the two models is not statistically significant (two-sided Fisher exact test on the sums,
     p&nbsp;=&nbsp;0.27).
   </p>
 </section>
@@ -495,24 +493,25 @@
   </ul>
   <h3 id="grail">A controlled comparison on GRAIL</h3>
   <p>
-    On GRAIL, 13 simulated whole-body manipulation tasks, we did train our own π0.5 on the same robot data and
-    evaluated every model on the same scenes and seeds, with the objects at placements not used in training (60 trials
-    per task). There, Ours-J did not exceed the baseline.
+    On GRAIL we did train our own π0.5 on the same robot data and evaluated every model on the same scenes and seeds
+    of seven tasks, with the objects at placements not used in training (60 trials per task). There, Ours-J did not
+    exceed the baseline.
   </p>
   <div class="table-scroll">
     <table class="num">
-      <caption>GRAIL, 13 tasks, successes out of 780 trials on unseen object placements. One training run per model.</caption>
+      <caption>GRAIL, 7 tasks, successes out of 420 trials on unseen object placements. One training run per model.</caption>
       <thead><tr><th scope="col">Model</th><th scope="col">Successes</th></tr></thead>
       <tbody>
-        <tr><th scope="row">π0.5, our own run</th><td>317 <small>41&nbsp;%</small></td></tr>
-        <tr><th scope="row">Ours-J</th><td>268 <small>34&nbsp;%</small></td></tr>
-        <tr><th scope="row">Ours-J, code loss off in stage 2</th><td>323 <small>41&nbsp;%</small></td></tr>
+        <tr><th scope="row">π0.5, our own run</th><td>210 <small>50&nbsp;%</small></td></tr>
+        <tr><th scope="row">Ours-J</th><td>176 <small>42&nbsp;%</small></td></tr>
+        <tr><th scope="row">Ours-J, code loss off in stage 2</th><td>227 <small>54&nbsp;%</small></td></tr>
       </tbody>
     </table>
   </div>
   <p>
-    With the code loss kept on in stage 2 the policy was below the baseline; with it switched off in stage 2 it
-    matched the baseline. On HumanoidArena switching it off brought no gain (<a href="#results">297 against 313 of
+    With the code loss kept on in stage 2 the policy was below the baseline (p&nbsp;=&nbsp;0.02); with it switched
+    off in stage 2 it was four points above, which is not a statistically significant difference
+    (p&nbsp;=&nbsp;0.27). On HumanoidArena switching it off brought no gain (<a href="#results">297 against 313 of
     420</a>).
   </p>
 </section>

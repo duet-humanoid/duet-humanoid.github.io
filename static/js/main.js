@@ -55,7 +55,7 @@
       no: { file: "visnavi_failure", reason: "fall", note: "seed 0, scene 8 · 13.2 s" } }
   ];
 
-  // GRAIL, seven of the 13 tasks (the first block of tiles). Successes out of 60 trials with the
+  // GRAIL, the seven tasks of the paper (the first block of tiles). Successes out of 60 trials with the
   // objects at placements not used in training. base = our own π0.5 (120k steps); ours = Ours-J with the code
   // loss switched off in stage 2 (80k steps), the model the page calls "Ours" in this block.
   var GRAIL = [

@@ -41,7 +41,7 @@
 
   function draw(m) {
     if (!m.size) return;
-    var c = m.ctx, i, q, t, r = m.size < 380 ? 2 : 2.6, h = m.hover, w;
+    var c = m.ctx, i, q, t, r = m.size < 380 ? 2 : 2.6, h = m.hover;
     c.clearRect(0, 0, m.size, m.size);
     c.globalAlpha = h < 0 ? 0.72 : 0.16;
     for (i = 0; i < m.n; i++) {
@@ -51,11 +51,6 @@
     }
     c.globalAlpha = 1;
     if (h < 0) return;
-    w = m.d.twin ? m.d.twin[h] : -1;
-    if (w >= 0) {               // the same motion on the other embodiment
-      c.beginPath(); c.moveTo(m.x[h], m.y[h]); c.lineTo(m.x[w], m.y[w]); c.lineWidth = 2.2; c.strokeStyle = COL.ink; c.stroke();
-      dot(m, w, 6.5, true);
-    }
     dot(m, h, 6.5, true);
   }
 
@@ -93,7 +88,7 @@
     setHover(m, hit);
     if (hit < 0) return;
     var s = m.d.src[hit], name = m.d.names[s];
-    tip.textContent = (m.d.human[s] ? "Human" : "Humanoid") + " · " + name + (m.d.twin && m.d.twin[hit] >= 0 ? ". Line: the same motion on the " + (m.d.human[s] ? "G1" : "human") + "." : "");
+    tip.textContent = (m.d.human[s] ? "Human" : "Humanoid") + " · " + name;
     tip.hidden = false;
     var w = tip.offsetWidth, left = ev.clientX + 14; if (left + w > window.innerWidth - 8) left = ev.clientX - w - 14;
     tip.style.left = Math.max(8, left) + "px"; tip.style.top = (ev.clientY + 16) + "px";
@@ -121,7 +116,7 @@
   }
 
   function load() {
-    fetch("static/data/tsne_morph.json?v=20261210b").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(start)
+    fetch("static/data/tsne_morph.json?v=20261210c").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(start)
       .catch(function () { root.querySelector(".morph-note").hidden = false; });
   }
   if ("IntersectionObserver" in window) {

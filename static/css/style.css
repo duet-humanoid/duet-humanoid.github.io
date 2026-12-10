@@ -170,7 +170,6 @@ table.board td small { margin-left: 4px; font-size: 0.8em; color: var(--muted); 
 table.board td.best { color: var(--ink); font-weight: 700; }
 table.board td.best small { font-weight: 400; }
 table.board th sup, table.board td sup { line-height: 0; }
-table.board td .alt { display: block; margin-top: 2px; font-size: 0.88em; color: var(--ours-j); }
 table.board .agg { border-left: 1px solid var(--line); }
 table.board tr.group th { padding: 16px 16px 8px; background: #fff; color: var(--muted); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 table.board tr.ours th, table.board tr.ours td { background: #f3f2fa; }

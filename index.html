@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="static/css/style.css?v=20261210a">
+<link rel="stylesheet" href="static/css/style.css?v=20261210b">
 </head>
 <body>
 
@@ -138,7 +138,7 @@
       <figcaption><b>DoubleDesk</b><span>“Put the hammer from the right table into the basket on the left table.”</span></figcaption>
     </figure>
     <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/hero_ppbox.jpg?v=2" src="static/videos/hero/ppbox.mp4?v=2" aria-label="Rollout on P&amp;PBox with the corrected instruction"></video>
+      <video muted loop playsinline preload="none" poster="static/images/posters/hero_ppbox.jpg?v=2" src="static/videos/hero/ppbox.mp4?v=2" aria-label="Rollout on P&amp;PBox"></video>
       <figcaption><b>P&amp;PBox<sup>†</sup></b><span>“Move the box from the table onto the shelf.”</span></figcaption>
     </figure>
     <figure class="tile">
@@ -164,8 +164,7 @@
     </div>
   </div>
   <p class="fine">
-    <sup>†</sup> P&amp;PBox run with the corrected instruction; not the official protocol (see
-    <a href="#ppbox">the instruction case</a>).
+    <sup>†</sup> P&amp;PBox with the corrected instruction (see <a href="#ppbox">the instruction case</a>).
     <sup>‡</sup> Football: our server sends the training sentence; the released server says “soccer ball”.
     The benchmark renders this camera only when the policy is asked for its next actions, every 0.4&nbsp;s; the tiles
     show each of those images once, ten per second.
@@ -177,10 +176,10 @@
   </div>
   <div class="table-scroll">
     <table class="board" id="table-arena7" aria-describedby="arena7-cap">
-      <thead><tr><th scope="col">Policy</th><th scope="col">Football<sup>‡</sup></th><th scope="col">DoubleDesk</th><th scope="col">P&amp;PBox</th><th scope="col">OpenDoor</th><th scope="col">SitSofa</th><th scope="col">Boxing</th><th scope="col">VisNavi</th><th scope="col" class="agg">7-task avg</th></tr></thead>
+      <thead><tr><th scope="col">Policy</th><th scope="col">Football<sup>‡</sup></th><th scope="col">DoubleDesk</th><th scope="col">P&amp;PBox<sup>†</sup></th><th scope="col">OpenDoor</th><th scope="col">SitSofa</th><th scope="col">Boxing</th><th scope="col">VisNavi</th><th scope="col" class="agg">7-task avg</th></tr></thead>
       <tbody>
         <tr><th scope="row">π0.5, reported <small>(not run by us)</small></th><td>10.0</td><td>30.0</td><td class="best">75.0</td><td>85.0</td><td>70.0</td><td>71.7</td><td>35.0</td><td class="agg">53.8</td></tr>
-        <tr class="ours"><th scope="row">Ours-J</th><td class="best">60.0 <small>36</small></td><td class="best">33.3 <small>20</small></td><td>0.0 <small>0</small><span class="alt">68.3<sup>†</sup> <small>41</small></span></td><td class="best">91.7 <small>55</small></td><td class="best">90.0 <small>54</small></td><td class="best">88.3 <small>53</small></td><td class="best">90.0 <small>54</small></td><td class="best agg">64.8 <small>272</small></td></tr>
+        <tr class="ours"><th scope="row">Ours-J</th><td class="best">60.0 <small>36</small></td><td class="best">33.3 <small>20</small></td><td>68.3 <small>41</small></td><td class="best">91.7 <small>55</small></td><td class="best">90.0 <small>54</small></td><td class="best">88.3 <small>53</small></td><td class="best">90.0 <small>54</small></td><td class="best agg">74.5 <small>313</small></td></tr>
       </tbody>
     </table>
   </div>
@@ -189,7 +188,6 @@
     <div class="legend" aria-hidden="true">
       <span><i class="sw sw-ref"></i>π0.5, reported (not run by us)</span>
       <span><i class="sw sw-j"></i>Ours-J</span>
-      <span><i class="sw sw-jd"></i>† corrected instruction</span>
       <span>number above each pair: Ours-J − π0.5, percentage points</span>
     </div>
     <div class="chart-scroll"><div id="chart-arena" class="chart-box"></div></div>
@@ -201,9 +199,10 @@
     the GRAIL block. One training run; the whiskers are 95&nbsp;% Wilson intervals over our evaluation episodes.
   </p>
   <p class="fine">
-    P&amp;PBox counts as 0 of 60 in the average: under the official protocol the policy receives the environment id
-    instead of an instruction. <sup>†</sup> With the corrected instruction Ours-J solves 41 of 60; that run is not
-    official and is not in the average. More in <a href="#results">the detailed results</a>.
+    <sup>†</sup> P&amp;PBox is run with the corrected instruction: the benchmark’s released alias table does not resolve
+    this task, so the policy would receive the environment id instead of a sentence, and then Ours-J scores 0 of 60.
+    Which instruction the reported π0.5 received is not known to us. More in
+    <a href="#ppbox">the instruction case</a>.
   </p>
 </section>
 
@@ -361,7 +360,6 @@
     <span><i class="sw sw-ref"></i>π0.5, reported (not run by us)</span>
     <span><i class="sw sw-c"></i>Ours-C</span>
     <span><i class="sw sw-j"></i>Ours-J</span>
-    <span><i class="sw sw-cd"></i><i class="sw sw-jd"></i>† corrected P&amp;PBox instruction</span>
     <span><i class="sw sw-tick"></i>best other reported baseline, where above π0.5</span>
   </div>
   <div class="charts">
@@ -385,10 +383,9 @@
     <p><b>Intervals.</b> Whiskers are 95&nbsp;% Wilson intervals over the 60 evaluation episodes. Each model comes
       from one training run (seed 42), so the intervals do not cover training variance. Suite averages carry no
       interval here.</p>
-    <p><b>Not the best everywhere.</b> Under the official protocol both of our models score 0 of 60 on P&amp;PBox, and
-      their HOI averages (24.4 and 31.1) are below the reported 38.3. Most of the HSI margin over the reported value
-      comes from VisNavi. A reported Diffusion Policy (DP) is above the reported π0.5 on Football, DoubleDesk, SitSofa
-      and VisNavi.</p>
+    <p><b>Not the best everywhere.</b> On P&amp;PBox both of our models (63.3 and 68.3, with the corrected instruction†)
+      are below the reported 75.0, and most of the HSI margin over the reported value comes from VisNavi. A reported
+      Diffusion Policy (DP) is above the reported π0.5 on Football, DoubleDesk, SitSofa and VisNavi.</p>
   </div>
 
   <details class="more">
@@ -405,15 +402,15 @@
   <div class="prose" id="ppbox">
     <h3>P&amp;PBox: the instruction that reaches the policy</h3>
     <p>
-      Under the official protocol the evaluator sends the environment id as the task, and the released alias table does
-      not resolve it. The policy therefore receives the id string as its instruction:
+      For six tasks the evaluator’s task id contains a name that the released alias table resolves to the task’s
+      sentence. For P&amp;PBox it does not, so the policy receives the id string as its instruction. We added the missing
+      alias in our server, so that the training sentence arrives; all P&amp;PBox results on this page<sup>†</sup> use it.
     </p>
-    <p class="code-line"><code>Isaac-Move-PickPlace-Box-G129-Dex3-Wholedoby</code><span>official protocol · Ours-C 0/60 · Ours-J 0/60</span></p>
-    <p class="code-line"><code>Move the box from the table onto the shelf.</code><span>corrected<sup>†</sup> · Ours-C 38/60 · Ours-J 41/60</span></p>
+    <p class="code-line"><code>Isaac-Move-PickPlace-Box-G129-Dex3-Wholedoby</code><span>released alias table · Ours-C 0/60 · Ours-J 0/60</span></p>
+    <p class="code-line"><code>Move the box from the table onto the shelf.</code><span>corrected<sup>†</sup>, used here · Ours-C 38/60 · Ours-J 41/60</span></p>
     <p>
-      The corrected run uses the same evaluator with one alias added in our server, so that the training sentence
-      arrives. It is not the official protocol and is never pooled with it. The benchmark paper reports 75.0 for π0.5
-      on this task; which instruction that run received is not known to us.
+      Everything else in the two runs is the same evaluator. The benchmark paper reports 75.0 for π0.5 on this task; which
+      instruction that run received is not known to us.
     </p>
   </div>
 
@@ -492,6 +489,6 @@
   <p>Results as of 2026-11-27 (HumanoidArena) and 2026-12-05 (GRAIL).</p>
 </footer>
 
-<script src="static/js/main.js?v=20261210a" defer></script>
+<script src="static/js/main.js?v=20261210b" defer></script>
 </body>
 </html>

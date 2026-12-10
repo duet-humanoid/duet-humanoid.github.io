@@ -55,7 +55,7 @@
       no: { file: "visnavi_failure", reason: "fall", note: "seed 0, scene 8 · 13.2 s" } }
   ];
 
-  // GRAIL, seven of the 13 tasks (the tiles under the HumanoidArena tiles). Successes out of 60 trials with the
+  // GRAIL, seven of the 13 tasks (the first block of tiles). Successes out of 60 trials with the
   // objects at placements not used in training. base = our own π0.5 (120k steps); ours = Ours-J with the code
   // loss switched off in stage 2 (80k steps), the model the page calls "Ours" in this block.
   var GRAIL = [
@@ -67,6 +67,14 @@
     { label: ["Manip", "ground"], base: 50, ours: 49 },
     { label: ["Manip", "table"], base: 42, ours: 48 }
   ];
+
+  // HumanoidArena in the same form: the official tasks of TASKS, the corrected P&PBox run attached to P&PBox.
+  function arenaPairs() {
+    var fix = TASKS.filter(function (t) { return t.dagger; })[0];
+    return TASKS.filter(function (t) { return !t.dagger; }).map(function (t) {
+      return { label: [t.label], base: 0, baseRate: t.ref, ours: t.j, dagger: t.key === "ppbox" ? fix.j : undefined };
+    });
+  }
 
   var COL = { ink: "#1f2933", sub: "#4a5562", muted: "#5b6776", line: "#e3e7ec", ref: "#9aa5b1", base: "#7b8794",
               c: "#c4609a", cl: "#e4b7d2", j: "#4a3f9f", jl: "#aea9d4" };
@@ -235,8 +243,10 @@
     box.appendChild(f.svg);
   }
 
-  // ---------------------------------------------------------------- GRAIL chart
-  function drawGrail(box, cond) {
+  // ---------------------------------------------------------------- paired card chart (GRAIL, HumanoidArena)
+  // o.groups: { label, base, ours [, baseRate, dagger] }, successes out of 60; o.quoted: the baseline is a reported
+  // rate (baseRate, %), drawn hollow and without an interval; dagger: a run outside the official protocol, drawn light.
+  function drawPairs(box, o) {
     var W = 820, H = 392, m = { l: 62, r: 12, t: 42, b: 64 };
     var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "group" });
     var ph = H - m.t - m.b;
@@ -248,10 +258,13 @@
     });
     svg.appendChild(el("text", { x: 14, y: m.t + ph / 2, "text-anchor": "middle", "font-size": 13, fill: COL.sub,
                                  transform: "rotate(-90 14 " + (m.t + ph / 2) + ")" }, "Success rate"));
-    function rbar(x, w, v, fill) {   // rounded at the data end, square on the baseline
+    function rbar(x, w, v, fill, stroke) {   // rounded at the data end, square on the baseline
+      if (v === 0) { var z = el("rect", { x: x, y: y0 - 2, width: w, height: 2, fill: stroke || fill }); svg.appendChild(z); return z; }
+      if (stroke) { x += 0.75; w -= 1.5; }
       var top = y(v), r = Math.max(0, Math.min(4, y0 - top));
       var p = el("path", { fill: fill, d: "M" + x + " " + y0 + " V" + (top + r) + " Q" + x + " " + top + " " + (x + r) + " " + top +
         " H" + (x + w - r) + " Q" + (x + w) + " " + top + " " + (x + w) + " " + (top + r) + " V" + y0 + " Z" });
+      if (stroke) { p.setAttribute("stroke", stroke); p.setAttribute("stroke-width", 1.5); }
       svg.appendChild(p);
       return p;
     }
@@ -263,21 +276,30 @@
       return (Number(a) === 0 ? "±" : d > 0 ? "+" : "−") + a;
     }
     var gw = 88, bw = 28, gap = 4, pad = (gw - 2 * bw - gap) / 2, shift = 38;
-    var groups = GRAIL.map(function (t) { return { label: t.label, n: N, base: t.base, ours: t.ours }; });
-    var sum = { label: ["7-task", "average"], n: N * GRAIL.length, base: 0, ours: 0, sum: true };
-    GRAIL.forEach(function (t) { sum.base += t.base; sum.ours += t.ours; });
+    var groups = o.groups.map(function (t) {
+      return { label: t.label, n: N, base: t.base, ours: t.ours, rate: o.quoted ? t.baseRate : pct(t.base, N), dagger: t.dagger };
+    });
+    var sum = { label: ["7-task", "average"], n: N * groups.length, base: 0, ours: 0, rate: 0, sum: true };
+    groups.forEach(function (g) { sum.base += g.base; sum.ours += g.ours; sum.rate += g.rate / groups.length; });
     groups.push(sum);
     groups.forEach(function (g, i) {
       var gx = m.l + 6 + i * gw + (g.sum ? shift : 0), xb = gx + pad, xo = xb + bw + gap;
-      var vb = pct(g.base, g.n), vo = pct(g.ours, g.n), cb = wilson(g.base, g.n), co = wilson(g.ours, g.n);
+      var vb = g.rate, vo = pct(g.ours, g.n), cb = o.quoted ? null : wilson(g.base, g.n), co = wilson(g.ours, g.n);
       var name = g.label.join(" ");
-      [[xb, g.base, vb, cb, "π0.5, our own run", COL.base], [xo, g.ours, vo, co, "Ours", COL.j]].forEach(function (q) {
-        var r = rbar(q[0], bw, q[2], q[5]);
+      if (g.dagger !== undefined) {
+        var vd = pct(g.dagger, N), dr = rbar(xo, bw, vd, COL.jl, COL.j);
+        label(f, xo + bw / 2, y(vd) + 17, fmt(vd, 0) + "†", { size: 12.5 });
+        hit(dr, o.ours + " · " + name + " with the corrected instruction†: " + g.dagger + " of " + N + " = " + fmt(vd) + " % (not the official protocol)");
+      }
+      [[xb, g.base, vb, cb, o.base, o.quoted ? "#ffffff" : COL.base, o.quoted ? COL.ref : null],
+       [xo, g.ours, vo, co, o.ours, COL.j, null]].forEach(function (q) {
+        var r = rbar(q[0], bw, q[2], q[5], q[6]);
+        if (!q[3]) { hit(r, q[4] + " · " + name + ": " + fmt(q[2]) + " % (benchmark paper, not run by us)"); return; }
         tick(q[0] + bw / 2, q[3][0], q[3][1]);
-        hit(r, q[4] + " · " + name + ", " + cond + ": " + q[1] + " of " + g.n + " = " + fmt(q[2]) +
+        hit(r, q[4] + " · " + name + ", " + o.cond + ": " + q[1] + " of " + g.n + " = " + fmt(q[2]) +
                " % (95 % interval " + fmt(q[3][0]) + " to " + fmt(q[3][1]) + ")");
       });
-      var top = Math.min(y(cb[1]), y(co[1]));
+      var top = Math.min(cb ? y(cb[1]) : y(vb), y(co[1]));
       if (g.sum) {   // the level of Ours as a dashed line, and the step from the baseline to it
         svg.appendChild(el("line", { x1: gx + pad - 12, x2: gx + gw - pad + 12, y1: y(vo), y2: y(vo), stroke: COL.j,
                                      "stroke-width": 1.5, "stroke-dasharray": "5 4" }));
@@ -292,8 +314,7 @@
       }
       g.label.forEach(function (line, j) { label(f, gx + gw / 2, y0 + 22 + 17 * j, line, { size: 14, fill: COL.sub, bold: !!g.sum }); });
     });
-    svg.setAttribute("aria-label", "Bar chart of success rate on seven GRAIL tasks and their average, " + cond +
-      ", for our own π0.5 and Ours. The numbers are in the table above the chart.");
+    svg.setAttribute("aria-label", o.aria + " The numbers are in the table above the chart.");
     box.appendChild(svg);
   }
 
@@ -404,7 +425,11 @@
   if (b) drawSuites(b);
   if (t) fillTable(t);
   var gb = document.getElementById("chart-grail");
-  if (gb) drawGrail(gb, "unseen object placements");
+  if (gb) drawPairs(gb, { groups: GRAIL, base: "π0.5, our own run", ours: "Ours", cond: "unseen object placements",
+    aria: "Bar chart of success rate on seven GRAIL tasks and their average, unseen object placements, for our own π0.5 and Ours." });
+  var ab = document.getElementById("chart-arena");
+  if (ab) drawPairs(ab, { groups: arenaPairs(), quoted: true, base: "π0.5, reported", ours: "Ours-J", cond: "base test",
+    aria: "Bar chart of success rate on the seven HumanoidArena tasks and their average, for the π0.5 reported by the benchmark paper and Ours-J." });
   buildTabs();
   bindCopy();
   window.addEventListener("scroll", hideTip, { passive: true });

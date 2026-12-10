@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="static/css/style.css?v=20261209i">
+<link rel="stylesheet" href="static/css/style.css?v=20261210a">
 </head>
 <body>
 
@@ -46,49 +46,6 @@
     the policy predicts during training only.
   </p>
 </header>
-
-<section class="wrap" aria-label="Closed-loop rollouts on the seven tasks">
-  <div class="tiles">
-    <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/hero_football.jpg" src="static/videos/hero/football.mp4" aria-label="Rollout on Football"></video>
-      <figcaption><b>Football<sup>‡</sup></b><span>“Kick the football into the goal.”</span></figcaption>
-    </figure>
-    <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/hero_doubledesk.jpg" src="static/videos/hero/doubledesk.mp4" aria-label="Rollout on DoubleDesk"></video>
-      <figcaption><b>DoubleDesk</b><span>“Put the hammer from the right table into the basket on the left table.”</span></figcaption>
-    </figure>
-    <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/hero_ppbox.jpg" src="static/videos/hero/ppbox.mp4" aria-label="Rollout on P&amp;PBox with the corrected instruction"></video>
-      <figcaption><b>P&amp;PBox<sup>†</sup></b><span>“Move the box from the table onto the shelf.”</span></figcaption>
-    </figure>
-    <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/hero_opendoor.jpg" src="static/videos/hero/opendoor.mp4" aria-label="Rollout on OpenDoor"></video>
-      <figcaption><b>OpenDoor</b><span>“Open the door.”</span></figcaption>
-    </figure>
-    <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/hero_sitsofa.jpg" src="static/videos/hero/sitsofa.mp4" aria-label="Rollout on SitSofa"></video>
-      <figcaption><b>SitSofa</b><span>“Sit on the sofa.”</span></figcaption>
-    </figure>
-    <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/hero_boxing.jpg" src="static/videos/hero/boxing.mp4" aria-label="Rollout on Boxing"></video>
-      <figcaption><b>Boxing</b><span>“Strike the green markers on the punching bag.”</span></figcaption>
-    </figure>
-    <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/hero_visnavi.jpg" src="static/videos/hero/visnavi.mp4" aria-label="Rollout on VisNavi"></video>
-      <figcaption><b>VisNavi</b><span>“Avoid obstacles and move to the yellow marked area.”</span></figcaption>
-    </figure>
-    <div class="tile tile-note">
-      <p><b>7 tasks, one policy.</b> Closed-loop rollouts of Ours-J on HumanoidArena, seen from the robot’s front
-      camera: the image the policy sees. Real time.</p>
-      <p>One recorded success per task, fixed by rule: the success of median length.</p>
-    </div>
-  </div>
-  <p class="fine">
-    <sup>†</sup> P&amp;PBox run with the corrected instruction; not the official protocol (see
-    <a href="#ppbox">the instruction case</a>).
-    <sup>‡</sup> Football: our server sends the training sentence; the released server says “soccer ball”.
-  </p>
-</section>
 
 <section class="wrap" aria-label="Closed-loop rollouts on seven GRAIL tasks">
   <div class="tiles">
@@ -130,7 +87,7 @@
   <p class="fine">
     The policy sees the robot’s head and wrist cameras. The third-person view was rendered afterwards by replaying the
     recorded robot and object states in the same scene; physics was not simulated again. The clips were picked among
-    the scored successes for a clear view, not by a fixed rule as in the tiles above.
+    the scored successes for a clear view, not by a fixed rule as in the HumanoidArena tiles below.
   </p>
 
   <div class="board-head">
@@ -167,6 +124,86 @@
     against 96), and over all 13 tasks the two are level (317 against 323 of 780). On this subset the difference
     between the two models is not statistically significant (two-sided Fisher exact test on the sums,
     p&nbsp;=&nbsp;0.27).
+  </p>
+</section>
+
+<section class="wrap" aria-label="Closed-loop rollouts on the seven HumanoidArena tasks">
+  <div class="tiles">
+    <figure class="tile">
+      <video muted loop playsinline preload="none" poster="static/images/posters/hero_football.jpg?v=2" src="static/videos/hero/football.mp4?v=2" aria-label="Rollout on Football"></video>
+      <figcaption><b>Football<sup>‡</sup></b><span>“Kick the football into the goal.”</span></figcaption>
+    </figure>
+    <figure class="tile">
+      <video muted loop playsinline preload="none" poster="static/images/posters/hero_doubledesk.jpg?v=2" src="static/videos/hero/doubledesk.mp4?v=2" aria-label="Rollout on DoubleDesk"></video>
+      <figcaption><b>DoubleDesk</b><span>“Put the hammer from the right table into the basket on the left table.”</span></figcaption>
+    </figure>
+    <figure class="tile">
+      <video muted loop playsinline preload="none" poster="static/images/posters/hero_ppbox.jpg?v=2" src="static/videos/hero/ppbox.mp4?v=2" aria-label="Rollout on P&amp;PBox with the corrected instruction"></video>
+      <figcaption><b>P&amp;PBox<sup>†</sup></b><span>“Move the box from the table onto the shelf.”</span></figcaption>
+    </figure>
+    <figure class="tile">
+      <video muted loop playsinline preload="none" poster="static/images/posters/hero_opendoor.jpg?v=2" src="static/videos/hero/opendoor.mp4?v=2" aria-label="Rollout on OpenDoor"></video>
+      <figcaption><b>OpenDoor</b><span>“Open the door.”</span></figcaption>
+    </figure>
+    <figure class="tile">
+      <video muted loop playsinline preload="none" poster="static/images/posters/hero_sitsofa.jpg?v=2" src="static/videos/hero/sitsofa.mp4?v=2" aria-label="Rollout on SitSofa"></video>
+      <figcaption><b>SitSofa</b><span>“Sit on the sofa.”</span></figcaption>
+    </figure>
+    <figure class="tile">
+      <video muted loop playsinline preload="none" poster="static/images/posters/hero_boxing.jpg?v=2" src="static/videos/hero/boxing.mp4?v=2" aria-label="Rollout on Boxing"></video>
+      <figcaption><b>Boxing</b><span>“Strike the green markers on the punching bag.”</span></figcaption>
+    </figure>
+    <figure class="tile">
+      <video muted loop playsinline preload="none" poster="static/images/posters/hero_visnavi.jpg?v=2" src="static/videos/hero/visnavi.mp4?v=2" aria-label="Rollout on VisNavi"></video>
+      <figcaption><b>VisNavi</b><span>“Avoid obstacles and move to the yellow marked area.”</span></figcaption>
+    </figure>
+    <div class="tile tile-note">
+      <p><b>HumanoidArena, 7 tasks, one policy.</b> Closed-loop rollouts of Ours-J from the robot’s front camera: the
+      images the policy sees. <b>4× speed.</b></p>
+      <p>One recorded success per task, fixed by rule: the success of median length.</p>
+    </div>
+  </div>
+  <p class="fine">
+    <sup>†</sup> P&amp;PBox run with the corrected instruction; not the official protocol (see
+    <a href="#ppbox">the instruction case</a>).
+    <sup>‡</sup> Football: our server sends the training sentence; the released server says “soccer ball”.
+    The benchmark renders this camera only when the policy is asked for its next actions, every 0.4&nbsp;s; the tiles
+    show each of those images once, ten per second.
+  </p>
+
+  <div class="board-head">
+    <h3>Results, task by task <span>Ours-J and the π0.5 reported by the benchmark paper on the seven HumanoidArena tasks, base test</span></h3>
+    <p>Success rate (%) <small>with our successes: of 60 per task, 420 for the average</small></p>
+  </div>
+  <div class="table-scroll">
+    <table class="board" id="table-arena7" aria-describedby="arena7-cap">
+      <thead><tr><th scope="col">Policy</th><th scope="col">Football<sup>‡</sup></th><th scope="col">DoubleDesk</th><th scope="col">P&amp;PBox</th><th scope="col">OpenDoor</th><th scope="col">SitSofa</th><th scope="col">Boxing</th><th scope="col">VisNavi</th><th scope="col" class="agg">7-task avg</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">π0.5, reported <small>(not run by us)</small></th><td>10.0</td><td>30.0</td><td class="best">75.0</td><td>85.0</td><td>70.0</td><td>71.7</td><td>35.0</td><td class="agg">53.8</td></tr>
+        <tr class="ours"><th scope="row">Ours-J</th><td class="best">60.0 <small>36</small></td><td class="best">33.3 <small>20</small></td><td>0.0 <small>0</small><span class="alt">68.3<sup>†</sup> <small>41</small></span></td><td class="best">91.7 <small>55</small></td><td class="best">90.0 <small>54</small></td><td class="best">88.3 <small>53</small></td><td class="best">90.0 <small>54</small></td><td class="best agg">64.8 <small>272</small></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="chart-card">
+    <h3>HumanoidArena, seven tasks: base test</h3>
+    <div class="legend" aria-hidden="true">
+      <span><i class="sw sw-ref"></i>π0.5, reported (not run by us)</span>
+      <span><i class="sw sw-j"></i>Ours-J</span>
+      <span><i class="sw sw-jd"></i>† corrected instruction</span>
+      <span>number above each pair: Ours-J − π0.5, percentage points</span>
+    </div>
+    <div class="chart-scroll"><div id="chart-arena" class="chart-box"></div></div>
+  </div>
+  <p class="fine" id="arena7-cap">
+    <b>This is not a controlled comparison like the one on GRAIL.</b> The π0.5 values are quoted from the benchmark
+    paper (Table S8, one π0.5 trained on the seven tasks): another implementation, with about twice our
+    action-supervised samples. <b>Ours-J</b> kept the code losses on in stage 2, so it is not the model called Ours in
+    the GRAIL block. One training run; the whiskers are 95&nbsp;% Wilson intervals over our evaluation episodes.
+  </p>
+  <p class="fine">
+    P&amp;PBox counts as 0 of 60 in the average: under the official protocol the policy receives the environment id
+    instead of an instruction. <sup>†</sup> With the corrected instruction Ours-J solves 41 of 60; that run is not
+    official and is not in the average. More in <a href="#results">the detailed results</a>.
   </p>
 </section>
 
@@ -385,7 +422,8 @@
     <p>
       One success and one failure of Ours-J per task. The episodes are fixed by rule and never exchanged for a
       better-looking one: the recorded success of median length, and the first recorded episode with the most frequent
-      failure reason.
+      failure reason. The clips run in real time and step every 0.4&nbsp;s, because the benchmark renders the robot’s
+      camera only when the policy is asked for its next actions.
     </p>
   </div>
   <div class="tabs" role="tablist" aria-label="Task" id="task-tabs"></div>
@@ -454,6 +492,6 @@
   <p>Results as of 2026-11-27 (HumanoidArena) and 2026-12-05 (GRAIL).</p>
 </footer>
 
-<script src="static/js/main.js?v=20261209i" defer></script>
+<script src="static/js/main.js?v=20261210a" defer></script>
 </body>
 </html>

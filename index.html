@@ -130,44 +130,44 @@
 <section class="wrap" aria-label="Closed-loop rollouts on the seven HumanoidArena tasks">
   <div class="tiles">
     <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/hero_football.jpg?v=2" src="static/videos/hero/football.mp4?v=2" aria-label="Rollout on Football"></video>
+      <video muted loop playsinline preload="none" poster="static/images/posters/hero_football.jpg?v=3" src="static/videos/hero/football.mp4?v=3" aria-label="Third-person recording of Ours on Football"></video>
       <figcaption><b>Football<sup>‡</sup></b><span>“Kick the football into the goal.”</span></figcaption>
     </figure>
     <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/hero_doubledesk.jpg?v=2" src="static/videos/hero/doubledesk.mp4?v=2" aria-label="Rollout on DoubleDesk"></video>
+      <video muted loop playsinline preload="none" poster="static/images/posters/hero_doubledesk.jpg?v=3" src="static/videos/hero/doubledesk.mp4?v=3" aria-label="Third-person recording of Ours on DoubleDesk"></video>
       <figcaption><b>DoubleDesk</b><span>“Put the hammer from the right table into the basket on the left table.”</span></figcaption>
     </figure>
     <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/hero_ppbox.jpg?v=2" src="static/videos/hero/ppbox.mp4?v=2" aria-label="Rollout on P&amp;PBox"></video>
+      <video muted loop playsinline preload="none" poster="static/images/posters/hero_ppbox.jpg?v=3" src="static/videos/hero/ppbox.mp4?v=3" aria-label="Third-person recording of Ours on P&amp;PBox"></video>
       <figcaption><b>P&amp;PBox<sup>†</sup></b><span>“Move the box from the table onto the shelf.”</span></figcaption>
     </figure>
     <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/hero_opendoor.jpg?v=2" src="static/videos/hero/opendoor.mp4?v=2" aria-label="Rollout on OpenDoor"></video>
+      <video muted loop playsinline preload="none" poster="static/images/posters/hero_opendoor.jpg?v=3" src="static/videos/hero/opendoor.mp4?v=3" aria-label="Third-person recording of Ours on OpenDoor"></video>
       <figcaption><b>OpenDoor</b><span>“Open the door.”</span></figcaption>
     </figure>
     <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/hero_sitsofa.jpg?v=2" src="static/videos/hero/sitsofa.mp4?v=2" aria-label="Rollout on SitSofa"></video>
+      <video muted loop playsinline preload="none" poster="static/images/posters/hero_sitsofa.jpg?v=3" src="static/videos/hero/sitsofa.mp4?v=3" aria-label="Third-person recording of Ours on SitSofa"></video>
       <figcaption><b>SitSofa</b><span>“Sit on the sofa.”</span></figcaption>
     </figure>
     <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/hero_boxing.jpg?v=2" src="static/videos/hero/boxing.mp4?v=2" aria-label="Rollout on Boxing"></video>
+      <video muted loop playsinline preload="none" poster="static/images/posters/hero_boxing.jpg?v=3" src="static/videos/hero/boxing.mp4?v=3" aria-label="Third-person recording of Ours on Boxing"></video>
       <figcaption><b>Boxing</b><span>“Strike the green markers on the punching bag.”</span></figcaption>
     </figure>
     <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/hero_visnavi.jpg?v=2" src="static/videos/hero/visnavi.mp4?v=2" aria-label="Rollout on VisNavi"></video>
+      <video muted loop playsinline preload="none" poster="static/images/posters/hero_visnavi.jpg?v=3" src="static/videos/hero/visnavi.mp4?v=3" aria-label="Third-person recording of Ours on VisNavi"></video>
       <figcaption><b>VisNavi</b><span>“Avoid obstacles and move to the yellow marked area.”</span></figcaption>
     </figure>
     <div class="tile tile-note">
-      <p><b>HumanoidArena, 7 tasks, one policy.</b> Closed-loop rollouts of Ours-J from the robot’s front camera: the
-      images the policy sees. <b>4× speed.</b></p>
-      <p>One recorded success per task, fixed by rule: the success of median length.</p>
+      <p><b>HumanoidArena, 7 tasks, one policy.</b> Closed-loop rollouts of Ours, filmed by an extra third-person camera
+      that the policy does not see. <b>Real time.</b></p>
+      <p>One success per task, from separate runs made for these recordings, not from the evaluation episodes.</p>
     </div>
   </div>
   <p class="fine">
     <sup>†</sup> P&amp;PBox with the corrected instruction (see <a href="#ppbox">the instruction case</a>).
     <sup>‡</sup> Football: our server sends the training sentence; the released server says “soccer ball”.
-    The benchmark renders this camera only when the policy is asked for its next actions, every 0.4&nbsp;s; the tiles
-    show each of those images once, ten per second.
+    Ours follows the recipe of the GRAIL block (code losses off in stage 2), with 100k steps instead of 80k. The
+    pictures are cropped to 4:3.
   </p>
 
   <div class="board-head">

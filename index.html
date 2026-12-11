@@ -169,34 +169,34 @@
   </p>
 
   <div class="board-head">
-    <h3>Results, task by task <span>Ours and the π0.5 reported by the benchmark paper on the seven HumanoidArena tasks, base test</span></h3>
-    <p>Success rate (%) <small>with our successes: of 60 per task, 420 for the average</small></p>
+    <h3>Results, task by task <span>Ours and our own π0.5 on the seven HumanoidArena tasks, base test</span></h3>
+    <p>Success rate (%) <small>with successes: of 60 per task, 420 for the average</small></p>
   </div>
   <div class="table-scroll">
     <table class="board" id="table-arena7" aria-describedby="arena7-cap">
       <thead><tr><th scope="col">Policy</th><th scope="col">Football<sup>‡</sup></th><th scope="col">DoubleDesk</th><th scope="col">P&amp;PBox<sup>†</sup></th><th scope="col">OpenDoor</th><th scope="col">SitSofa</th><th scope="col">Boxing</th><th scope="col">VisNavi</th><th scope="col" class="agg">7-task avg</th></tr></thead>
       <tbody>
-        <tr><th scope="row">π0.5, reported <small>(not run by us)</small></th><td>10.0</td><td>30.0</td><td class="best">75.0</td><td class="best">85.0</td><td>70.0</td><td>71.7</td><td>35.0</td><td class="agg">53.8</td></tr>
-        <tr class="ours"><th scope="row">Ours</th><td class="best">63.3 <small>38</small></td><td class="best">41.7 <small>25</small></td><td>60.0 <small>36</small></td><td>83.3 <small>50</small></td><td class="best">85.0 <small>51</small></td><td class="best">75.0 <small>45</small></td><td class="best">86.7 <small>52</small></td><td class="best agg">70.7 <small>297</small></td></tr>
+        <tr><th scope="row">π0.5, our own run</th><td class="best">63.3 <small>38</small></td><td>33.3 <small>20</small></td><td class="best">65.0 <small>39</small></td><td>80.0 <small>48</small></td><td class="best">86.7 <small>52</small></td><td>71.7 <small>43</small></td><td>83.3 <small>50</small></td><td class="agg">69.0 <small>290</small></td></tr>
+        <tr class="ours"><th scope="row">Ours</th><td class="best">63.3 <small>38</small></td><td class="best">41.7 <small>25</small></td><td>60.0 <small>36</small></td><td class="best">83.3 <small>50</small></td><td>85.0 <small>51</small></td><td class="best">75.0 <small>45</small></td><td class="best">86.7 <small>52</small></td><td class="best agg">70.7 <small>297</small></td></tr>
       </tbody>
     </table>
   </div>
   <div class="chart-card">
     <h3>HumanoidArena, seven tasks: base test</h3>
     <div class="legend" aria-hidden="true">
-      <span><i class="sw sw-ref"></i>π0.5, reported (not run by us)</span>
+      <span><i class="sw sw-base"></i>π0.5, our own run</span>
       <span><i class="sw sw-j"></i>Ours</span>
       <span>number above each pair: Ours − π0.5, percentage points</span>
     </div>
     <div class="chart-scroll"><div id="chart-arena" class="chart-box"></div></div>
   </div>
   <p class="fine" id="arena7-cap">
-    <b>This is not a controlled comparison like the one on GRAIL.</b> The π0.5 values are quoted from the benchmark
-    paper (Table S8, one π0.5 trained on the seven tasks): another implementation, with about 1.7 times our
-    action-supervised samples. <b>Ours</b> is the recipe of the GRAIL block with 100k steps in stage 2. An earlier
-    variant that kept the code losses on in stage 2, Ours-J, reached 74.5&nbsp;% (313 of 420); see
-    <a href="#results">the detailed results</a>. One training run; the whiskers are 95&nbsp;% Wilson intervals over our
-    evaluation episodes.
+    Our own π0.5 is trained on the same 700 demonstrations for 120k steps, as many action-supervised samples as Ours
+    (3.84&nbsp;M), and evaluated with the same evaluator and the same 420 episode seeds. <b>The difference is not
+    statistically significant</b> (exact McNemar test on the paired episodes, p&nbsp;=&nbsp;0.61). <b>Ours</b> is the
+    recipe of the GRAIL block with 100k steps in stage 2. One training run per model; the whiskers are 95&nbsp;%
+    Wilson intervals over the evaluation episodes. The benchmark paper reports 53.8&nbsp;% for its own π0.5 (Table S8),
+    15 points below our own run; see <a href="#results">the detailed results</a>.
   </p>
   <p class="fine">
     <sup>†</sup> P&amp;PBox is run with the corrected instruction: the benchmark’s released alias table does not resolve
@@ -232,8 +232,9 @@
     <li><b>0</b><span>extra parameters or steps at test time; the code readout exists in training only</span></li>
   </ul>
   <p class="callout">
-    What these numbers do not show: we have not run a π0.5 of our own on HumanoidArena and there is no ablation, so the
-    closed-loop results do not isolate the effect of the code targets. <a href="#limits">Limits are listed below.</a>
+    What these numbers do not show: on both benchmarks the difference to our own π0.5 is not statistically
+    significant, and there is no ablation, so the closed-loop results do not isolate the effect of the code targets.
+    <a href="#limits">Limits are listed below.</a>
   </p>
 </section>
 
@@ -398,10 +399,13 @@
     </p>
     <p>
       <b>Ours</b>, the model of the tiles and the table at the top, switches those losses off. Here that did not help:
-      297 successes of 420 (70.7&nbsp;%) against 313 (74.5&nbsp;%) for Ours-J. Over the seven tasks the difference is
-      not statistically significant (two-sided Fisher exact test, p&nbsp;=&nbsp;0.25); on the four HSI tasks alone Ours
-      is lower (198 against 216 of 240, p&nbsp;=&nbsp;0.02, not corrected for looking at a subset). The two runs also
-      differ in length: 100k and 80k steps in stage 2, one training run each.
+      297 successes of 420 (70.7&nbsp;%) against 313 (74.5&nbsp;%) for Ours-J and 290 (69.0&nbsp;%) for our own π0.5.
+      All models ran the same 420 episode seeds, so we compare episode by episode (exact McNemar tests, not corrected
+      for the three comparisons): Ours against Ours-J p&nbsp;=&nbsp;0.16, Ours against our π0.5 p&nbsp;=&nbsp;0.61,
+      Ours-J against our π0.5 p&nbsp;=&nbsp;0.045. On the four HSI tasks Ours-J is ahead of both: 216 of 240 against
+      198 for Ours (p&nbsp;=&nbsp;0.01) and 193 for our π0.5 (p&nbsp;&lt;&nbsp;0.001), also not corrected. The runs
+      differ in length (stage 2: 100k steps for Ours, 80k for Ours-J), Ours-J was evaluated with another grouping of
+      the episodes per simulator process, and there is one training run each.
     </p>
   </div>
 
@@ -424,11 +428,13 @@
   <div id="tip" class="tip" role="status" aria-live="polite" hidden></div>
 
   <div class="notes">
-    <p><b>The π0.5 bars are quoted, not measured by us.</b> They are the numbers the benchmark paper reports for one
+    <p><b>The π0.5 bars in this chart are quoted, not measured by us.</b> They are the numbers the benchmark paper reports for one
       π0.5 trained on the seven tasks (its Table S8). That model is another π0.5 implementation and, if it used the
       settings of that paper’s Table S6, saw about twice our action-supervised samples: 6.4&nbsp;M against 3.20&nbsp;M
       (Ours-J) and 2.56&nbsp;M (Ours-C). A gap between a filled and a hollow bar mixes method, implementation, recipe
-      and evaluation machine.</p>
+      and evaluation machine. Our own π0.5, trained and evaluated like our models, reaches 69.0&nbsp;%, 15 points more
+      than the reported average. Almost all of that gap comes from Football (63.3 against 10.0) and VisNavi (83.3 against
+      35.0); the other five tasks average 67.3&nbsp;% in our run and 66.3&nbsp;% as reported.</p>
     <p><b>Intervals.</b> Whiskers are 95&nbsp;% Wilson intervals over the 60 evaluation episodes. Each model comes
       from one training run (seed 42), so the intervals do not cover training variance. Suite averages carry no
       interval here.</p>
@@ -481,7 +487,7 @@
   <h2>What these results do not show</h2>
   <ul class="limits">
     <li><b>No cause for the closed-loop result.</b> There is no ablation without the code targets, without the human
-      rows or with one codebook only, and no π0.5 of our own on HumanoidArena.</li>
+      rows or with one codebook only, and Ours does not differ significantly from our own π0.5 on either benchmark.</li>
     <li><b>No claim that two codebooks beat one.</b> No such run exists for this design.</li>
     <li><b>No “shared” token space.</b> Probes find the embodiment at 71 to 97&nbsp;%. The supported statement is about
       paired motions.</li>
@@ -540,7 +546,7 @@
   <p>Results as of 2026-11-27 (HumanoidArena) and 2026-12-05 (GRAIL).</p>
 </footer>
 
-<script src="static/js/main.js?v=20261210g" defer></script>
+<script src="static/js/main.js?v=20261211a" defer></script>
 <script src="static/js/tsne.js?v=20261210f"></script>
 </body>
 </html>

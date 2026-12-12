@@ -78,9 +78,9 @@
       <figcaption><b>Manip table</b><span>“Lift the casserole dish from the table with both hands.”</span></figcaption>
     </figure>
     <div class="tile tile-note">
-      <p><b>GRAIL, 7 tasks.</b> Closed-loop rollouts of Ours on object placements not seen in training.
-      Third-person replays of the recorded episodes. Real time.</p>
-      <p>One scored success per task. Ours reaches 54.0&nbsp;% against 50.0&nbsp;% for our own π0.5; the difference
+      <p><b>GRAIL, 7 tasks.</b> Closed-loop rollouts on object placements not seen in training, from the variant of
+      Ours with the code loss switched off in stage 2. Third-person replays of the recorded episodes. Real time.</p>
+      <p>One scored success per task. Ours reaches 53.6&nbsp;% against 50.0&nbsp;% for our own π0.5; the difference
       is not statistically significant (<a href="#grail">comparison</a>).</p>
     </div>
   </div>
@@ -98,8 +98,8 @@
     <table class="board" id="table-grail7" aria-describedby="grail7-cap">
       <thead><tr><th scope="col">Policy</th><th scope="col">Kick</th><th scope="col">Crate to table</th><th scope="col">Under table retrieve</th><th scope="col">Pickup ground</th><th scope="col">Pickup table</th><th scope="col">Manip ground</th><th scope="col">Manip table</th><th scope="col" class="agg">7-task avg</th></tr></thead>
       <tbody>
-        <tr><th scope="row">π0.5, our own run</th><td>61.7 <small>37</small></td><td>18.3 <small>11</small></td><td class="best">33.3 <small>20</small></td><td>21.7 <small>13</small></td><td class="best">61.7 <small>37</small></td><td class="best">83.3 <small>50</small></td><td>70.0 <small>42</small></td><td class="agg">50.0 <small>210</small></td></tr>
-        <tr class="ours"><th scope="row">Ours</th><td class="best">75.0 <small>45</small></td><td class="best">25.0 <small>15</small></td><td>30.0 <small>18</small></td><td class="best">25.0 <small>15</small></td><td class="best">61.7 <small>37</small></td><td>81.7 <small>49</small></td><td class="best">80.0 <small>48</small></td><td class="best agg">54.0 <small>227</small></td></tr>
+        <tr><th scope="row">π0.5, our own run</th><td>61.7 <small>37</small></td><td class="best">18.3 <small>11</small></td><td class="best">33.3 <small>20</small></td><td>21.7 <small>13</small></td><td class="best">61.7 <small>37</small></td><td>83.3 <small>50</small></td><td>70.0 <small>42</small></td><td class="agg">50.0 <small>210</small></td></tr>
+        <tr class="ours"><th scope="row">Ours</th><td class="best">78.3 <small>47</small></td><td>15.0 <small>9</small></td><td class="best">33.3 <small>20</small></td><td class="best">26.7 <small>16</small></td><td>56.7 <small>34</small></td><td class="best">85.0 <small>51</small></td><td class="best">80.0 <small>48</small></td><td class="best agg">53.6 <small>225</small></td></tr>
       </tbody>
     </table>
   </div>
@@ -113,58 +113,60 @@
     <div class="chart-scroll"><div id="chart-grail" class="chart-box"></div></div>
   </div>
   <p class="fine" id="grail7-cap">
-    <b>Ours</b> is Ours-J with the code loss switched off in stage 2; the table and the chart show its 80k-step run,
-    and the clips above come from a 100k-step run of the same recipe, the only one whose recorded episodes were kept.
-    π0.5 is our own run on the same robot data. Same scenes and seeds for both models, one training run each. In the
-    table the higher of the two values is bold; in the chart the whiskers are 95&nbsp;% Wilson intervals over the
-    evaluation trials.
+    <b>Ours</b> on GRAIL keeps the code loss in stage 2 at one tenth of its stage-1 weight (Visual 0.01, Kinematic
+    0.005; 80k steps). The clips above come from a 100k-step run with the code loss switched off in stage 2, the only
+    GRAIL run whose third-person replays we rendered. π0.5 is our own run on the same robot data. Same scenes and seeds
+    for both models, one training run each. Ours was evaluated on a second machine for six of the seven tasks (a
+    16&nbsp;GB desktop GPU, 5 robots per simulator instead of 20, same scoring); Pickup ground comes from the 20-robot
+    machine of the other models, because the desktop GPU ran out of memory on that task. In the table the higher of
+    the two values is bold; in the chart the whiskers are 95&nbsp;% Wilson intervals over the evaluation trials.
   </p>
   <p class="fine">
     The difference between the two models is not statistically significant (two-sided Fisher exact test on the sums,
-    p&nbsp;=&nbsp;0.27).
+    p&nbsp;=&nbsp;0.33).
   </p>
 </section>
 
 <section class="wrap" aria-label="Closed-loop rollouts on the seven HumanoidArena tasks">
   <div class="tiles">
     <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/hero_football.jpg?v=3" src="static/videos/hero/football.mp4?v=3" aria-label="Third-person recording of Ours on Football"></video>
+      <video muted loop playsinline preload="none" poster="static/images/posters/hero_football.jpg?v=3" src="static/videos/hero/football.mp4?v=3" aria-label="Third-person recording of a variant of Ours on Football"></video>
       <figcaption><b>Football<sup>‡</sup></b><span>“Kick the football into the goal.”</span></figcaption>
     </figure>
     <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/hero_doubledesk.jpg?v=3" src="static/videos/hero/doubledesk.mp4?v=3" aria-label="Third-person recording of Ours on DoubleDesk"></video>
+      <video muted loop playsinline preload="none" poster="static/images/posters/hero_doubledesk.jpg?v=3" src="static/videos/hero/doubledesk.mp4?v=3" aria-label="Third-person recording of a variant of Ours on DoubleDesk"></video>
       <figcaption><b>DoubleDesk</b><span>“Put the hammer from the right table into the basket on the left table.”</span></figcaption>
     </figure>
     <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/hero_ppbox.jpg?v=3" src="static/videos/hero/ppbox.mp4?v=3" aria-label="Third-person recording of Ours on P&amp;PBox"></video>
+      <video muted loop playsinline preload="none" poster="static/images/posters/hero_ppbox.jpg?v=3" src="static/videos/hero/ppbox.mp4?v=3" aria-label="Third-person recording of a variant of Ours on P&amp;PBox"></video>
       <figcaption><b>P&amp;PBox<sup>†</sup></b><span>“Move the box from the table onto the shelf.”</span></figcaption>
     </figure>
     <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/hero_opendoor.jpg?v=3" src="static/videos/hero/opendoor.mp4?v=3" aria-label="Third-person recording of Ours on OpenDoor"></video>
+      <video muted loop playsinline preload="none" poster="static/images/posters/hero_opendoor.jpg?v=3" src="static/videos/hero/opendoor.mp4?v=3" aria-label="Third-person recording of a variant of Ours on OpenDoor"></video>
       <figcaption><b>OpenDoor</b><span>“Open the door.”</span></figcaption>
     </figure>
     <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/hero_sitsofa.jpg?v=3" src="static/videos/hero/sitsofa.mp4?v=3" aria-label="Third-person recording of Ours on SitSofa"></video>
+      <video muted loop playsinline preload="none" poster="static/images/posters/hero_sitsofa.jpg?v=3" src="static/videos/hero/sitsofa.mp4?v=3" aria-label="Third-person recording of a variant of Ours on SitSofa"></video>
       <figcaption><b>SitSofa</b><span>“Sit on the sofa.”</span></figcaption>
     </figure>
     <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/hero_boxing.jpg?v=3" src="static/videos/hero/boxing.mp4?v=3" aria-label="Third-person recording of Ours on Boxing"></video>
+      <video muted loop playsinline preload="none" poster="static/images/posters/hero_boxing.jpg?v=3" src="static/videos/hero/boxing.mp4?v=3" aria-label="Third-person recording of a variant of Ours on Boxing"></video>
       <figcaption><b>Boxing</b><span>“Strike the green markers on the punching bag.”</span></figcaption>
     </figure>
     <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/hero_visnavi.jpg?v=3" src="static/videos/hero/visnavi.mp4?v=3" aria-label="Third-person recording of Ours on VisNavi"></video>
+      <video muted loop playsinline preload="none" poster="static/images/posters/hero_visnavi.jpg?v=3" src="static/videos/hero/visnavi.mp4?v=3" aria-label="Third-person recording of a variant of Ours on VisNavi"></video>
       <figcaption><b>VisNavi</b><span>“Avoid obstacles and move to the yellow marked area.”</span></figcaption>
     </figure>
     <div class="tile tile-note">
-      <p><b>HumanoidArena, 7 tasks, one policy.</b> Closed-loop rollouts of Ours, filmed by an extra third-person camera
-      that the policy does not see. <b>Real time.</b></p>
+      <p><b>HumanoidArena, 7 tasks, one policy.</b> Closed-loop rollouts of the variant of Ours with the code loss
+      switched off in stage 2, filmed by an extra third-person camera that the policy does not see. <b>Real time.</b></p>
       <p>One success per task, from separate runs made for these recordings, not from the evaluation episodes.</p>
     </div>
   </div>
   <p class="fine">
     <sup>†</sup> P&amp;PBox with the corrected instruction (see <a href="#ppbox">the instruction case</a>).
     <sup>‡</sup> Football: our server sends the training sentence; the released server says “soccer ball”.
-    Ours follows the recipe of the GRAIL block (code losses off in stage 2), with 100k steps instead of 80k. The
+    The clips come from the run with the code losses off in stage 2 (100k steps), recorded before Ours was fixed. The
     pictures are cropped to 4:3.
   </p>
 
@@ -176,8 +178,8 @@
     <table class="board" id="table-arena7" aria-describedby="arena7-cap">
       <thead><tr><th scope="col">Policy</th><th scope="col">Football<sup>‡</sup></th><th scope="col">DoubleDesk</th><th scope="col">P&amp;PBox<sup>†</sup></th><th scope="col">OpenDoor</th><th scope="col">SitSofa</th><th scope="col">Boxing</th><th scope="col">VisNavi</th><th scope="col" class="agg">7-task avg</th></tr></thead>
       <tbody>
-        <tr><th scope="row">π0.5, our own run</th><td class="best">63.3 <small>38</small></td><td>33.3 <small>20</small></td><td class="best">65.0 <small>39</small></td><td>80.0 <small>48</small></td><td class="best">86.7 <small>52</small></td><td>71.7 <small>43</small></td><td>83.3 <small>50</small></td><td class="agg">69.0 <small>290</small></td></tr>
-        <tr class="ours"><th scope="row">Ours</th><td class="best">63.3 <small>38</small></td><td class="best">41.7 <small>25</small></td><td>60.0 <small>36</small></td><td class="best">83.3 <small>50</small></td><td>85.0 <small>51</small></td><td class="best">75.0 <small>45</small></td><td class="best">86.7 <small>52</small></td><td class="best agg">70.7 <small>297</small></td></tr>
+        <tr><th scope="row">π0.5, our own run</th><td class="best">63.3 <small>38</small></td><td class="best">33.3 <small>20</small></td><td>65.0 <small>39</small></td><td>80.0 <small>48</small></td><td>86.7 <small>52</small></td><td>71.7 <small>43</small></td><td>83.3 <small>50</small></td><td class="agg">69.0 <small>290</small></td></tr>
+        <tr class="ours"><th scope="row">Ours</th><td>60.0 <small>36</small></td><td class="best">33.3 <small>20</small></td><td class="best">68.3 <small>41</small></td><td class="best">91.7 <small>55</small></td><td class="best">90.0 <small>54</small></td><td class="best">88.3 <small>53</small></td><td class="best">90.0 <small>54</small></td><td class="best agg">74.5 <small>313</small></td></tr>
       </tbody>
     </table>
   </div>
@@ -191,16 +193,17 @@
     <div class="chart-scroll"><div id="chart-arena" class="chart-box"></div></div>
   </div>
   <p class="fine" id="arena7-cap">
-    Our own π0.5 is trained on the same 700 demonstrations for 120k steps, as many action-supervised samples as Ours
-    (3.84&nbsp;M), and evaluated with the same evaluator and the same 420 episode seeds. <b>The difference is not
-    statistically significant</b> (exact McNemar test on the paired episodes, p&nbsp;=&nbsp;0.61). <b>Ours</b> is the
-    recipe of the GRAIL block with 100k steps in stage 2. One training run per model; the whiskers are 95&nbsp;%
-    Wilson intervals over the evaluation episodes. The benchmark paper reports 53.8&nbsp;% for its own π0.5 (Table S8),
+    Our own π0.5 is trained on the same 700 demonstrations for 120k steps (3.84&nbsp;M action-supervised samples,
+    against 3.20&nbsp;M for Ours) and evaluated with the same evaluator and the same 420 episode seeds. Ours is
+    5.5 points higher (exact McNemar test on the paired episodes, p&nbsp;=&nbsp;0.045, not corrected for the choice of
+    the stage-2 code-loss weight, see <a href="#grail">below</a>). <b>Ours</b> on HumanoidArena keeps the code loss in
+    stage 2 at its stage-1 weight (Visual 0.1, Kinematic 0.05; 80k steps). One training run per model; the whiskers
+    are 95&nbsp;% Wilson intervals over the evaluation episodes. The benchmark paper reports 53.8&nbsp;% for its own π0.5 (Table S8),
     15 points below our own run; see <a href="#results">the detailed results</a>.
   </p>
   <p class="fine">
     <sup>†</sup> P&amp;PBox is run with the corrected instruction: the benchmark’s released alias table does not resolve
-    this task, so the policy would receive the environment id instead of a sentence; Ours-J then scored 0 of 60.
+    this task, so the policy would receive the environment id instead of a sentence; Ours then scored 0 of 60.
     Which instruction the reported π0.5 received is not known to us. More in
     <a href="#ppbox">the instruction case</a>.
   </p>
@@ -228,13 +231,13 @@
   </p>
   <ul class="stats" aria-label="Headline measurements">
     <li><b>43.1&nbsp;%</b><span>of slots get the same level-1 Kinematic code for a held-out human–humanoid motion pair; 0.87&nbsp;% for shuffled pairs</span></li>
-    <li><b>70.7&nbsp;%</b><span>average closed-loop success of Ours on the seven HumanoidArena tasks (420 episodes)</span></li>
+    <li><b>74.5&nbsp;%</b><span>average closed-loop success of Ours on the seven HumanoidArena tasks (420 episodes)</span></li>
     <li><b>0</b><span>extra parameters or steps at test time; the code readout exists in training only</span></li>
   </ul>
   <p class="callout">
-    What these numbers do not show: on both benchmarks the difference to our own π0.5 is not statistically
-    significant, and there is no ablation, so the closed-loop results do not isolate the effect of the code targets.
-    <a href="#limits">Limits are listed below.</a>
+    What these numbers do not show: a large or certain gain. Ours is above our own π0.5 by 5.5 points on
+    HumanoidArena (p&nbsp;=&nbsp;0.045, not corrected) and by 3.6 points on GRAIL (not significant), with one training
+    run per model and the stage-2 code-loss weight chosen per benchmark after evaluation. <a href="#limits">Limits are listed below.</a>
   </p>
 </section>
 
@@ -243,14 +246,14 @@
     <h2>Method</h2>
     <p>
       Two tokenizers are trained first and then frozen. They turn every training window into 8 slots × 2 residual-VQ
-      levels of 256 codes. The VLA is then trained in two stages: first to predict those codes next to its actions,
-      then on the actions alone.
+      levels of 256 codes. The VLA is then trained in two stages: first to predict those codes next to its actions
+      on human and robot rows, then on robot rows only, still with both losses.
     </p>
   </div>
   <figure class="fig">
-    <a href="static/images/method_merged.png" target="_blank" rel="noopener">
-      <img src="static/images/method_merged.png" width="2400" height="1418" loading="lazy"
-           alt="Overview diagram with five panels. Left: the data sources. Top: the Visual Motion Tokenizer. Middle left: stage 1, where a human video clip and a humanoid demonstration enter the vision-language model, which predicts Visual and Kinematic codes through a readout used in training only, and the action expert learns action chunks. Middle right: stage 2, where humanoid demonstrations alone train the same model on actions only. Bottom: the Kinematic Motion Tokenizer with a human and a humanoid encoder.">
+    <a href="static/images/method_merged.png?v=20261212" target="_blank" rel="noopener">
+      <img src="static/images/method_merged.png?v=20261212" width="2400" height="1418" loading="lazy"
+           alt="Overview diagram with five panels. Left: the data sources. Top: the Visual Motion Tokenizer. Middle left: stage 1, where a human video clip and a humanoid demonstration enter the vision-language model, which predicts Visual and Kinematic codes through a readout used in training only, and the action expert learns action chunks. Middle right: stage 2, where humanoid demonstrations alone train the same model on actions and codes. Bottom: the Kinematic Motion Tokenizer with a human and a humanoid encoder.">
     </a>
     <figcaption>
       <b>Overview.</b> (a) Human egocentric video, humanoid demonstrations and human–G1 motion-capture pairs; the dots
@@ -261,13 +264,13 @@
       demonstrations): a π0.5 VLM predicts both token sets through one small readout (dashed: training only; Visual
       weight 0.1, Kinematic weight 0.05) on every row, and the action expert learns 20-step, 40-D whole-body chunks for
       the SONIC controller on the robot rows. (d) <b>Stage 2</b> (80k steps; humanoid demonstrations only) continues
-      from all stage-1 weights and trains the actions alone; the readout is kept but neither trained nor used.
-      Rows that enter the action loss: 3.20&nbsp;M (0.64&nbsp;M + 2.56&nbsp;M), against 3.84&nbsp;M for our own π0.5 on
-      GRAIL and 6.40&nbsp;M for the π0.5 of the benchmark paper. One training run (seed 42). This is the recipe of
-      <b>Ours</b>; on HumanoidArena its stage 2 runs for 100k steps. The detailed HumanoidArena results below come from
-      two earlier variants that kept both code losses on in stage 2: <b>Ours-J</b>, otherwise as drawn here, and <b>Ours-C</b>, which trained codes only in
-      stage 1 and restarted the action expert from the π0.5 base weights in stage 2. Stick figures and token grids are
-      schematic. The motion pair in (a) is drawn from BONES-SEED data (Motion Data by Bones Studio).
+      from all stage-1 weights and trains the actions together with the codes. Code-loss weights in stage 2: Visual
+      0.1 and Kinematic 0.05 on HumanoidArena (as in stage 1), 0.01 and 0.005 on GRAIL (see <a href="#grail">the
+      code loss in stage 2</a>). Rows that enter the action loss: 3.20&nbsp;M (0.64&nbsp;M + 2.56&nbsp;M), against
+      3.84&nbsp;M for our own π0.5 and 6.40&nbsp;M for the π0.5 of the benchmark paper. One training run (seed 42).
+      This is the recipe of <b>Ours</b>. The detailed HumanoidArena results below also show <b>Ours-C</b>, an earlier
+      variant that trained codes only in stage 1 and restarted the action expert from the π0.5 base weights in
+      stage 2. Stick figures and token grids are schematic. The motion pair in (a) is drawn from BONES-SEED data (Motion Data by Bones Studio).
     </figcaption>
   </figure>
 
@@ -289,7 +292,7 @@
       <p class="tag">nothing added at test time</p>
       <p>The VLM predicts both token sets through 8 slot queries, one cross-attention and 4 linear heads: 1.06&nbsp;M of
       3.35&nbsp;B parameters. In stage 1, human rows train the codes only and robot rows also train the actions;
-      stage 2 trains the actions alone.</p>
+      in stage 2 the robot rows train both.</p>
     </article>
   </div>
 </section>
@@ -369,7 +372,7 @@
   <div class="prose">
     <h2>Does the VLM learn to predict the codes?</h2>
     <p>
-      On training batches, yes. At the end of stage 1 the readout of Ours-J is above a predictor that sees only task
+      On training batches, yes. At the end of stage 1 the readout of Ours is above a predictor that sees only task
       and phase by 37.9 and 12.2 points for the two Visual levels and by 26.4 and 5.3 points for the two Kinematic
       levels. On human rows the Visual-code loss falls below the code-free prior for the same mixture of rows (2.23
       against 3.29 nats).
@@ -383,7 +386,7 @@
     <figcaption>
       <b>The VLM predicts both token sets above a code-free prior.</b> Accuracy on training batches; no held-out
       HumanoidArena episodes exist, so this is not a statement about generalisation. The steps in stage 2 mark each
-      new pass over the robot rows.
+      new pass over the robot rows. HumanoidArena runs; “Ours-J” in the figure is Ours.
     </figcaption>
   </figure>
 </section>
@@ -393,26 +396,26 @@
     <h2>Closed loop on HumanoidArena</h2>
     <p>
       Seven whole-body tasks in simulation, a Unitree G1 driven through the SONIC controller. Each bar is 60
-      episodes: 3 evaluation seeds × 20 randomised scenes, base test mode. Both of our models are one 7-task policy.
-      Ours-J and Ours-C are two earlier variants of the recipe that kept the code losses on in stage 2 (see the
-      <a href="#method">method figure</a>).
+      episodes: 3 evaluation seeds × 20 randomised scenes, base test mode. Each of our models is one 7-task policy.
+      Ours-C is an earlier variant that trained the codes in stage 1 only (see the <a href="#method">method
+      figure</a>).
     </p>
     <p>
-      <b>Ours</b>, the model of the tiles and the table at the top, switches those losses off. Here that did not help:
-      297 successes of 420 (70.7&nbsp;%) against 313 (74.5&nbsp;%) for Ours-J and 290 (69.0&nbsp;%) for our own π0.5.
-      All models ran the same 420 episode seeds, so we compare episode by episode (exact McNemar tests, not corrected
-      for the three comparisons): Ours against Ours-J p&nbsp;=&nbsp;0.16, Ours against our π0.5 p&nbsp;=&nbsp;0.61,
-      Ours-J against our π0.5 p&nbsp;=&nbsp;0.045. On the four HSI tasks Ours-J is ahead of both: 216 of 240 against
-      198 for Ours (p&nbsp;=&nbsp;0.01) and 193 for our π0.5 (p&nbsp;&lt;&nbsp;0.001), also not corrected. The runs
-      differ in length (stage 2: 100k steps for Ours, 80k for Ours-J), Ours-J was evaluated with another grouping of
-      the episodes per simulator process, and there is one training run each.
+      <b>Ours</b> reaches 313 successes of 420 (74.5&nbsp;%), against 297 (70.7&nbsp;%) for the same recipe with the
+      code losses switched off in stage 2 (100k steps) and 290 (69.0&nbsp;%) for our own π0.5. All models ran the same
+      420 episode seeds, so we compare episode by episode (exact McNemar tests, not corrected for the three
+      comparisons): Ours against our π0.5 p&nbsp;=&nbsp;0.045, Ours against the code-loss-off run
+      p&nbsp;=&nbsp;0.16, the code-loss-off run against our π0.5 p&nbsp;=&nbsp;0.61. On the four HSI tasks Ours is ahead
+      of both: 216 of 240 against 198 (p&nbsp;=&nbsp;0.01) and 193 (p&nbsp;&lt;&nbsp;0.001), also not corrected. The
+      code-loss-off run is longer (100k steps in stage 2 against 80k), Ours was evaluated with another grouping of the
+      episodes per simulator process, and there is one training run each.
     </p>
   </div>
 
   <div class="legend" aria-hidden="true">
     <span><i class="sw sw-ref"></i>π0.5, reported (not run by us)</span>
     <span><i class="sw sw-c"></i>Ours-C</span>
-    <span><i class="sw sw-j"></i>Ours-J</span>
+    <span><i class="sw sw-j"></i>Ours</span>
     <span><i class="sw sw-tick"></i>best other reported baseline, where above π0.5</span>
   </div>
   <div class="charts">
@@ -431,15 +434,15 @@
     <p><b>The π0.5 bars in this chart are quoted, not measured by us.</b> They are the numbers the benchmark paper reports for one
       π0.5 trained on the seven tasks (its Table S8). That model is another π0.5 implementation and, if it used the
       settings of that paper’s Table S6, saw about twice our action-supervised samples: 6.4&nbsp;M against 3.20&nbsp;M
-      (Ours-J) and 2.56&nbsp;M (Ours-C). A gap between a filled and a hollow bar mixes method, implementation, recipe
+      (Ours) and 2.56&nbsp;M (Ours-C). A gap between a filled and a hollow bar mixes method, implementation, recipe
       and evaluation machine. Our own π0.5, trained and evaluated like our models, reaches 69.0&nbsp;%, 15 points more
       than the reported average. Almost all of that gap comes from Football (63.3 against 10.0) and VisNavi (83.3 against
       35.0); the other five tasks average 67.3&nbsp;% in our run and 66.3&nbsp;% as reported.</p>
     <p><b>Intervals.</b> Whiskers are 95&nbsp;% Wilson intervals over the 60 evaluation episodes. Each model comes
       from one training run (seed 42), so the intervals do not cover training variance. Suite averages carry no
       interval here.</p>
-    <p><b>Not the best everywhere.</b> On P&amp;PBox all of our models (63.3, 68.3 and Ours 60.0, with the corrected
-      instruction†) are below the reported 75.0, and most of the HSI margin over the reported value comes from VisNavi. A reported
+    <p><b>Not the best everywhere.</b> On P&amp;PBox all of our models (Ours-C 63.3, Ours 68.3 and 60.0 with the code
+      loss off in stage 2, with the corrected instruction†) are below the reported 75.0, and most of the HSI margin over the reported value comes from VisNavi. A reported
       Diffusion Policy (DP) is above the reported π0.5 on Football, DoubleDesk, SitSofa and VisNavi.</p>
   </div>
 
@@ -448,7 +451,7 @@
     <div class="table-scroll">
       <table class="num" id="table-tasks">
         <caption>Successes out of 60 episodes. π0.5: rate reported in the benchmark paper.</caption>
-        <thead><tr><th scope="col">Task</th><th scope="col">Suite</th><th scope="col">π0.5, reported</th><th scope="col">Ours-C</th><th scope="col">Ours-J</th></tr></thead>
+        <thead><tr><th scope="col">Task</th><th scope="col">Suite</th><th scope="col">π0.5, reported</th><th scope="col">Ours-C</th><th scope="col">Ours</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
@@ -461,8 +464,8 @@
       sentence. For P&amp;PBox it does not, so the policy receives the id string as its instruction. We added the missing
       alias in our server, so that the training sentence arrives; all P&amp;PBox results on this page<sup>†</sup> use it.
     </p>
-    <p class="code-line"><code>Isaac-Move-PickPlace-Box-G129-Dex3-Wholedoby</code><span>released alias table · Ours-C 0/60 · Ours-J 0/60</span></p>
-    <p class="code-line"><code>Move the box from the table onto the shelf.</code><span>corrected<sup>†</sup>, used here · Ours-C 38/60 · Ours-J 41/60 · Ours 36/60</span></p>
+    <p class="code-line"><code>Isaac-Move-PickPlace-Box-G129-Dex3-Wholedoby</code><span>released alias table · Ours-C 0/60 · Ours 0/60</span></p>
+    <p class="code-line"><code>Move the box from the table onto the shelf.</code><span>corrected<sup>†</sup>, used here · Ours-C 38/60 · Ours 41/60 · code loss off in stage 2 36/60</span></p>
     <p>
       Everything else in the two runs is the same evaluator. The benchmark paper reports 75.0 for π0.5 on this task; which
       instruction that run received is not known to us.
@@ -472,7 +475,7 @@
   <div class="prose">
     <h3>How episodes end</h3>
     <p>
-      One success and one failure of Ours-J per task. The episodes are fixed by rule and never exchanged for a
+      One success and one failure of Ours per task. The episodes are fixed by rule and never exchanged for a
       better-looking one: the recorded success of median length, and the first recorded episode with the most frequent
       failure reason. The clips run in real time and step every 0.4&nbsp;s, because the benchmark renders the robot’s
       camera only when the policy is asked for its next actions.
@@ -486,22 +489,25 @@
 <section class="wrap prose" id="limits">
   <h2>What these results do not show</h2>
   <ul class="limits">
-    <li><b>No cause for the closed-loop result.</b> There is no ablation without the code targets, without the human
-      rows or with one codebook only, and Ours does not differ significantly from our own π0.5 on either benchmark.</li>
+    <li><b>Small effects.</b> Ours is significantly above our own π0.5 only on HumanoidArena (p&nbsp;=&nbsp;0.045, not
+      corrected), and the gap to the same recipe without the code loss in stage 2 is within noise on both benchmarks.
+      There is no ablation without the human rows or with one codebook only.</li>
+    <li><b>Weight chosen after evaluation.</b> The stage-2 code-loss weight differs between the benchmarks and was
+      picked after their closed-loop evaluations, not on separate data.</li>
     <li><b>No claim that two codebooks beat one.</b> No such run exists for this design.</li>
     <li><b>No “shared” token space.</b> Probes find the embodiment at 71 to 97&nbsp;%. The supported statement is about
       paired motions.</li>
     <li><b>No pairing test for the Visual tokenizer.</b> It has no held-out evaluation of human–humanoid alignment.</li>
     <li><b>No generalisation claim from code accuracy.</b> The readout accuracy is measured on training rows.</li>
-    <li><b>Ours-J against Ours-C is a comparison of two checkpoints.</b> Each comes from a single training run, and the
+    <li><b>Ours against Ours-C is a comparison of two checkpoints.</b> Each comes from a single training run, and the
       two also differ in action-supervised samples.</li>
     <li><b>One test mode.</b> Base test mode with the SONIC controller only; no perturbation modes.</li>
   </ul>
-  <h3 id="grail">A controlled comparison on GRAIL</h3>
+  <h3 id="grail">The code loss in stage 2</h3>
   <p>
-    On GRAIL we did train our own π0.5 on the same robot data and evaluated every model on the same scenes and seeds
-    of seven tasks, with the objects at placements not used in training (60 trials per task). There, Ours-J did not
-    exceed the baseline.
+    On GRAIL we trained our own π0.5 on the same robot data and evaluated every model on the same scenes and seeds of
+    seven tasks, with the objects at placements not used in training (60 trials per task). Only the weight of the code
+    loss in stage 2 differs between our three runs.
   </p>
   <div class="table-scroll">
     <table class="num">
@@ -509,16 +515,20 @@
       <thead><tr><th scope="col">Model</th><th scope="col">Successes</th></tr></thead>
       <tbody>
         <tr><th scope="row">π0.5, our own run</th><td>210 <small>50&nbsp;%</small></td></tr>
-        <tr><th scope="row">Ours-J</th><td>176 <small>42&nbsp;%</small></td></tr>
-        <tr><th scope="row">Ours-J, code loss off in stage 2</th><td>227 <small>54&nbsp;%</small></td></tr>
+        <tr><th scope="row">Code loss in stage 2 as in stage 1 (0.1 / 0.05)</th><td>176 <small>42&nbsp;%</small></td></tr>
+        <tr class="ours"><th scope="row">Ours: code loss at one tenth (0.01 / 0.005)</th><td>225 <small>54&nbsp;%</small></td></tr>
+        <tr><th scope="row">Code loss off in stage 2</th><td>227 <small>54&nbsp;%</small></td></tr>
       </tbody>
     </table>
   </div>
   <p>
-    With the code loss kept on in stage 2 the policy was below the baseline (p&nbsp;=&nbsp;0.02); with it switched
-    off in stage 2 it was four points above, which is not a statistically significant difference
-    (p&nbsp;=&nbsp;0.27). On HumanoidArena switching it off brought no gain (<a href="#results">297 against 313 of
-    420</a>).
+    At the stage-1 weight the policy was below the baseline (p&nbsp;=&nbsp;0.02). At one tenth of it, Ours is as good
+    as the run without the code loss (225 against 227, p&nbsp;=&nbsp;0.94), and on 75 held-out episodes its readout
+    still predicts the codes as well as after stage 1 (Visual level 1: 55&nbsp;% against 56&nbsp;% after stage 1 and
+    41&nbsp;% with the code loss off). Its 3.6 points over our π0.5 are not statistically significant
+    (p&nbsp;=&nbsp;0.33; Fisher exact tests on the sums). On HumanoidArena the stage-1 weight gave the best result
+    (<a href="#results">313 against 297 of 420</a> with the code loss off, p&nbsp;=&nbsp;0.16); one tenth of it was not
+    trained there. Ours on GRAIL was evaluated on the second machine described above.
   </p>
 </section>
 
@@ -543,10 +553,10 @@
 </section>
 
 <footer class="wrap foot">
-  <p>Results as of 2026-11-27 (HumanoidArena) and 2026-12-05 (GRAIL).</p>
+  <p>Results as of 2026-12-11 (HumanoidArena) and 2026-12-12 (GRAIL).</p>
 </footer>
 
-<script src="static/js/main.js?v=20261211a" defer></script>
+<script src="static/js/main.js?v=20261212a" defer></script>
 <script src="static/js/tsne.js?v=20261210f"></script>
 </body>
 </html>

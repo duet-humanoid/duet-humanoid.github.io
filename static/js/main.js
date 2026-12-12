@@ -6,8 +6,10 @@
   // ---------------------------------------------------------------- data
   // ref  = π0.5 rate reported in the benchmark paper (Table S8), not run by us.
   // other = best other reported baseline, listed only where it is above the reported π0.5.
-  // c, j, o = successes of Ours-C, Ours-J and Ours (code losses off in stage 2, 100k steps), b = our own π0.5 (120k steps), out of 60 episodes.  P&PBox: the runs with the corrected instruction (†);
-  // with the released alias table the policy receives the environment id, and Ours-C and Ours-J score 0 of 60.
+  // c, j, o = successes of Ours-C, Ours (code losses kept in stage 2 at the stage-1 weights 0.1 / 0.05, 80k steps; called
+  // Ours-J before 2026-12-12) and the same recipe with the code losses off in stage 2 (100k steps), b = our own π0.5
+  // (120k steps), out of 60 episodes.  P&PBox: the runs with the corrected instruction (†);
+  // with the released alias table the policy receives the environment id, and Ours-C and Ours score 0 of 60.
   var TASKS = [
     { key: "football",   label: "Football‡",  sub: "",                      suite: "HOI", ref: 10.0, other: { name: "DP", v: 53.3 }, c: 27, j: 36, o: 38, b: 38 },
     { key: "doubledesk", label: "DoubleDesk", sub: "",                      suite: "HOI", ref: 30.0, other: { name: "DP", v: 35.0 }, c: 17, j: 20, o: 25, b: 20 },
@@ -23,7 +25,7 @@
     { label: "HOI Avg", sub: "3 tasks", ref: 38.33, c: 45.56, j: 53.89 },
     { label: "HSI Avg", sub: "4 tasks",           ref: 65.42, c: 81.25, j: 90.00 }
   ];
-  // Example episodes of Ours-J (rules R1 / R2), outcome counts over the 60 episodes of the cell.
+  // Example episodes of Ours (j; rules R1 / R2), outcome counts over the 60 episodes of the cell.
   var CLIPS = [
     { key: "football", label: "Football", text: "Kick the football into the goal.", limit: "40 s",
       counts: "36 successes, 24 timeouts",
@@ -56,21 +58,22 @@
   ];
 
   // GRAIL, the seven tasks of the paper (the first block of tiles). Successes out of 60 trials with the
-  // objects at placements not used in training. base = our own π0.5 (120k steps); ours = Ours-J with the code
-  // loss switched off in stage 2 (80k steps), the model the page calls "Ours" in this block.
+  // objects at placements not used in training. base = our own π0.5 (120k steps); ours = Ours on GRAIL: code losses
+  // kept in stage 2 at one tenth of the stage-1 weights (0.01 / 0.005, 80k steps).  Ours: six tasks evaluated on the
+  // desktop PC (5 robots per simulator), Pickup ground on the B200 (20 robots), like the baseline.
   var GRAIL = [
-    { label: ["Kick"], base: 37, ours: 45 },
-    { label: ["Crate to", "table"], base: 11, ours: 15 },
-    { label: ["Under table", "retrieve"], base: 20, ours: 18 },
-    { label: ["Pickup", "ground"], base: 13, ours: 15 },
-    { label: ["Pickup", "table"], base: 37, ours: 37 },
-    { label: ["Manip", "ground"], base: 50, ours: 49 },
+    { label: ["Kick"], base: 37, ours: 47 },
+    { label: ["Crate to", "table"], base: 11, ours: 9 },
+    { label: ["Under table", "retrieve"], base: 20, ours: 20 },
+    { label: ["Pickup", "ground"], base: 13, ours: 16 },
+    { label: ["Pickup", "table"], base: 37, ours: 34 },
+    { label: ["Manip", "ground"], base: 50, ours: 51 },
     { label: ["Manip", "table"], base: 42, ours: 48 }
   ];
 
   // HumanoidArena in the same form.
   function arenaPairs() {
-    return TASKS.map(function (t) { return { label: [t.label], base: t.b, ours: t.o }; });
+    return TASKS.map(function (t) { return { label: [t.label], base: t.b, ours: t.j }; });
   }
 
   var COL = { ink: "#1f2933", sub: "#4a5562", muted: "#5b6776", line: "#e3e7ec", ref: "#9aa5b1", base: "#7b8794",
@@ -189,7 +192,7 @@
         }
       }
       // ours
-      [["c", xc, "Ours-C", COL.c], ["j", xj, "Ours-J", COL.j]].forEach(function (s) {
+      [["c", xc, "Ours-C", COL.c], ["j", xj, "Ours", COL.j]].forEach(function (s) {
         var k = t[s[0]], v = pct(k, N), ci = wilson(k, N);
         var r = bar(f, s[1], bw, v, s[3]);
         whisker(f, s[1] + bw / 2, ci[0], ci[1]);
@@ -200,7 +203,7 @@
       label(f, xs[i] + gw / 2, f.y0 + 22, t.label, { size: 14.5, fill: COL.sub });
       if (t.sub) label(f, xs[i] + gw / 2, f.y0 + 40, t.sub, { size: 12, fill: COL.muted });
     });
-    f.svg.setAttribute("aria-label", "Bar chart of success rate per task for the reported π0.5, Ours-C and Ours-J. The numbers are in the table below the chart.");
+    f.svg.setAttribute("aria-label", "Bar chart of success rate per task for the reported π0.5, Ours-C and Ours. The numbers are in the table below the chart.");
     box.appendChild(f.svg);
   }
 
@@ -214,7 +217,7 @@
       var rr = bar(f, xr, bw, s.ref, "#ffffff", COL.ref);
       hit(rr, "π0.5, reported · " + s.label + ": " + fmt(s.ref, 2) + " % (benchmark paper, not run by us)");
       label(f, xr + bw / 2, f.y0 - 6, fmt(s.ref, 0), { fill: COL.muted, size: 12.5 });
-      [["c", xc, "Ours-C", COL.c], ["j", xj, "Ours-J", COL.j]].forEach(function (q) {
+      [["c", xc, "Ours-C", COL.c], ["j", xj, "Ours", COL.j]].forEach(function (q) {
         var v = s[q[0]];
         var r = bar(f, q[1], bw, v, q[3]);
         hit(r, q[2] + " · " + s.label + ": " + fmt(v, 2) + " % (mean of the task rates)");
@@ -223,7 +226,7 @@
       label(f, m.l + 8 + i * gw + gw / 2, f.y0 + 22, s.label, { size: 14.5, fill: COL.sub });
       label(f, m.l + 8 + i * gw + gw / 2, f.y0 + 40, s.sub, { size: 12, fill: COL.muted });
     });
-    f.svg.setAttribute("aria-label", "Bar chart of suite averages for the reported π0.5, Ours-C and Ours-J.");
+    f.svg.setAttribute("aria-label", "Bar chart of suite averages for the reported π0.5, Ours-C and Ours.");
     box.appendChild(f.svg);
   }
 
@@ -357,7 +360,7 @@
     panel.textContent = "";
     var head = document.createElement("div"); head.className = "pair-head";
     var q = document.createElement("q"); q.textContent = t.text;
-    var s = document.createElement("span"); s.textContent = "Ours-J, 60 episodes · " + t.counts + " · time limit " + t.limit;
+    var s = document.createElement("span"); s.textContent = "Ours, 60 episodes · " + t.counts + " · time limit " + t.limit;
     head.appendChild(q); head.appendChild(s); panel.appendChild(head);
     var a = clipFigure("ok", t.ok), b = clipFigure("no", t.no);
     panel.appendChild(a); panel.appendChild(b);

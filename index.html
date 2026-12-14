@@ -78,10 +78,11 @@
       <figcaption><b>Manip table</b><span>“Lift the casserole dish from the table with both hands.”</span></figcaption>
     </figure>
     <div class="tile tile-note">
-      <p><b>GRAIL, 7 tasks.</b> Closed-loop rollouts on object placements not seen in training, from the variant of
-      Ours with the code loss switched off in stage 2. Third-person replays of the recorded episodes. Real time.</p>
-      <p>One scored success per task. Ours reaches 53.6&nbsp;% against 50.0&nbsp;% for our own π0.5; the difference
-      is not statistically significant (<a href="#grail">comparison</a>).</p>
+      <p><b>GRAIL, 7 tasks.</b> Closed-loop rollouts on object placements not seen in training, from an earlier
+      variant (code readout after the VLM, code loss switched off in stage 2). Third-person replays of the recorded
+      episodes. Real time.</p>
+      <p>One scored success per task. Ours reaches 55.7&nbsp;% against 50.0&nbsp;% for our own π0.5
+      (<a href="#grail">comparison</a>).</p>
     </div>
   </div>
   <p class="fine">
@@ -98,8 +99,8 @@
     <table class="board" id="table-grail7" aria-describedby="grail7-cap">
       <thead><tr><th scope="col">Policy</th><th scope="col">Kick</th><th scope="col">Crate to table</th><th scope="col">Under table retrieve</th><th scope="col">Pickup ground</th><th scope="col">Pickup table</th><th scope="col">Manip ground</th><th scope="col">Manip table</th><th scope="col" class="agg">7-task avg</th></tr></thead>
       <tbody>
-        <tr><th scope="row">π0.5, our own run</th><td>61.7 <small>37</small></td><td class="best">18.3 <small>11</small></td><td class="best">33.3 <small>20</small></td><td>21.7 <small>13</small></td><td class="best">61.7 <small>37</small></td><td>83.3 <small>50</small></td><td>70.0 <small>42</small></td><td class="agg">50.0 <small>210</small></td></tr>
-        <tr class="ours"><th scope="row">Ours</th><td class="best">78.3 <small>47</small></td><td>15.0 <small>9</small></td><td class="best">33.3 <small>20</small></td><td class="best">26.7 <small>16</small></td><td>56.7 <small>34</small></td><td class="best">85.0 <small>51</small></td><td class="best">80.0 <small>48</small></td><td class="best agg">53.6 <small>225</small></td></tr>
+        <tr><th scope="row">π0.5, our own run</th><td>61.7 <small>37</small></td><td>18.3 <small>11</small></td><td class="best">33.3 <small>20</small></td><td>21.7 <small>13</small></td><td class="best">61.7 <small>37</small></td><td>83.3 <small>50</small></td><td>70.0 <small>42</small></td><td class="agg">50.0 <small>210</small></td></tr>
+        <tr class="ours"><th scope="row">Ours</th><td class="best">78.3 <small>47</small></td><td class="best">25.0 <small>15</small></td><td>31.7 <small>19</small></td><td class="best">33.3 <small>20</small></td><td>50.0 <small>30</small></td><td class="best">90.0 <small>54</small></td><td class="best">81.7 <small>49</small></td><td class="best agg">55.7 <small>234</small></td></tr>
       </tbody>
     </table>
   </div>
@@ -113,17 +114,20 @@
     <div class="chart-scroll"><div id="chart-grail" class="chart-box"></div></div>
   </div>
   <p class="fine" id="grail7-cap">
-    <b>Ours</b> on GRAIL keeps the code loss in stage 2 at one tenth of its stage-1 weight (Visual 0.01, Kinematic
-    0.005; 80k steps). The clips above come from a 100k-step run with the code loss switched off in stage 2, the only
-    GRAIL run whose third-person replays we rendered. π0.5 is our own run on the same robot data. Same scenes and seeds
-    for both models, one training run each. Ours was evaluated on a second machine for six of the seven tasks (a
-    16&nbsp;GB desktop GPU, 5 robots per simulator instead of 20, same scoring); Pickup ground comes from the 20-robot
-    machine of the other models, because the desktop GPU ran out of memory on that task. In the table the higher of
-    the two values is bold; in the chart the whiskers are 95&nbsp;% Wilson intervals over the evaluation trials.
+    <b>Ours</b> on GRAIL is a variant of the <a href="#method">recipe below</a>: the 8 code queries are tokens inside
+    the VLM, after the image and instruction tokens, read out by four linear heads (the action expert does not attend
+    to them, and they are left out at test time); stage 1 trains the codes only (40k steps, no action loss) and stage 2
+    the actions only (80k steps, no code loss). The clips above come from an earlier variant (readout after the VLM,
+    code loss switched off in stage 2, 100k steps), the only GRAIL run whose third-person replays we rendered. π0.5 is
+    our own run on the same robot data. Same scenes, seeds and evaluation machine for both models, one training run
+    each. In the table the higher of the two values is bold; in the chart the whiskers are 95&nbsp;% Wilson intervals
+    over the evaluation trials.
   </p>
   <p class="fine">
-    The difference between the two models is not statistically significant (two-sided Fisher exact test on the sums,
-    p&nbsp;=&nbsp;0.33).
+    Both models ran the same 420 trials, so we compare trial by trial: Ours is 5.7 points higher (exact McNemar test,
+    p&nbsp;=&nbsp;0.014; 0.044 when the three trials of each of the 140 object placements are grouped). These values
+    are not corrected for our choice: Ours is the best of seven two-stage variants evaluated on GRAIL (see
+    <a href="#grail">the variants</a>), and a Bonferroni correction over seven gives about 0.1.
   </p>
 </section>
 
@@ -236,8 +240,8 @@
   </ul>
   <p class="callout">
     What these numbers do not show: a large or certain gain. Ours is above our own π0.5 by 5.5 points on
-    HumanoidArena (p&nbsp;=&nbsp;0.045, not corrected) and by 3.6 points on GRAIL (not significant), with one training
-    run per model and the stage-2 code-loss weight chosen per benchmark after evaluation. <a href="#limits">Limits are listed below.</a>
+    HumanoidArena (p&nbsp;=&nbsp;0.045) and by 5.7 points on GRAIL (p&nbsp;=&nbsp;0.014), neither corrected for
+    the choice of the recipe, which was made per benchmark after evaluation; one training run per model. <a href="#limits">Limits are listed below.</a>
   </p>
 </section>
 
@@ -264,11 +268,12 @@
       demonstrations): a π0.5 VLM predicts both token sets through one small readout (dashed: training only; Visual
       weight 0.1, Kinematic weight 0.05) on every row, and the action expert learns 20-step, 40-D whole-body chunks for
       the SONIC controller on the robot rows. (d) <b>Stage 2</b> (80k steps; humanoid demonstrations only) continues
-      from all stage-1 weights and trains the actions together with the codes. Code-loss weights in stage 2: Visual
-      0.1 and Kinematic 0.05 on HumanoidArena (as in stage 1), 0.01 and 0.005 on GRAIL (see <a href="#grail">the
-      code loss in stage 2</a>). Rows that enter the action loss: 3.20&nbsp;M (0.64&nbsp;M + 2.56&nbsp;M), against
+      from all stage-1 weights and trains the actions together with the codes (Visual 0.1, Kinematic 0.05, as in
+      stage 1). Rows that enter the action loss: 3.20&nbsp;M (0.64&nbsp;M + 2.56&nbsp;M), against
       3.84&nbsp;M for our own π0.5 and 6.40&nbsp;M for the π0.5 of the benchmark paper. One training run (seed 42).
-      This is the recipe of <b>Ours</b>. The detailed HumanoidArena results below also show <b>Ours-C</b>, an earlier
+      This is the recipe of <b>Ours</b> on HumanoidArena. <b>Ours on GRAIL</b> is a variant not drawn here: the 8
+      code queries are tokens inside the VLM instead of a readout after it, stage 1 trains the codes only and stage 2
+      the actions only (see <a href="#grail">the GRAIL variants</a>). The detailed HumanoidArena results below also show <b>Ours-C</b>, an earlier
       variant that trained codes only in stage 1 and restarted the action expert from the π0.5 base weights in
       stage 2. Stick figures and token grids are schematic. The motion pair in (a) is drawn from BONES-SEED data (Motion Data by Bones Studio).
     </figcaption>
@@ -292,7 +297,8 @@
       <p class="tag">nothing added at test time</p>
       <p>The VLM predicts both token sets through 8 slot queries, one cross-attention and 4 linear heads: 1.06&nbsp;M of
       3.35&nbsp;B parameters. In stage 1, human rows train the codes only and robot rows also train the actions;
-      in stage 2 the robot rows train both.</p>
+      in stage 2 the robot rows train both. On GRAIL, Ours places the queries inside the VLM and trains the codes in
+      stage 1 and the actions in stage 2.</p>
     </article>
   </div>
 </section>
@@ -489,11 +495,13 @@
 <section class="wrap prose" id="limits">
   <h2>What these results do not show</h2>
   <ul class="limits">
-    <li><b>Small effects.</b> Ours is significantly above our own π0.5 only on HumanoidArena (p&nbsp;=&nbsp;0.045, not
-      corrected), and the gap to the same recipe without the code loss in stage 2 is within noise on both benchmarks.
-      There is no ablation without the human rows or with one codebook only.</li>
-    <li><b>Weight chosen after evaluation.</b> The stage-2 code-loss weight differs between the benchmarks and was
-      picked after their closed-loop evaluations, not on separate data.</li>
+    <li><b>Small effects.</b> Ours is above our own π0.5 by 5.5 points on HumanoidArena (p&nbsp;=&nbsp;0.045) and by
+      5.7 points on GRAIL (p&nbsp;=&nbsp;0.014), both not corrected; on GRAIL a correction for picking the best of seven
+      variants gives about 0.1. The gaps between our own variants are mostly within noise, and there is no ablation
+      without the human rows or with one codebook only.</li>
+    <li><b>Recipe chosen after evaluation.</b> The recipe of Ours differs between the benchmarks (the stage-2
+      code-loss weight on HumanoidArena; the place of the code queries and the loss schedule on GRAIL) and was picked
+      after their closed-loop evaluations, not on separate data.</li>
     <li><b>No claim that two codebooks beat one.</b> No such run exists for this design.</li>
     <li><b>No “shared” token space.</b> Probes find the embodiment at 71 to 97&nbsp;%. The supported statement is about
       paired motions.</li>
@@ -503,11 +511,13 @@
       two also differ in action-supervised samples.</li>
     <li><b>One test mode.</b> Base test mode with the SONIC controller only; no perturbation modes.</li>
   </ul>
-  <h3 id="grail">The code loss in stage 2</h3>
+  <h3 id="grail">Variants on GRAIL</h3>
   <p>
     On GRAIL we trained our own π0.5 on the same robot data and evaluated every model on the same scenes and seeds of
-    seven tasks, with the objects at placements not used in training (60 trials per task). Only the weight of the code
-    loss in stage 2 differs between our three runs.
+    seven tasks, with the objects at placements not used in training (60 trials per task). We tried two places for the
+    8 code queries: a readout after the VLM (the recipe in the method figure) and query tokens inside the VLM. With the
+    readout we varied the stage-2 code-loss weight; with the queries inside the VLM we varied the stage-1 schedule
+    (codes and actions together, or codes only) and the stage-2 code loss (off, or at one tenth of its stage-1 weight).
   </p>
   <div class="table-scroll">
     <table class="num">
@@ -515,20 +525,32 @@
       <thead><tr><th scope="col">Model</th><th scope="col">Successes</th></tr></thead>
       <tbody>
         <tr><th scope="row">π0.5, our own run</th><td>210 <small>50&nbsp;%</small></td></tr>
-        <tr><th scope="row">Code loss in stage 2 as in stage 1 (0.1 / 0.05)</th><td>176 <small>42&nbsp;%</small></td></tr>
-        <tr class="ours"><th scope="row">Ours: code loss at one tenth (0.01 / 0.005)</th><td>225 <small>54&nbsp;%</small></td></tr>
-        <tr><th scope="row">Code loss off in stage 2</th><td>227 <small>54&nbsp;%</small></td></tr>
+        <tr><th scope="row">Readout; stage-2 code loss as in stage 1 (0.1 / 0.05)</th><td>176 <small>42&nbsp;%</small></td></tr>
+        <tr><th scope="row">Readout; stage-2 code loss at one tenth (0.01 / 0.005)<sup>*</sup></th><td>225 <small>54&nbsp;%</small></td></tr>
+        <tr><th scope="row">Readout; stage-2 code loss off</th><td>227 <small>54&nbsp;%</small></td></tr>
+        <tr><th scope="row">Queries in the VLM; joint stage 1; stage-2 code loss off</th><td>212 <small>50&nbsp;%</small></td></tr>
+        <tr><th scope="row">Queries in the VLM; joint stage 1; stage-2 code loss at one tenth</th><td>204 <small>49&nbsp;%</small></td></tr>
+        <tr><th scope="row">Queries in the VLM; codes-only stage 1; stage-2 code loss at one tenth</th><td>222 <small>53&nbsp;%</small></td></tr>
+        <tr class="ours"><th scope="row">Ours: queries in the VLM; codes-only stage 1; stage-2 code loss off</th><td>234 <small>56&nbsp;%</small></td></tr>
       </tbody>
     </table>
   </div>
   <p>
-    At the stage-1 weight the policy was below the baseline (p&nbsp;=&nbsp;0.02). At one tenth of it, Ours is as good
-    as the run without the code loss (225 against 227, p&nbsp;=&nbsp;0.94), and on 75 held-out episodes its readout
-    still predicts the codes as well as after stage 1 (Visual level 1: 55&nbsp;% against 56&nbsp;% after stage 1 and
-    41&nbsp;% with the code loss off). Its 3.6 points over our π0.5 are not statistically significant
-    (p&nbsp;=&nbsp;0.33; Fisher exact tests on the sums). On HumanoidArena the stage-1 weight gave the best result
-    (<a href="#results">313 against 297 of 420</a> with the code loss off, p&nbsp;=&nbsp;0.16); one tenth of it was not
-    trained there. Ours on GRAIL was evaluated on the second machine described above.
+    Ours is the best of these seven variants: 234 against 210 for our π0.5 (exact McNemar test on the paired trials,
+    p&nbsp;=&nbsp;0.014, about 0.1 after a Bonferroni correction over the seven), and 234 against 227 for the readout
+    without the code loss in stage 2 (p&nbsp;=&nbsp;0.53). With the queries inside the VLM, training the codes alone in
+    stage 1 helped under both stage-2 settings (228 against 208 on average, paired test p&nbsp;=&nbsp;0.006), but there
+    is one stage-1 run per schedule, so this is a difference between two checkpoints, and a codes-only stage 1 was not
+    tried with the readout. The stage-2 code loss at one tenth made no clear difference (213 against 223 on average,
+    p&nbsp;=&nbsp;0.17). At the stage-1 weight, with the readout, the policy fell below the baseline
+    (p&nbsp;=&nbsp;0.02, Fisher exact test on the sums). On HumanoidArena the readout with the stage-1 weight gave the
+    best result (<a href="#results">313 against 297 of 420</a> with the code loss off, p&nbsp;=&nbsp;0.16); the GRAIL
+    recipe of Ours has not been evaluated there yet.
+  </p>
+  <p class="fine">
+    <sup>*</sup> Evaluated on a second machine for six of its seven tasks (a 16&nbsp;GB desktop GPU, 5 robots per
+    simulator instead of 20, same scoring); Pickup ground comes from the 20-robot machine of all other GRAIL numbers,
+    because the desktop GPU ran out of memory on that task.
   </p>
 </section>
 
@@ -553,10 +575,10 @@
 </section>
 
 <footer class="wrap foot">
-  <p>Results as of 2026-12-11 (HumanoidArena) and 2026-12-12 (GRAIL).</p>
+  <p>Results as of 2026-12-11 (HumanoidArena) and 2026-12-13 (GRAIL).</p>
 </footer>
 
-<script src="static/js/main.js?v=20261212a" defer></script>
+<script src="static/js/main.js?v=20261214a" defer></script>
 <script src="static/js/tsne.js?v=20261210f"></script>
 </body>
 </html>

@@ -58,17 +58,16 @@
   ];
 
   // GRAIL, the seven tasks of the paper (the first block of tiles). Successes out of 60 trials with the
-  // objects at placements not used in training. base = our own π0.5 (120k steps); ours = Ours on GRAIL: code losses
-  // kept in stage 2 at one tenth of the stage-1 weights (0.01 / 0.005, 80k steps).  Ours: six tasks evaluated on the
-  // desktop PC (5 robots per simulator), Pickup ground on the B200 (20 robots), like the baseline.
+  // objects at placements not used in training. base = our own π0.5 (120k steps); ours = Ours on GRAIL (r4):
+  // code queries inside the VLM, stage 1 codes only (40k), stage 2 actions only (80k). Both on the B200 (20 robots).
   var GRAIL = [
     { label: ["Kick"], base: 37, ours: 47 },
-    { label: ["Crate to", "table"], base: 11, ours: 9 },
-    { label: ["Under table", "retrieve"], base: 20, ours: 20 },
-    { label: ["Pickup", "ground"], base: 13, ours: 16 },
-    { label: ["Pickup", "table"], base: 37, ours: 34 },
-    { label: ["Manip", "ground"], base: 50, ours: 51 },
-    { label: ["Manip", "table"], base: 42, ours: 48 }
+    { label: ["Crate to", "table"], base: 11, ours: 15 },
+    { label: ["Under table", "retrieve"], base: 20, ours: 19 },
+    { label: ["Pickup", "ground"], base: 13, ours: 20 },
+    { label: ["Pickup", "table"], base: 37, ours: 30 },
+    { label: ["Manip", "ground"], base: 50, ours: 54 },
+    { label: ["Manip", "table"], base: 42, ours: 49 }
   ];
 
   // HumanoidArena in the same form.

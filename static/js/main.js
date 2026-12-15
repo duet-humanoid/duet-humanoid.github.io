@@ -6,55 +6,56 @@
   // ---------------------------------------------------------------- data
   // ref  = π0.5 rate reported in the benchmark paper (Table S8), not run by us.
   // other = best other reported baseline, listed only where it is above the reported π0.5.
-  // c, j, o = successes of Ours-C, Ours (code losses kept in stage 2 at the stage-1 weights 0.1 / 0.05, 80k steps; called
-  // Ours-J before 2026-12-12) and the same recipe with the code losses off in stage 2 (100k steps), b = our own π0.5
-  // (120k steps), out of 60 episodes.  P&PBox: the runs with the corrected instruction (†);
+  // r = successes of Ours (fixed 2026-12-15: 8 code queries inside the VLM, stage 1 codes only 40k, stage 2 actions only
+  // 80k; evaluated 2026-12-15, B200 GPUs 4,5, 16 simulators); j = the earlier readout variant with the code losses kept in
+  // stage 2 at the stage-1 weights 0.1 / 0.05 (80k; called Ours-J, then Ours until 2026-12-15); c = Ours-C; o = the readout
+  // recipe with the code losses off in stage 2 (100k steps); b = our own π0.5 (120k steps); out of 60 episodes.  P&PBox: the runs with the corrected instruction (†);
   // with the released alias table the policy receives the environment id, and Ours-C and Ours score 0 of 60.
   var TASKS = [
-    { key: "football",   label: "Football‡",  sub: "",                      suite: "HOI", ref: 10.0, other: { name: "DP", v: 53.3 }, c: 27, j: 36, o: 38, b: 38 },
-    { key: "doubledesk", label: "DoubleDesk", sub: "",                      suite: "HOI", ref: 30.0, other: { name: "DP", v: 35.0 }, c: 17, j: 20, o: 25, b: 20 },
-    { key: "ppbox",      label: "P&PBox†",    sub: "",                      suite: "HOI", ref: 75.0, other: null, c: 38, j: 41, o: 36, b: 39 },
-    { key: "opendoor",   label: "OpenDoor",   sub: "",                      suite: "HSI", ref: 85.0, other: null, c: 48, j: 55, o: 50, b: 48 },
-    { key: "sitsofa",    label: "SitSofa",    sub: "",                      suite: "HSI", ref: 70.0, other: { name: "DP", v: 83.3 }, c: 48, j: 54, o: 51, b: 52 },
-    { key: "boxing",     label: "Boxing",     sub: "",                      suite: "HSI", ref: 71.7, other: null, c: 49, j: 53, o: 45, b: 43 },
-    { key: "visnavi",    label: "VisNavi",    sub: "",                      suite: "HSI", ref: 35.0, other: { name: "DP", v: 50.0 }, c: 50, j: 54, o: 52, b: 50 }
+    { key: "football",   label: "Football‡",  sub: "",                      suite: "HOI", ref: 10.0, other: { name: "DP", v: 53.3 }, c: 27, j: 36, o: 38, b: 38, r: 37 },
+    { key: "doubledesk", label: "DoubleDesk", sub: "",                      suite: "HOI", ref: 30.0, other: { name: "DP", v: 35.0 }, c: 17, j: 20, o: 25, b: 20, r: 21 },
+    { key: "ppbox",      label: "P&PBox†",    sub: "",                      suite: "HOI", ref: 75.0, other: null, c: 38, j: 41, o: 36, b: 39, r: 44 },
+    { key: "opendoor",   label: "OpenDoor",   sub: "",                      suite: "HSI", ref: 85.0, other: null, c: 48, j: 55, o: 50, b: 48, r: 54 },
+    { key: "sitsofa",    label: "SitSofa",    sub: "",                      suite: "HSI", ref: 70.0, other: { name: "DP", v: 83.3 }, c: 48, j: 54, o: 51, b: 52, r: 48 },
+    { key: "boxing",     label: "Boxing",     sub: "",                      suite: "HSI", ref: 71.7, other: null, c: 49, j: 53, o: 45, b: 43, r: 45 },
+    { key: "visnavi",    label: "VisNavi",    sub: "",                      suite: "HSI", ref: 35.0, other: { name: "DP", v: 50.0 }, c: 50, j: 54, o: 52, b: 50, r: 51 }
   ];
   var N = 60;
   // Suite averages = mean of the task rates above (benchmark format).
   var SUITES = [
-    { label: "HOI Avg", sub: "3 tasks", ref: 38.33, c: 45.56, j: 53.89 },
-    { label: "HSI Avg", sub: "4 tasks",           ref: 65.42, c: 81.25, j: 90.00 }
+    { label: "HOI Avg", sub: "3 tasks", ref: 38.33, c: 45.56, j: 53.89, r: 56.67 },
+    { label: "HSI Avg", sub: "4 tasks",           ref: 65.42, c: 81.25, j: 90.00, r: 82.50 }
   ];
-  // Example episodes of Ours (j; rules R1 / R2), outcome counts over the 60 episodes of the cell.
+  // Example episodes of Ours (r, 2026-12-15; rules R1 / R2, build/pick_r4_clips.py), outcome counts over the 60 episodes of the cell.
   var CLIPS = [
     { key: "football", label: "Football", text: "Kick the football into the goal.", limit: "40 s",
-      counts: "36 successes, 24 timeouts",
-      ok: { file: "football_success", note: "seed 2, scene 10 · 15.0 s" },
+      counts: "37 successes, 22 timeouts, 1 fall",
+      ok: { file: "football_success", note: "seed 1, scene 0 · 6.9 s" },
       no: { file: "football_failure", reason: "timeout", note: "seed 0, scene 0 · 40 s limit" } },
     { key: "doubledesk", label: "DoubleDesk", text: "Put the hammer from the right table into the basket on the left table.", limit: "40 s",
-      counts: "20 successes, 21 timeouts, 19 falls",
-      ok: { file: "doubledesk_success", note: "seed 2, scene 0 · 15.6 s" },
-      no: { file: "doubledesk_failure", reason: "timeout", note: "seed 0, scene 0 · 40 s limit" } },
+      counts: "21 successes, 15 timeouts, 24 falls",
+      ok: { file: "doubledesk_success", note: "seed 0, scene 10 · 21.9 s" },
+      no: { file: "doubledesk_failure", reason: "fall", note: "seed 2, scene 0 · 31.0 s" } },
     { key: "ppbox", label: "P&PBox", text: "Move the box from the table onto the shelf.", limit: "29 s",
-      counts: "41 successes, 19 timeouts",
-      ok: { file: "ppbox_corrected_success", note: "seed 2, scene 16 · 10.8 s" },
-      no: { file: "ppbox_corrected_failure", reason: "timeout", note: "seed 0, scene 1 · 29 s limit" } },
+      counts: "44 successes, 16 timeouts",
+      ok: { file: "ppbox_corrected_success", note: "seed 2, scene 5 · 10.4 s" },
+      no: { file: "ppbox_corrected_failure", reason: "timeout", note: "seed 0, scene 3 · 29 s limit" } },
     { key: "opendoor", label: "OpenDoor", text: "Open the door.", limit: "36 s",
-      counts: "55 successes, 5 timeouts",
-      ok: { file: "opendoor_success", note: "seed 1, scene 15 · 12.2 s" },
-      no: { file: "opendoor_failure", reason: "timeout", note: "seed 0, scene 2 · 36 s limit" } },
-    { key: "sitsofa", label: "SitSofa", text: "Sit on the sofa.", limit: "40 s",
       counts: "54 successes, 6 timeouts",
-      ok: { file: "sitsofa_success", note: "seed 1, scene 12 · 12.1 s" },
-      no: { file: "sitsofa_failure", reason: "timeout", note: "seed 0, scene 3 · 40 s limit" } },
+      ok: { file: "opendoor_success", note: "seed 1, scene 11 · 11.6 s" },
+      no: { file: "opendoor_failure", reason: "timeout", note: "seed 0, scene 11 · 36 s limit" } },
+    { key: "sitsofa", label: "SitSofa", text: "Sit on the sofa.", limit: "40 s",
+      counts: "48 successes, 12 timeouts",
+      ok: { file: "sitsofa_success", note: "seed 1, scene 11 · 10.2 s" },
+      no: { file: "sitsofa_failure", reason: "timeout", note: "seed 0, scene 0 · 40 s limit" } },
     { key: "boxing", label: "Boxing", text: "Strike the green markers on the punching bag.", limit: "18 s",
-      counts: "53 successes, 7 timeouts",
-      ok: { file: "boxing_success", note: "seed 0, scene 10 · 5.3 s" },
+      counts: "45 successes, 15 timeouts",
+      ok: { file: "boxing_success", note: "seed 2, scene 8 · 4.5 s" },
       no: { file: "boxing_failure", reason: "timeout", note: "seed 0, scene 3 · 18 s limit" } },
     { key: "visnavi", label: "VisNavi", text: "Avoid obstacles and move to the yellow marked area.", limit: "36 s",
-      counts: "54 successes, 3 timeouts, 3 falls",
-      ok: { file: "visnavi_success", note: "seed 2, scene 1 · 13.1 s" },
-      no: { file: "visnavi_failure", reason: "fall", note: "seed 0, scene 8 · 13.2 s" } }
+      counts: "51 successes, 6 timeouts, 3 falls",
+      ok: { file: "visnavi_success", note: "seed 1, scene 19 · 12.8 s" },
+      no: { file: "visnavi_failure", reason: "timeout", note: "seed 0, scene 6 · 36 s limit" } }
   ];
 
   // GRAIL, the seven tasks of the paper (the first block of tiles). Successes out of 60 trials with the
@@ -72,7 +73,7 @@
 
   // HumanoidArena in the same form.
   function arenaPairs() {
-    return TASKS.map(function (t) { return { label: [t.label], base: t.b, ours: t.j }; });
+    return TASKS.map(function (t) { return { label: [t.label], base: t.b, ours: t.r }; });
   }
 
   var COL = { ink: "#1f2933", sub: "#4a5562", muted: "#5b6776", line: "#e3e7ec", ref: "#9aa5b1", base: "#7b8794",
@@ -191,7 +192,7 @@
         }
       }
       // ours
-      [["c", xc, "Ours-C", COL.c], ["j", xj, "Ours", COL.j]].forEach(function (s) {
+      [["j", xc, "Readout variant", COL.c], ["r", xj, "Ours", COL.j]].forEach(function (s) {
         var k = t[s[0]], v = pct(k, N), ci = wilson(k, N);
         var r = bar(f, s[1], bw, v, s[3]);
         whisker(f, s[1] + bw / 2, ci[0], ci[1]);
@@ -202,7 +203,7 @@
       label(f, xs[i] + gw / 2, f.y0 + 22, t.label, { size: 14.5, fill: COL.sub });
       if (t.sub) label(f, xs[i] + gw / 2, f.y0 + 40, t.sub, { size: 12, fill: COL.muted });
     });
-    f.svg.setAttribute("aria-label", "Bar chart of success rate per task for the reported π0.5, Ours-C and Ours. The numbers are in the table below the chart.");
+    f.svg.setAttribute("aria-label", "Bar chart of success rate per task for the reported π0.5, the earlier readout variant and Ours. The numbers are in the table below the chart.");
     box.appendChild(f.svg);
   }
 
@@ -216,7 +217,7 @@
       var rr = bar(f, xr, bw, s.ref, "#ffffff", COL.ref);
       hit(rr, "π0.5, reported · " + s.label + ": " + fmt(s.ref, 2) + " % (benchmark paper, not run by us)");
       label(f, xr + bw / 2, f.y0 - 6, fmt(s.ref, 0), { fill: COL.muted, size: 12.5 });
-      [["c", xc, "Ours-C", COL.c], ["j", xj, "Ours", COL.j]].forEach(function (q) {
+      [["j", xc, "Readout variant", COL.c], ["r", xj, "Ours", COL.j]].forEach(function (q) {
         var v = s[q[0]];
         var r = bar(f, q[1], bw, v, q[3]);
         hit(r, q[2] + " · " + s.label + ": " + fmt(v, 2) + " % (mean of the task rates)");
@@ -225,7 +226,7 @@
       label(f, m.l + 8 + i * gw + gw / 2, f.y0 + 22, s.label, { size: 14.5, fill: COL.sub });
       label(f, m.l + 8 + i * gw + gw / 2, f.y0 + 40, s.sub, { size: 12, fill: COL.muted });
     });
-    f.svg.setAttribute("aria-label", "Bar chart of suite averages for the reported π0.5, Ours-C and Ours.");
+    f.svg.setAttribute("aria-label", "Bar chart of suite averages for the reported π0.5, the earlier readout variant and Ours.");
     box.appendChild(f.svg);
   }
 
@@ -307,14 +308,14 @@
       var tr = document.createElement("tr");
       var name = t.label + (t.sub ? " <small>" + t.sub + "</small>" : "");
       tr.innerHTML = "<th scope=\"row\">" + name.replace("&", "&amp;") + "</th><td class=\"sub\">" + t.suite + "</td><td>" +
-        fmt(t.ref) + "&nbsp;%" + "</td><td>" + cell(t.c) + "</td><td>" + cell(t.j) + "</td>";
+        fmt(t.ref) + "&nbsp;%" + "</td><td>" + cell(t.j) + "</td><td>" + cell(t.r) + "</td>";
       body.appendChild(tr);
     });
     SUITES.forEach(function (s) {
       var tr = document.createElement("tr");
       tr.innerHTML = "<th scope=\"row\">" + s.label + "</th><td class=\"sub\">" + s.sub + "</td><td>" + fmt(s.ref, 2) + "&nbsp;%</td><td>" +
-        fmt(s.c, 2) + "&nbsp;%" + "</td><td>" +
-        fmt(s.j, 2) + "&nbsp;%" + "</td>";
+        fmt(s.j, 2) + "&nbsp;%" + "</td><td>" +
+        fmt(s.r, 2) + "&nbsp;%" + "</td>";
       body.appendChild(tr);
     });
   }
@@ -343,8 +344,8 @@
     var v = document.createElement("video");
     v.muted = true; v.loop = true; v.controls = true; v.playsInline = true; v.preload = "metadata";
     v.setAttribute("playsinline", "");
-    v.poster = "static/images/posters/" + c.file + ".jpg";
-    v.src = "static/videos/rollouts/" + c.file + ".mp4";
+    v.poster = "static/images/posters/" + c.file + ".jpg?v=r4";
+    v.src = "static/videos/rollouts/" + c.file + ".mp4?v=r4";
     v.setAttribute("aria-label", (kind === "ok" ? "Success: " : "Failure: ") + c.note);
     var cap = document.createElement("figcaption");
     var b = document.createElement("span"); b.className = "badge " + kind;

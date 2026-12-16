@@ -1,0 +1,71 @@
+/* "Follow each dataset through the tokenizers" (#tokenizer-flow): markup from build/make_tokflow.py,
+   behaviour in static/js/tokflow.js. Colours follow style.css (Visual blue, Kinematic orange). */
+.tf-block { margin-top: 10px; }
+.tf-block .prose h3 { margin-top: 36px; }
+.tf-block .prose p { margin: 0 0 14px; }
+.tf-seg { display: none; margin-bottom: 12px; }
+.tf-scroll { border: 1px solid var(--line); border-radius: 14px; background: #fff; padding: 12px; overflow-x: auto; }
+svg.tf { width: 100%; height: auto; }
+.tf text { font-family: inherit; }
+.tf-lbl { paint-order: stroke; stroke-width: 5px; stroke-linejoin: round; }
+.tf-lbl.v { stroke: #edf3fa; }
+.tf-lbl.k { stroke: #fdf3ea; }
+.tf-hint-touch { display: none; }
+@media (hover: none) { .tf-hint-hover { display: none; } .tf-hint-touch { display: inline; } }
+.tf [data-only]:not(.dflt) { display: none; }
+
+/* parts of the tokenizers */
+.tf [data-on] { transition: opacity 0.35s ease; }
+.tf .is-off { opacity: 0.13; }
+.tf-box rect:first-child { fill: #fff; stroke-width: 1.6; transition: stroke-width 0.25s; }
+.tf-box.v rect:first-child { stroke: #7aa7d6; }
+.tf-box.k rect:first-child { stroke: #eba872; }
+.tf-box.is-on rect:first-child { stroke-width: 2.6; }
+.tf-box.v.is-on rect:first-child { stroke: var(--vis); filter: drop-shadow(0 0 5px rgba(43, 108, 176, 0.35)); }
+.tf-box.k.is-on rect:first-child { stroke: var(--kin); filter: drop-shadow(0 0 5px rgba(212, 105, 26, 0.35)); }
+.tf-flow { fill: none; stroke-width: 2.2; stroke-linecap: round; }
+.tf-flow.v { stroke: #8fb5de; }
+.tf-flow.k { stroke: #f0b07c; }
+.tf-ah.v { fill: #8fb5de; }
+.tf-ah.k { fill: #f0b07c; }
+.tf-flow.is-on { stroke-width: 2.8; stroke-dasharray: 8 6; animation: tf-dash 0.7s linear infinite; }
+.tf-flow.v.is-on { stroke: var(--vis); }
+.tf-flow.k.is-on { stroke: var(--kin); }
+.tf-ah.v.is-on { fill: var(--vis); }
+.tf-ah.k.is-on { fill: var(--kin); }
+@keyframes tf-dash { to { stroke-dashoffset: -14; } }
+
+/* dataset cards */
+.tf-card { cursor: pointer; outline: none; transition: opacity 0.3s ease; }
+.tf-card-bg { fill: #fff; stroke: #d5dbe2; stroke-width: 1.5; transition: stroke 0.2s, stroke-width 0.2s; }
+.tf-card:hover .tf-card-bg { stroke: #8a96a3; }
+.tf-card.is-active .tf-card-bg { stroke: var(--ink); stroke-width: 2.6; }
+.tf-card.is-idle { opacity: 0.5; }
+.tf-card.is-idle:hover { opacity: 0.8; }
+.tf-card:focus-visible .tf-card-bg { stroke: var(--vis); stroke-width: 3; }
+
+/* text under the figure */
+.tf-info { margin-top: 14px; }
+.tf-live .tf-info { display: grid; }
+.tf-live .tf-desc { grid-area: 1 / 1; }
+.tf-live .tf-desc.is-hidden { visibility: hidden; }
+.tf-desc + .tf-desc { margin-top: 14px; }
+.tf-live .tf-desc + .tf-desc { margin-top: 0; }
+.tf-desc-h { margin: 0 0 6px; font-size: 1rem; color: var(--sub); }
+.tf-desc-h b { color: var(--ink); }
+.tf-desc-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 28px; }
+.tf-desc-cols p { margin: 0; font-size: 0.97rem; line-height: 1.5; color: var(--sub); }
+.tf-cap { margin: 14px 0 0; font-size: 0.93rem; line-height: 1.5; color: var(--sub); max-width: 900px; }
+.tf-cap b { color: var(--ink); }
+
+@media (max-width: 760px) {
+  .tf-seg { display: flex; width: 100%; }
+  .tf-seg button { flex: 1; padding-inline: 8px; }
+  .tf-scroll { padding: 8px; }
+  .tf-scroll svg.tf { min-width: 760px; }
+  .tf-desc-cols { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tf-flow.is-on { animation: none; stroke-dasharray: none; }
+  .tf [data-on], .tf-card { transition: none; }
+}

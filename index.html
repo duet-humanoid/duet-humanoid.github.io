@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="static/css/style.css?v=20261210c">
+<link rel="stylesheet" href="static/css/style.css?v=20261216b">
 <link rel="stylesheet" href="static/css/tokflow.css?v=20261216a">
 </head>
 <body>
@@ -36,7 +36,8 @@
   <nav class="links" aria-label="Paper resources">
     <span class="btn is-off" aria-disabled="true">Paper <small>soon</small></span>
     <span class="btn is-off" aria-disabled="true">Code <small>soon</small></span>
-    <a class="btn" href="#results">Results</a>
+    <a class="btn" href="#method">Method</a>
+    <a class="btn" href="#benchmarks">Results</a>
     <a class="btn" href="#limits">Limits</a>
     <a class="btn" href="#bibtex">BibTeX</a>
   </nav>
@@ -48,204 +49,44 @@
   </p>
 </header>
 
-<section class="wrap" aria-label="Closed-loop rollouts on seven GRAIL tasks">
-  <div class="tiles">
-    <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/grail_kick.jpg" src="static/videos/grail/kick.mp4" aria-label="Third-person replay of a rollout on GRAIL Kick"></video>
-      <figcaption><b>Kick</b><span>“Kick the ball into the goal.”</span></figcaption>
-    </figure>
-    <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/grail_crate_to_table.jpg" src="static/videos/grail/crate_to_table.mp4" aria-label="Third-person replay of a rollout on GRAIL Crate to table"></video>
-      <figcaption><b>Crate to table</b><span>“Pick up the box from the low crate, carry it to the table and set it down on the table while holding it with both hands.”</span></figcaption>
-    </figure>
-    <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/grail_under_table_retrieve.jpg" src="static/videos/grail/under_table_retrieve.mp4" aria-label="Third-person replay of a rollout on GRAIL Under table retrieve"></video>
-      <figcaption><b>Under table retrieve</b><span>“Retrieve the box from under the table and lift it with both hands.”</span></figcaption>
-    </figure>
-    <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/grail_pickup_ground.jpg" src="static/videos/grail/pickup_ground.mp4" aria-label="Third-person replay of a rollout on GRAIL Pickup ground"></video>
-      <figcaption><b>Pickup ground</b><span>“Pick up the alcohol from the ground.”</span></figcaption>
-    </figure>
-    <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/grail_pickup_table.jpg" src="static/videos/grail/pickup_table.mp4" aria-label="Third-person replay of a rollout on GRAIL Pickup table"></video>
-      <figcaption><b>Pickup table</b><span>“Pick up the alcohol from the table.”</span></figcaption>
-    </figure>
-    <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/grail_manip_ground.jpg" src="static/videos/grail/manip_ground.mp4" aria-label="Third-person replay of a rollout on GRAIL Manip ground"></video>
-      <figcaption><b>Manip ground</b><span>“Pick up the orange bucket from the ground with both hands.”</span></figcaption>
-    </figure>
-    <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/grail_manip_table.jpg" src="static/videos/grail/manip_table.mp4" aria-label="Third-person replay of a rollout on GRAIL Manip table"></video>
-      <figcaption><b>Manip table</b><span>“Lift the casserole dish from the table with both hands.”</span></figcaption>
-    </figure>
-    <div class="tile tile-note">
-      <p><b>GRAIL, 7 tasks.</b> Closed-loop rollouts on object placements not seen in training, from an earlier
-      variant (code readout after the VLM, code loss switched off in stage 2). Third-person replays of the recorded
-      episodes. Real time.</p>
-      <p>One scored success per task. Ours reaches 55.7&nbsp;% against 50.0&nbsp;% for our own π0.5
-      (<a href="#grail">comparison</a>).</p>
-    </div>
-  </div>
-  <p class="fine">
-    The policy sees the robot’s head and wrist cameras. The third-person view was rendered afterwards by replaying the
-    recorded robot and object states in the same scene; physics was not simulated again. The clips were picked among
-    the scored successes for a clear view, not by a fixed rule as in the HumanoidArena tiles below.
-  </p>
-
-  <div class="board-head">
-    <h3>Results, task by task <span>Ours and our own π0.5 on seven GRAIL tasks, objects at placements not used in training</span></h3>
-    <p>Success rate (%) <small>with successes: of 60 per task, 420 for the average</small></p>
+<section class="wrap" id="motivation">
+  <div class="prose">
+    <h2>Motivation</h2>
+    <p>
+      Training a whole-body humanoid vision-language-action (VLA) model has to combine sources that do not share the same
+      information. Egocentric human video shows scenes and body pose but has no robot actions. Retargeted motion capture
+      gives a human motion and its humanoid counterpart, without any image. Humanoid demonstrations have images and
+      whole-body actions, and there are few of them.
+    </p>
   </div>
   <div class="table-scroll">
-    <table class="board" id="table-grail7" aria-describedby="grail7-cap">
-      <thead><tr><th scope="col">Policy</th><th scope="col">Kick</th><th scope="col">Crate to table</th><th scope="col">Under table retrieve</th><th scope="col">Pickup ground</th><th scope="col">Pickup table</th><th scope="col">Manip ground</th><th scope="col">Manip table</th><th scope="col" class="agg">7-task avg</th></tr></thead>
+    <table class="board mot" aria-describedby="mot-cap">
+      <thead><tr><th scope="col">Training source</th><th scope="col">Egocentric images</th><th scope="col">Human motion</th><th scope="col">Humanoid motion</th><th scope="col">Amount</th><th scope="col">What it trains in DUET-VLA</th></tr></thead>
       <tbody>
-        <tr><th scope="row">π0.5, our own run</th><td>61.7 <small>37</small></td><td>18.3 <small>11</small></td><td class="best">33.3 <small>20</small></td><td>21.7 <small>13</small></td><td class="best">61.7 <small>37</small></td><td>83.3 <small>50</small></td><td>70.0 <small>42</small></td><td class="agg">50.0 <small>210</small></td></tr>
-        <tr class="ours"><th scope="row">Ours</th><td class="best">78.3 <small>47</small></td><td class="best">25.0 <small>15</small></td><td>31.7 <small>19</small></td><td class="best">33.3 <small>20</small></td><td>50.0 <small>30</small></td><td class="best">90.0 <small>54</small></td><td class="best">81.7 <small>49</small></td><td class="best agg">55.7 <small>234</small></td></tr>
+        <tr><th scope="row"><b>Human egocentric video</b><span>EgoStandard, Ego-Exo4D</span></th><td class="yes">✓</td><td class="yes">✓ <small>body pose</small></td><td class="no">—</td><td>≈&nbsp;47&nbsp;h</td><td>both codebooks (human side); the VLA’s code targets</td></tr>
+        <tr><th scope="row"><b>Human–G1 motion capture</b><span>BONES-SEED, retargeted to G1</span></th><td class="no">—</td><td class="yes">✓</td><td class="yes">✓ <small>the same motion</small></td><td>91&nbsp;h</td><td>the Kinematic codebook: the only link between its human and humanoid encoders</td></tr>
+        <tr><th scope="row"><b>Humanoid demonstrations</b><span>SIMPLE, HumanoidArena, GRAIL</span></th><td class="yes">✓</td><td class="no">—</td><td class="yes">✓ <small>whole-body actions</small></td><td>≈&nbsp;8&nbsp;h</td><td>both codebooks; the VLA’s code targets and its actions</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="chart-card">
-    <h3>GRAIL, seven tasks: unseen object placements</h3>
-    <div class="legend" aria-hidden="true">
-      <span><i class="sw sw-base"></i>π0.5, our own run</span>
-      <span><i class="sw sw-j"></i>Ours</span>
-      <span>number above each pair: Ours − π0.5, percentage points</span>
-    </div>
-    <div class="chart-scroll"><div id="chart-grail" class="chart-box"></div></div>
+  <p class="fine" id="mot-cap">Hours as seen by the tokenizers (the Visual one for video, the Kinematic one for motion capture,
+  where a third of BONES-SEED is used). Stage 1 of the VLA uses about 11&nbsp;h of the human video and only the
+  benchmark’s own demonstrations.</p>
+  <div class="prose">
+    <p>
+      DUET-VLA uses two discrete motion codebooks so that each source supervises what it can. The
+      <b class="t-vis">Visual Motion Codebook</b> summarises what changes in the egocentric view between two frames,
+      together with the motion chunk. The <b class="t-kin">Kinematic Motion Codebook</b> summarises how the whole body
+      moves from joints alone, with one encoder for the human and one for the humanoid, aligned on paired motion capture.
+      A π0.5 vision-language model first learns to predict both token sets through 8 query tokens inside the VLM, on
+      human and on robot rows (stage 1, codes only); a flow-matching action expert then learns whole-body action chunks
+      from robot rows (stage 2, actions only).
+    </p>
+    <p>
+      The predicted codes are not fed to the action expert. At test time only the π0.5 action path runs, so the method
+      adds nothing to inference.
+    </p>
   </div>
-  <p class="fine" id="grail7-cap">
-    <b>Ours</b> is the <a href="#method">recipe below</a>, the same on both benchmarks: the 8 code queries are tokens
-    inside the VLM, after the image and instruction tokens, read out by four linear heads (the action expert does not
-    attend to them, and they are left out at test time); stage 1 trains the codes only (40k steps, no action loss) and
-    stage 2 the actions only (80k steps, no code loss). The clips above come from an earlier variant (readout after the VLM,
-    code loss switched off in stage 2, 100k steps), the only GRAIL run whose third-person replays we rendered. π0.5 is
-    our own run on the same robot data. Same scenes, seeds and evaluation machine for both models, one training run
-    each. In the table the higher of the two values is bold; in the chart the whiskers are 95&nbsp;% Wilson intervals
-    over the evaluation trials.
-  </p>
-  <p class="fine">
-    Both models ran the same 420 trials, so we compare trial by trial: Ours is 5.7 points higher (exact McNemar test,
-    p&nbsp;=&nbsp;0.014; 0.044 when the three trials of each of the 140 object placements are grouped). These values
-    are not corrected for our choice: Ours is the best of seven two-stage variants evaluated on GRAIL (see
-    <a href="#grail">the variants</a>), and a Bonferroni correction over seven gives about 0.1.
-  </p>
-</section>
-
-<section class="wrap" aria-label="Closed-loop rollouts on the seven HumanoidArena tasks">
-  <div class="tiles">
-    <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/hero_football.jpg?v=3" src="static/videos/hero/football.mp4?v=3" aria-label="Third-person recording of a variant of Ours on Football"></video>
-      <figcaption><b>Football<sup>‡</sup></b><span>“Kick the football into the goal.”</span></figcaption>
-    </figure>
-    <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/hero_doubledesk.jpg?v=3" src="static/videos/hero/doubledesk.mp4?v=3" aria-label="Third-person recording of a variant of Ours on DoubleDesk"></video>
-      <figcaption><b>DoubleDesk</b><span>“Put the hammer from the right table into the basket on the left table.”</span></figcaption>
-    </figure>
-    <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/hero_ppbox.jpg?v=3" src="static/videos/hero/ppbox.mp4?v=3" aria-label="Third-person recording of a variant of Ours on P&amp;PBox"></video>
-      <figcaption><b>P&amp;PBox<sup>†</sup></b><span>“Move the box from the table onto the shelf.”</span></figcaption>
-    </figure>
-    <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/hero_opendoor.jpg?v=3" src="static/videos/hero/opendoor.mp4?v=3" aria-label="Third-person recording of a variant of Ours on OpenDoor"></video>
-      <figcaption><b>OpenDoor</b><span>“Open the door.”</span></figcaption>
-    </figure>
-    <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/hero_sitsofa.jpg?v=3" src="static/videos/hero/sitsofa.mp4?v=3" aria-label="Third-person recording of a variant of Ours on SitSofa"></video>
-      <figcaption><b>SitSofa</b><span>“Sit on the sofa.”</span></figcaption>
-    </figure>
-    <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/hero_boxing.jpg?v=3" src="static/videos/hero/boxing.mp4?v=3" aria-label="Third-person recording of a variant of Ours on Boxing"></video>
-      <figcaption><b>Boxing</b><span>“Strike the green markers on the punching bag.”</span></figcaption>
-    </figure>
-    <figure class="tile">
-      <video muted loop playsinline preload="none" poster="static/images/posters/hero_visnavi.jpg?v=3" src="static/videos/hero/visnavi.mp4?v=3" aria-label="Third-person recording of a variant of Ours on VisNavi"></video>
-      <figcaption><b>VisNavi</b><span>“Avoid obstacles and move to the yellow marked area.”</span></figcaption>
-    </figure>
-    <div class="tile tile-note">
-      <p><b>HumanoidArena, 7 tasks, one policy.</b> Closed-loop rollouts of the variant of Ours with the code loss
-      switched off in stage 2, filmed by an extra third-person camera that the policy does not see. <b>Real time.</b></p>
-      <p>One success per task, from separate runs made for these recordings, not from the evaluation episodes.</p>
-    </div>
-  </div>
-  <p class="fine">
-    <sup>†</sup> P&amp;PBox with the corrected instruction (see <a href="#ppbox">the instruction case</a>).
-    <sup>‡</sup> Football: our server sends the training sentence; the released server says “soccer ball”.
-    The clips come from an earlier variant (readout after the VLM, code losses off in stage 2, 100k steps), recorded
-    before Ours was fixed; the task browser <a href="#results">further down</a> shows episodes of Ours. The pictures
-    are cropped to 4:3.
-  </p>
-
-  <div class="board-head">
-    <h3>Results, task by task <span>Ours and our own π0.5 on the seven HumanoidArena tasks, base test</span></h3>
-    <p>Success rate (%) <small>with successes: of 60 per task, 420 for the average</small></p>
-  </div>
-  <div class="table-scroll">
-    <table class="board" id="table-arena7" aria-describedby="arena7-cap">
-      <thead><tr><th scope="col">Policy</th><th scope="col">Football<sup>‡</sup></th><th scope="col">DoubleDesk</th><th scope="col">P&amp;PBox<sup>†</sup></th><th scope="col">OpenDoor</th><th scope="col">SitSofa</th><th scope="col">Boxing</th><th scope="col">VisNavi</th><th scope="col" class="agg">7-task avg</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">π0.5, our own run</th><td class="best">63.3 <small>38</small></td><td>33.3 <small>20</small></td><td>65.0 <small>39</small></td><td>80.0 <small>48</small></td><td class="best">86.7 <small>52</small></td><td>71.7 <small>43</small></td><td>83.3 <small>50</small></td><td class="agg">69.0 <small>290</small></td></tr>
-        <tr class="ours"><th scope="row">Ours</th><td>61.7 <small>37</small></td><td class="best">35.0 <small>21</small></td><td class="best">73.3 <small>44</small></td><td class="best">90.0 <small>54</small></td><td>80.0 <small>48</small></td><td class="best">75.0 <small>45</small></td><td class="best">85.0 <small>51</small></td><td class="best agg">71.4 <small>300</small></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="chart-card">
-    <h3>HumanoidArena, seven tasks: base test</h3>
-    <div class="legend" aria-hidden="true">
-      <span><i class="sw sw-base"></i>π0.5, our own run</span>
-      <span><i class="sw sw-j"></i>Ours</span>
-      <span>number above each pair: Ours − π0.5, percentage points</span>
-    </div>
-    <div class="chart-scroll"><div id="chart-arena" class="chart-box"></div></div>
-  </div>
-  <p class="fine" id="arena7-cap">
-    Our own π0.5 is trained on the same 700 demonstrations for 120k steps (3.84&nbsp;M action-supervised samples,
-    against 2.56&nbsp;M for Ours, whose stage 1 has no action loss) and evaluated with the same evaluator and the same
-    420 episode seeds. Ours is 2.4 points higher, which is within noise (exact McNemar test on the paired episodes,
-    64 against 54 discordant episodes, p&nbsp;=&nbsp;0.41). <b>Ours</b> is the same recipe as on GRAIL (codes-only
-    stage 1, actions-only stage 2), fixed on GRAIL and then evaluated here once. One training run per model; the
-    whiskers are 95&nbsp;% Wilson intervals over the evaluation episodes. The benchmark paper reports 53.8&nbsp;% for its own π0.5 (Table S8),
-    15 points below our own run; see <a href="#results">the detailed results</a>.
-  </p>
-  <p class="fine">
-    <sup>†</sup> P&amp;PBox is run with the corrected instruction: the benchmark’s released alias table does not resolve
-    this task, so the policy would receive the environment id instead of a sentence; Ours then scored 0 of 60.
-    Which instruction the reported π0.5 received is not known to us. More in
-    <a href="#ppbox">the instruction case</a>.
-  </p>
-</section>
-
-<section class="wrap prose" id="summary">
-  <h2>Summary</h2>
-  <p>
-    Training a whole-body humanoid vision-language-action (VLA) model has to combine sources that do not share the same
-    information. Egocentric human video shows scenes and body pose but has no robot actions. Retargeted motion capture
-    gives a human motion and its humanoid counterpart, without any image. Humanoid demonstrations have images and
-    whole-body actions, and there are few of them.
-  </p>
-  <p>
-    DUET-VLA uses two discrete motion codebooks so that each source supervises what it can. The
-    <b class="t-vis">Visual Motion Codebook</b> summarises what changes in the egocentric view between two frames,
-    together with the motion chunk. The <b class="t-kin">Kinematic Motion Codebook</b> summarises how the whole body
-    moves from joints alone, with one encoder for the human and one for the humanoid, aligned on paired motion capture.
-    A π0.5 vision-language model first learns to predict both token sets through 8 query tokens inside the VLM, on
-    human and on robot rows (stage 1, codes only); a flow-matching action expert then learns whole-body action chunks
-    from robot rows (stage 2, actions only).
-  </p>
-  <p>
-    The predicted codes are not fed to the action expert. At test time only the π0.5 action path runs, so the method
-    adds nothing to inference.
-  </p>
-  <ul class="stats" aria-label="Headline measurements">
-    <li><b>43.1&nbsp;%</b><span>of slots get the same level-1 Kinematic code for a held-out human–humanoid motion pair; 0.87&nbsp;% for shuffled pairs</span></li>
-    <li><b>55.7&nbsp;%</b><span>closed-loop success of Ours on seven GRAIL tasks with unseen object placements, against 50.0&nbsp;% for our own π0.5 (420 trials each)</span></li>
-    <li><b>0</b><span>extra parameters or steps at test time; the code queries exist in training only</span></li>
-  </ul>
-  <p class="callout">
-    What these numbers do not show: a large or certain gain. Ours is above our own π0.5 by 5.7 points on GRAIL
-    (p&nbsp;=&nbsp;0.014, not corrected for picking the best of seven variants there) and by 2.4 points on
-    HumanoidArena (p&nbsp;=&nbsp;0.41, within noise); one training run per model. <a href="#limits">Limits are listed below.</a>
-  </p>
 </section>
 
 <section class="wrap" id="method">
@@ -515,6 +356,195 @@
   </div>
 </section>
 
+<section class="wrap" id="benchmarks">
+  <div class="prose">
+    <h2>Results</h2>
+    <p>
+      Closed-loop success of Ours and of our own π0.5 on two simulated whole-body benchmarks, seven tasks each.
+      Choose a benchmark to see its rollouts, the task-by-task table and the chart.
+    </p>
+  </div>
+  <ul class="stats" aria-label="Headline measurements">
+    <li><b>55.7&nbsp;%</b><span>closed-loop success of Ours on seven GRAIL tasks with unseen object placements, against 50.0&nbsp;% for our own π0.5 (420 trials each)</span></li>
+    <li><b>71.4&nbsp;%</b><span>closed-loop success of Ours on the seven HumanoidArena tasks, against 69.0&nbsp;% for our own π0.5 (420 episodes each)</span></li>
+    <li><b>0</b><span>extra parameters or steps at test time; the code queries exist in training only</span></li>
+  </ul>
+  <p class="callout">
+    What these numbers do not show: a large or certain gain. Ours is above our own π0.5 by 5.7 points on GRAIL
+    (p&nbsp;=&nbsp;0.014, not corrected for picking the best of seven variants there) and by 2.4 points on
+    HumanoidArena (p&nbsp;=&nbsp;0.41, within noise); one training run per model. <a href="#limits">Limits are listed below.</a>
+  </p>
+  <div class="tabs bench-tabs" role="tablist" aria-label="Benchmark" data-tabs>
+    <button type="button" role="tab" id="btab-grail" aria-controls="bench-grail" aria-selected="true">GRAIL <small>7 tasks</small></button>
+    <button type="button" role="tab" id="btab-arena" aria-controls="bench-arena" aria-selected="false">HumanoidArena <small>7 tasks</small></button>
+  </div>
+  <div class="bench-panel" id="bench-grail" role="tabpanel" aria-labelledby="btab-grail">
+    <div class="tiles">
+      <figure class="tile">
+        <video muted loop playsinline preload="none" poster="static/images/posters/grail_kick.jpg" src="static/videos/grail/kick.mp4" aria-label="Third-person replay of a rollout on GRAIL Kick"></video>
+        <figcaption><b>Kick</b><span>“Kick the ball into the goal.”</span></figcaption>
+      </figure>
+      <figure class="tile">
+        <video muted loop playsinline preload="none" poster="static/images/posters/grail_crate_to_table.jpg" src="static/videos/grail/crate_to_table.mp4" aria-label="Third-person replay of a rollout on GRAIL Crate to table"></video>
+        <figcaption><b>Crate to table</b><span>“Pick up the box from the low crate, carry it to the table and set it down on the table while holding it with both hands.”</span></figcaption>
+      </figure>
+      <figure class="tile">
+        <video muted loop playsinline preload="none" poster="static/images/posters/grail_under_table_retrieve.jpg" src="static/videos/grail/under_table_retrieve.mp4" aria-label="Third-person replay of a rollout on GRAIL Under table retrieve"></video>
+        <figcaption><b>Under table retrieve</b><span>“Retrieve the box from under the table and lift it with both hands.”</span></figcaption>
+      </figure>
+      <figure class="tile">
+        <video muted loop playsinline preload="none" poster="static/images/posters/grail_pickup_ground.jpg" src="static/videos/grail/pickup_ground.mp4" aria-label="Third-person replay of a rollout on GRAIL Pickup ground"></video>
+        <figcaption><b>Pickup ground</b><span>“Pick up the alcohol from the ground.”</span></figcaption>
+      </figure>
+      <figure class="tile">
+        <video muted loop playsinline preload="none" poster="static/images/posters/grail_pickup_table.jpg" src="static/videos/grail/pickup_table.mp4" aria-label="Third-person replay of a rollout on GRAIL Pickup table"></video>
+        <figcaption><b>Pickup table</b><span>“Pick up the alcohol from the table.”</span></figcaption>
+      </figure>
+      <figure class="tile">
+        <video muted loop playsinline preload="none" poster="static/images/posters/grail_manip_ground.jpg" src="static/videos/grail/manip_ground.mp4" aria-label="Third-person replay of a rollout on GRAIL Manip ground"></video>
+        <figcaption><b>Manip ground</b><span>“Pick up the orange bucket from the ground with both hands.”</span></figcaption>
+      </figure>
+      <figure class="tile">
+        <video muted loop playsinline preload="none" poster="static/images/posters/grail_manip_table.jpg" src="static/videos/grail/manip_table.mp4" aria-label="Third-person replay of a rollout on GRAIL Manip table"></video>
+        <figcaption><b>Manip table</b><span>“Lift the casserole dish from the table with both hands.”</span></figcaption>
+      </figure>
+      <div class="tile tile-note">
+        <p><b>GRAIL, 7 tasks.</b> Closed-loop rollouts on object placements not seen in training, from an earlier
+        variant (code readout after the VLM, code loss switched off in stage 2). Third-person replays of the recorded
+        episodes. Real time.</p>
+        <p>One scored success per task. Ours reaches 55.7&nbsp;% against 50.0&nbsp;% for our own π0.5
+        (<a href="#grail">comparison</a>).</p>
+      </div>
+    </div>
+    <p class="fine">
+      The policy sees the robot’s head and wrist cameras. The third-person view was rendered afterwards by replaying the
+      recorded robot and object states in the same scene; physics was not simulated again. The clips were picked among
+      the scored successes for a clear view, not by a fixed rule as in the HumanoidArena tiles.
+    </p>
+
+    <div class="board-head">
+      <h3>Results, task by task <span>Ours and our own π0.5 on seven GRAIL tasks, objects at placements not used in training</span></h3>
+      <p>Success rate (%) <small>with successes: of 60 per task, 420 for the average</small></p>
+    </div>
+    <div class="table-scroll">
+      <table class="board" id="table-grail7" aria-describedby="grail7-cap">
+        <thead><tr><th scope="col">Policy</th><th scope="col">Kick</th><th scope="col">Crate to table</th><th scope="col">Under table retrieve</th><th scope="col">Pickup ground</th><th scope="col">Pickup table</th><th scope="col">Manip ground</th><th scope="col">Manip table</th><th scope="col" class="agg">7-task avg</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">π0.5, our own run</th><td>61.7 <small>37</small></td><td>18.3 <small>11</small></td><td class="best">33.3 <small>20</small></td><td>21.7 <small>13</small></td><td class="best">61.7 <small>37</small></td><td>83.3 <small>50</small></td><td>70.0 <small>42</small></td><td class="agg">50.0 <small>210</small></td></tr>
+          <tr class="ours"><th scope="row">Ours</th><td class="best">78.3 <small>47</small></td><td class="best">25.0 <small>15</small></td><td>31.7 <small>19</small></td><td class="best">33.3 <small>20</small></td><td>50.0 <small>30</small></td><td class="best">90.0 <small>54</small></td><td class="best">81.7 <small>49</small></td><td class="best agg">55.7 <small>234</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="chart-card">
+      <h3>GRAIL, seven tasks: unseen object placements</h3>
+      <div class="legend" aria-hidden="true">
+        <span><i class="sw sw-base"></i>π0.5, our own run</span>
+        <span><i class="sw sw-j"></i>Ours</span>
+        <span>number above each pair: Ours − π0.5, percentage points</span>
+      </div>
+      <div class="chart-scroll"><div id="chart-grail" class="chart-box"></div></div>
+    </div>
+    <p class="fine" id="grail7-cap">
+      <b>Ours</b> is the <a href="#method">recipe in the Method section</a>, the same on both benchmarks: the 8 code queries are tokens
+      inside the VLM, after the image and instruction tokens, read out by four linear heads (the action expert does not
+      attend to them, and they are left out at test time); stage 1 trains the codes only (40k steps, no action loss) and
+      stage 2 the actions only (80k steps, no code loss). The clips above come from an earlier variant (readout after the VLM,
+      code loss switched off in stage 2, 100k steps), the only GRAIL run whose third-person replays we rendered. π0.5 is
+      our own run on the same robot data. Same scenes, seeds and evaluation machine for both models, one training run
+      each. In the table the higher of the two values is bold; in the chart the whiskers are 95&nbsp;% Wilson intervals
+      over the evaluation trials.
+    </p>
+    <p class="fine">
+      Both models ran the same 420 trials, so we compare trial by trial: Ours is 5.7 points higher (exact McNemar test,
+      p&nbsp;=&nbsp;0.014; 0.044 when the three trials of each of the 140 object placements are grouped). These values
+      are not corrected for our choice: Ours is the best of seven two-stage variants evaluated on GRAIL (see
+      <a href="#grail">the variants</a>), and a Bonferroni correction over seven gives about 0.1.
+    </p>
+  </div>
+  <div class="bench-panel" id="bench-arena" role="tabpanel" aria-labelledby="btab-arena">
+    <div class="tiles">
+      <figure class="tile">
+        <video muted loop playsinline preload="none" poster="static/images/posters/hero_football.jpg?v=3" src="static/videos/hero/football.mp4?v=3" aria-label="Third-person recording of a variant of Ours on Football"></video>
+        <figcaption><b>Football<sup>‡</sup></b><span>“Kick the football into the goal.”</span></figcaption>
+      </figure>
+      <figure class="tile">
+        <video muted loop playsinline preload="none" poster="static/images/posters/hero_doubledesk.jpg?v=3" src="static/videos/hero/doubledesk.mp4?v=3" aria-label="Third-person recording of a variant of Ours on DoubleDesk"></video>
+        <figcaption><b>DoubleDesk</b><span>“Put the hammer from the right table into the basket on the left table.”</span></figcaption>
+      </figure>
+      <figure class="tile">
+        <video muted loop playsinline preload="none" poster="static/images/posters/hero_ppbox.jpg?v=3" src="static/videos/hero/ppbox.mp4?v=3" aria-label="Third-person recording of a variant of Ours on P&amp;PBox"></video>
+        <figcaption><b>P&amp;PBox<sup>†</sup></b><span>“Move the box from the table onto the shelf.”</span></figcaption>
+      </figure>
+      <figure class="tile">
+        <video muted loop playsinline preload="none" poster="static/images/posters/hero_opendoor.jpg?v=3" src="static/videos/hero/opendoor.mp4?v=3" aria-label="Third-person recording of a variant of Ours on OpenDoor"></video>
+        <figcaption><b>OpenDoor</b><span>“Open the door.”</span></figcaption>
+      </figure>
+      <figure class="tile">
+        <video muted loop playsinline preload="none" poster="static/images/posters/hero_sitsofa.jpg?v=3" src="static/videos/hero/sitsofa.mp4?v=3" aria-label="Third-person recording of a variant of Ours on SitSofa"></video>
+        <figcaption><b>SitSofa</b><span>“Sit on the sofa.”</span></figcaption>
+      </figure>
+      <figure class="tile">
+        <video muted loop playsinline preload="none" poster="static/images/posters/hero_boxing.jpg?v=3" src="static/videos/hero/boxing.mp4?v=3" aria-label="Third-person recording of a variant of Ours on Boxing"></video>
+        <figcaption><b>Boxing</b><span>“Strike the green markers on the punching bag.”</span></figcaption>
+      </figure>
+      <figure class="tile">
+        <video muted loop playsinline preload="none" poster="static/images/posters/hero_visnavi.jpg?v=3" src="static/videos/hero/visnavi.mp4?v=3" aria-label="Third-person recording of a variant of Ours on VisNavi"></video>
+        <figcaption><b>VisNavi</b><span>“Avoid obstacles and move to the yellow marked area.”</span></figcaption>
+      </figure>
+      <div class="tile tile-note">
+        <p><b>HumanoidArena, 7 tasks, one policy.</b> Closed-loop rollouts of the variant of Ours with the code loss
+        switched off in stage 2, filmed by an extra third-person camera that the policy does not see. <b>Real time.</b></p>
+        <p>One success per task, from separate runs made for these recordings, not from the evaluation episodes.</p>
+      </div>
+    </div>
+    <p class="fine">
+      <sup>†</sup> P&amp;PBox with the corrected instruction (see <a href="#ppbox">the instruction case</a>).
+      <sup>‡</sup> Football: our server sends the training sentence; the released server says “soccer ball”.
+      The clips come from an earlier variant (readout after the VLM, code losses off in stage 2, 100k steps), recorded
+      before Ours was fixed; the task browser <a href="#results">further down</a> shows episodes of Ours. The pictures
+      are cropped to 4:3.
+    </p>
+
+    <div class="board-head">
+      <h3>Results, task by task <span>Ours and our own π0.5 on the seven HumanoidArena tasks, base test</span></h3>
+      <p>Success rate (%) <small>with successes: of 60 per task, 420 for the average</small></p>
+    </div>
+    <div class="table-scroll">
+      <table class="board" id="table-arena7" aria-describedby="arena7-cap">
+        <thead><tr><th scope="col">Policy</th><th scope="col">Football<sup>‡</sup></th><th scope="col">DoubleDesk</th><th scope="col">P&amp;PBox<sup>†</sup></th><th scope="col">OpenDoor</th><th scope="col">SitSofa</th><th scope="col">Boxing</th><th scope="col">VisNavi</th><th scope="col" class="agg">7-task avg</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">π0.5, our own run</th><td class="best">63.3 <small>38</small></td><td>33.3 <small>20</small></td><td>65.0 <small>39</small></td><td>80.0 <small>48</small></td><td class="best">86.7 <small>52</small></td><td>71.7 <small>43</small></td><td>83.3 <small>50</small></td><td class="agg">69.0 <small>290</small></td></tr>
+          <tr class="ours"><th scope="row">Ours</th><td>61.7 <small>37</small></td><td class="best">35.0 <small>21</small></td><td class="best">73.3 <small>44</small></td><td class="best">90.0 <small>54</small></td><td>80.0 <small>48</small></td><td class="best">75.0 <small>45</small></td><td class="best">85.0 <small>51</small></td><td class="best agg">71.4 <small>300</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="chart-card">
+      <h3>HumanoidArena, seven tasks: base test</h3>
+      <div class="legend" aria-hidden="true">
+        <span><i class="sw sw-base"></i>π0.5, our own run</span>
+        <span><i class="sw sw-j"></i>Ours</span>
+        <span>number above each pair: Ours − π0.5, percentage points</span>
+      </div>
+      <div class="chart-scroll"><div id="chart-arena" class="chart-box"></div></div>
+    </div>
+    <p class="fine" id="arena7-cap">
+      Our own π0.5 is trained on the same 700 demonstrations for 120k steps (3.84&nbsp;M action-supervised samples,
+      against 2.56&nbsp;M for Ours, whose stage 1 has no action loss) and evaluated with the same evaluator and the same
+      420 episode seeds. Ours is 2.4 points higher, which is within noise (exact McNemar test on the paired episodes,
+      64 against 54 discordant episodes, p&nbsp;=&nbsp;0.41). <b>Ours</b> is the same recipe as on GRAIL (codes-only
+      stage 1, actions-only stage 2), fixed on GRAIL and then evaluated here once. One training run per model; the
+      whiskers are 95&nbsp;% Wilson intervals over the evaluation episodes. The benchmark paper reports 53.8&nbsp;% for its own π0.5 (Table S8),
+      15 points below our own run; see <a href="#results">the detailed results</a>.
+    </p>
+    <p class="fine">
+      <sup>†</sup> P&amp;PBox is run with the corrected instruction: the benchmark’s released alias table does not resolve
+      this task, so the policy would receive the environment id instead of a sentence; Ours then scored 0 of 60.
+      Which instruction the reported π0.5 received is not known to us. More in
+      <a href="#ppbox">the instruction case</a>.
+    </p>
+  </div>
+</section>
+
 <section class="wrap" id="evidence">
   <div class="prose">
     <h2>Does pairing align human and humanoid motion?</h2>
@@ -756,5 +786,6 @@
 <script src="static/js/main.js?v=20261215a" defer></script>
 <script src="static/js/tsne.js?v=20261210f"></script>
 <script src="static/js/tokflow.js?v=20261216a"></script>
+<script src="static/js/tabs.js?v=20261216a"></script>
 </body>
 </html>

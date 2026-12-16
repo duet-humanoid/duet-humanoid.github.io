@@ -257,3 +257,24 @@ table.board tr.ours th { color: var(--ours-j); font-weight: 700; }
   .seg { display: flex; width: 100%; }
   .seg button { flex: 1; padding-inline: 8px; }
 }
+
+/* Motivation: what each training source contains */
+table.board.mot { min-width: 760px; }
+table.board.mot th, table.board.mot td { text-align: left; white-space: normal; vertical-align: top; line-height: 1.4; }
+table.board.mot tbody th b { display: block; color: var(--ink); font-weight: 700; }
+table.board.mot tbody th span { display: block; margin-top: 2px; font-size: 0.86rem; color: var(--muted); }
+table.board.mot td.yes { color: var(--ink); font-weight: 700; }
+table.board.mot td.yes small { margin-left: 2px; font-weight: 400; color: var(--sub); font-size: 0.86rem; }
+table.board.mot td.no { color: #b3bcc6; }
+table.board.mot td:last-child { color: var(--sub); }
+
+/* Results: one tab per benchmark (static/js/tabs.js) */
+.bench-tabs { margin: 30px 0 18px; }
+.bench-tabs button { font-size: 1.2rem; padding: 10px 18px; }
+.bench-tabs button small { margin-left: 6px; font-size: 0.85rem; font-weight: 400; color: var(--muted); }
+.bench-panel > .board-head:first-of-type { margin-top: 26px; }
+@media (max-width: 700px) {
+  .bench-tabs { flex-wrap: nowrap; }
+  .bench-tabs button { font-size: 1.05rem; padding: 8px 10px; }
+  .bench-tabs button small { display: none; }
+}

@@ -99,8 +99,8 @@
     </p>
   </div>
   <figure class="fig">
-    <a href="static/images/method_merged.png?v=20261218" target="_blank" rel="noopener">
-      <img src="static/images/method_merged.png?v=20261218" width="2400" height="1418" loading="lazy"
+    <a href="static/images/method_merged.png?v=20261218b" target="_blank" rel="noopener">
+      <img src="static/images/method_merged.png?v=20261218b" width="2400" height="1418" loading="lazy"
            alt="Overview diagram with five panels. Left: the data sources. Top: the Visual Motion Tokenizer. Middle left: stage 1, where human video and humanoid demonstrations enter the vision-language model, whose eight code-query tokens feed Visual and Kinematic heads used in training only; no action loss. Middle right: stage 2, where humanoid demonstrations alone train the action expert on action chunks. Bottom: the Kinematic Motion Tokenizer with a human and a humanoid encoder.">
     </a>
     <figcaption>
@@ -206,14 +206,12 @@
 <g class="tf-box v" data-on="h r"><rect x="936" y="88" width="114" height="60" rx="9"/><text x="993.0" y="114.0" font-size="16" font-weight="700" text-anchor="middle" fill="#1f2933">Vision</text><text x="993.0" y="133.0" font-size="16" font-weight="700" text-anchor="middle" fill="#1f2933">decoder</text></g>
 <g class="tf-box v" data-on="h r"><rect x="936" y="220" width="114" height="60" rx="9"/><text x="993.0" y="246.0" font-size="16" font-weight="700" text-anchor="middle" fill="#1f2933">Motion</text><text x="993.0" y="265.0" font-size="16" font-weight="700" text-anchor="middle" fill="#1f2933">decoder</text></g>
 <g class="tf-io" data-on="h r">
-<rect x="1066" y="104" width="14" height="14" rx="2.5" fill="#4a86c5"/>
-<rect x="1082" y="104" width="14" height="14" rx="2.5" fill="#7aa7d6"/>
-<rect x="1098" y="104" width="14" height="14" rx="2.5" fill="#a9c6e6"/>
-<rect x="1066" y="120" width="14" height="14" rx="2.5" fill="#7aa7d6"/>
-<rect x="1082" y="120" width="14" height="14" rx="2.5" fill="#a9c6e6"/>
-<rect x="1098" y="120" width="14" height="14" rx="2.5" fill="#cfe0f2"/>
-<text x="1120" y="116" font-size="14" font-weight="400" text-anchor="start" fill="#1f2933">features</text>
-<text x="1120" y="134" font-size="14" font-weight="400" text-anchor="start" fill="#1f2933">of <tspan font-style="italic">O</tspan><tspan dy="4" font-size="10.5" font-style="italic">t+k</tspan></text>
+<g data-only="h"><image href="static/images/tokflow/human_tk.jpg" x="1066" y="96" width="56" height="44" preserveAspectRatio="xMidYMid slice"/></g>
+<g data-only="r m x" class="dflt"><image href="static/images/tokflow/arena_tk.jpg" x="1066" y="96" width="56" height="44" preserveAspectRatio="xMidYMid slice"/></g>
+<path d="M1080.0,96V140M1094.0,96V140M1108.0,96V140M1066,110.7H1122M1066,125.3H1122" stroke="#fff" stroke-opacity="0.75" stroke-width="1.2" fill="none"/>
+<rect x="1066" y="96" width="56" height="44" rx="2" fill="none" stroke="#b9c2cc"/>
+<text x="1129" y="116" font-size="14" font-weight="400" text-anchor="start" fill="#1f2933">features</text>
+<text x="1129" y="134" font-size="14" font-weight="400" text-anchor="start" fill="#1f2933">of <tspan font-style="italic">O</tspan><tspan dy="4" font-size="10.5" font-style="italic">t+k</tspan></text>
 <text x="1066" y="160" font-size="13" font-weight="400" text-anchor="start" fill="#5b6776" font-style="italic">cosine loss</text>
 <rect x="1066" y="241" width="15" height="17" rx="3" fill="#2f8f5b"/>
 <rect x="1085" y="241" width="15" height="17" rx="3" fill="#93cdaa"/>

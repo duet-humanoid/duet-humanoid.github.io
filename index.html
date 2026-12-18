@@ -99,8 +99,8 @@
     </p>
   </div>
   <figure class="fig">
-    <a href="static/images/method_merged.png?v=20261218b" target="_blank" rel="noopener">
-      <img src="static/images/method_merged.png?v=20261218b" width="2400" height="1418" loading="lazy"
+    <a href="static/images/method_merged.png?v=20261218c" target="_blank" rel="noopener">
+      <img src="static/images/method_merged.png?v=20261218c" width="2400" height="1418" loading="lazy"
            alt="Overview diagram with five panels. Left: the data sources. Top: the Visual Motion Tokenizer. Middle left: stage 1, where human video and humanoid demonstrations enter the vision-language model, whose eight code-query tokens feed Visual and Kinematic heads used in training only; no action loss. Middle right: stage 2, where humanoid demonstrations alone train the action expert on action chunks. Bottom: the Kinematic Motion Tokenizer with a human and a humanoid encoder.">
     </a>
     <figcaption>
@@ -108,7 +108,8 @@
       mark which part trains on each dataset. (b) The Visual Motion Tokenizer predicts the features of the future frame
       from a frame pair and a motion chunk (frozen DINOv2 encoder). The fusion module gives every window three routes
       into the codebook (fused, vision only, motion only), each of which rebuilds both outputs; the VLA's Visual
-      targets come from the fused route. (e) The Kinematic Motion Tokenizer reads joints only
+      targets come from the fused route. Its vision decoder is also given the DINOv2 features of
+      O<sub>t</sub>, so the codes only have to carry what changes. (e) The Kinematic Motion Tokenizer reads joints only
       and has one encoder per embodiment. Both tokenizers are trained first and then frozen.
       (c) <b>Stage 1</b> (40k steps; batches of 32 rows: 25&nbsp;% EgoStandard, 25&nbsp;% Ego-Exo4D, 50&nbsp;% humanoid
       demonstrations) trains the codes only. Eight code-query tokens, placed after the image and instruction tokens
@@ -166,7 +167,7 @@
 <rect x="300" y="22" width="892" height="308" rx="16" fill="#edf3fa" stroke="#c4d9ef"/>
 <rect x="316" y="8" width="236" height="29" rx="14.5" fill="#fff" stroke="#2b6cb0" stroke-width="1.5"/>
 <text x="434" y="28" font-size="16.5" font-weight="700" text-anchor="middle" fill="#1e4f87">Visual Motion Tokenizer</text>
-<text x="1178" y="52" font-size="14" font-weight="400" text-anchor="end" fill="#5b6776" font-style="italic">what changes in the egocentric view</text>
+<text x="1178" y="318" font-size="14" font-weight="400" text-anchor="end" fill="#5b6776" font-style="italic">what changes in the egocentric view</text>
 <path class="tf-flow v" d="M446,118 C462.0,118 462.0,118 478,118" data-on="h r"/><polygon class="tf-ah v" points="470,113 478,118 470,123" data-on="h r"/>
 <path class="tf-flow v" d="M446,241 C462.0,241 462.0,250 478,250" data-on="h r"/><polygon class="tf-ah v" points="470,245 478,250 470,255" data-on="h r"/>
 <path class="tf-flow v" d="M598,128 C616.0,128 610.0,176 628,176" data-on="h r"/><polygon class="tf-ah v" points="620,171 628,176 620,181" data-on="h r"/>
@@ -178,6 +179,8 @@
 <path class="tf-flow v" d="M894,218 C915.0,218 915.0,250 936,250" data-on="h r"/><polygon class="tf-ah v" points="928,245 936,250 928,255" data-on="h r"/>
 <path class="tf-flow v" d="M1050,118 C1060.0,118 1054.0,118 1064,118" data-on="h r"/><polygon class="tf-ah v" points="1056,113 1064,118 1056,123" data-on="h r"/>
 <path class="tf-flow v" d="M1050,250 C1060.0,250 1054.0,248 1064,248" data-on="h r"/><polygon class="tf-ah v" points="1056,243 1064,248 1056,253" data-on="h r"/>
+<path class="tf-flow v" d="M538,88 V62 Q538,54 546,54 H985 Q993,54 993,62 V80" data-on="h r"/><polygon class="tf-ah v" points="988,80 993,88 998,80" data-on="h r"/>
+<text x="815" y="45" font-size="13" font-weight="400" text-anchor="middle" fill="#5b6776" font-style="italic" class="tf-lbl v" data-on="h r">features of <tspan font-style="italic">O</tspan><tspan dy="4" font-size="9.8" font-style="italic">t</tspan><tspan dy="-4"> (condition)</tspan></text>
 <text x="682" y="113" font-size="13" font-weight="400" text-anchor="middle" fill="#5b6776" font-style="italic" class="tf-lbl v" data-on="h r">vision only</text>
 <text x="682" y="264" font-size="13" font-weight="400" text-anchor="middle" fill="#5b6776" font-style="italic" class="tf-lbl v" data-on="h r">motion only</text>
 <g class="tf-io" data-on="h r">
@@ -274,8 +277,9 @@
         <p class="tf-desc-h"><b>Human data</b> · EgoStandard, Ego-Exo4D · egocentric video with body pose, no robot actions</p>
         <div class="tf-desc-cols">
           <p><b class="t-vis">Visual.</b> Two frames and the body keypoints between them. Each window takes three routes
-          into one codebook (fused, vision only, motion only). Every route has to rebuild both the DINOv2 features of the
-          later frame and the motion, and the two single routes are pulled toward the fused one.</p>
+          into one codebook (fused, vision only, motion only). Every route has to rebuild both the motion and the DINOv2
+          features of the later frame; the vision decoder is given those of the first frame, so the codes carry what
+          changes. The two single routes are pulled toward the fused one.</p>
           <p><b class="t-kin">Kinematic.</b> Body pose alone, through the human encoder. It rebuilds human pose only;
           on its own, human data does not tie the human codes to the humanoid.</p>
         </div>

@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="static/css/style.css?v=20261216b">
-<link rel="stylesheet" href="static/css/tokflow.css?v=20261216a">
+<link rel="stylesheet" href="static/css/tokflow.css?v=20261218a">
 </head>
 <body>
 
@@ -99,14 +99,16 @@
     </p>
   </div>
   <figure class="fig">
-    <a href="static/images/method_merged.png?v=20261215" target="_blank" rel="noopener">
-      <img src="static/images/method_merged.png?v=20261215" width="2400" height="1418" loading="lazy"
+    <a href="static/images/method_merged.png?v=20261218" target="_blank" rel="noopener">
+      <img src="static/images/method_merged.png?v=20261218" width="2400" height="1418" loading="lazy"
            alt="Overview diagram with five panels. Left: the data sources. Top: the Visual Motion Tokenizer. Middle left: stage 1, where human video and humanoid demonstrations enter the vision-language model, whose eight code-query tokens feed Visual and Kinematic heads used in training only; no action loss. Middle right: stage 2, where humanoid demonstrations alone train the action expert on action chunks. Bottom: the Kinematic Motion Tokenizer with a human and a humanoid encoder.">
     </a>
     <figcaption>
       <b>Overview.</b> (a) Human egocentric video, humanoid demonstrations and human–G1 motion-capture pairs; the dots
       mark which part trains on each dataset. (b) The Visual Motion Tokenizer predicts the features of the future frame
-      from a frame pair and a motion chunk (frozen DINOv2 encoder). (e) The Kinematic Motion Tokenizer reads joints only
+      from a frame pair and a motion chunk (frozen DINOv2 encoder). The fusion module gives every window three routes
+      into the codebook (fused, vision only, motion only), each of which rebuilds both outputs; the VLA's Visual
+      targets come from the fused route. (e) The Kinematic Motion Tokenizer reads joints only
       and has one encoder per embodiment. Both tokenizers are trained first and then frozen.
       (c) <b>Stage 1</b> (40k steps; batches of 32 rows: 25&nbsp;% EgoStandard, 25&nbsp;% Ego-Exo4D, 50&nbsp;% humanoid
       demonstrations) trains the codes only. Eight code-query tokens, placed after the image and instruction tokens
@@ -169,15 +171,15 @@
 <path class="tf-flow v" d="M446,241 C462.0,241 462.0,250 478,250" data-on="h r"/><polygon class="tf-ah v" points="470,245 478,250 470,255" data-on="h r"/>
 <path class="tf-flow v" d="M598,128 C616.0,128 610.0,176 628,176" data-on="h r"/><polygon class="tf-ah v" points="620,171 628,176 620,181" data-on="h r"/>
 <path class="tf-flow v" d="M598,240 C616.0,240 610.0,192 628,192" data-on="h r"/><polygon class="tf-ah v" points="620,187 628,192 620,197" data-on="h r"/>
-<path class="tf-flow v" d="M598,108 C667.0,108 667.0,150 736,150" data-on="h r"/><polygon class="tf-ah v" points="728,145 736,150 728,155" data-on="h r"/>
-<path class="tf-flow v" d="M708,184 C722.0,184 722.0,184 736,184" data-on="h r"/><polygon class="tf-ah v" points="728,179 736,184 728,189" data-on="h r"/>
-<path class="tf-flow v" d="M598,260 C667.0,260 667.0,218 736,218" data-on="h r"/><polygon class="tf-ah v" points="728,213 736,218 728,223" data-on="h r"/>
+<path class="tf-flow v" d="M668,160 Q668,126 702,126 H736" data-on="h r"/><polygon class="tf-ah v" points="728,121 736,126 728,131" data-on="h r"/>
+<path class="tf-flow v" d="M668,208 Q668,242 702,242 H736" data-on="h r"/><polygon class="tf-ah v" points="728,237 736,242 728,247" data-on="h r"/>
+<path class="tf-flow v main" d="M708,184 C722.0,184 722.0,184 736,184" data-on="h r"/><polygon class="tf-ah v main" points="728,179 736,184 728,189" data-on="h r"/>
 <path class="tf-flow v" d="M894,150 C915.0,150 915.0,118 936,118" data-on="h r"/><polygon class="tf-ah v" points="928,113 936,118 928,123" data-on="h r"/>
 <path class="tf-flow v" d="M894,218 C915.0,218 915.0,250 936,250" data-on="h r"/><polygon class="tf-ah v" points="928,245 936,250 928,255" data-on="h r"/>
 <path class="tf-flow v" d="M1050,118 C1060.0,118 1054.0,118 1064,118" data-on="h r"/><polygon class="tf-ah v" points="1056,113 1064,118 1056,123" data-on="h r"/>
 <path class="tf-flow v" d="M1050,250 C1060.0,250 1054.0,248 1064,248" data-on="h r"/><polygon class="tf-ah v" points="1056,243 1064,248 1056,253" data-on="h r"/>
-<text x="652" y="101" font-size="13" font-weight="400" text-anchor="middle" fill="#5b6776" font-style="italic" class="tf-lbl v" data-on="h r">vision only</text>
-<text x="652" y="277" font-size="13" font-weight="400" text-anchor="middle" fill="#5b6776" font-style="italic" class="tf-lbl v" data-on="h r">motion only</text>
+<text x="682" y="113" font-size="13" font-weight="400" text-anchor="middle" fill="#5b6776" font-style="italic" class="tf-lbl v" data-on="h r">vision only</text>
+<text x="682" y="264" font-size="13" font-weight="400" text-anchor="middle" fill="#5b6776" font-style="italic" class="tf-lbl v" data-on="h r">motion only</text>
 <g class="tf-io" data-on="h r">
 <text x="352" y="86" font-size="16" font-weight="400" text-anchor="middle" fill="#1f2933"><tspan font-style="italic">O</tspan><tspan dy="4" font-size="11.2" font-style="italic">t</tspan></text>
 <text x="416" y="86" font-size="16" font-weight="400" text-anchor="middle" fill="#1f2933"><tspan font-style="italic">O</tspan><tspan dy="4" font-size="11.2" font-style="italic">t+k</tspan></text>
@@ -222,7 +224,6 @@
 </g>
 <text x="1112" y="190" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1e4f87" data-only="h r">each route rebuilds both</text>
 <text x="1112" y="208" font-size="13" font-weight="400" text-anchor="middle" fill="#1e4f87" data-only="h r">(cross-reconstruction)</text>
-<text x="815" y="321" font-size="13" font-weight="400" text-anchor="middle" fill="#1e4f87" font-style="italic" data-only="h r">single routes pulled toward the fused one</text>
 <g data-only="m"><rect x="560" y="154" width="512" height="56" rx="12" fill="#fff" stroke="#b9c2cc"/><text x="816" y="189" font-size="16.5" font-weight="700" text-anchor="middle" fill="#4a5562">Not used by mocap data: it has no egocentric video</text></g>
 <rect x="300" y="360" width="892" height="338" rx="16" fill="#fdf3ea" stroke="#f2d5b8"/>
 <rect x="316" y="346" width="268" height="29" rx="14.5" fill="#fff" stroke="#d4691a" stroke-width="1.5"/>

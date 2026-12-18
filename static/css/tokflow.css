@@ -31,6 +31,8 @@ svg.tf { width: 100%; height: auto; }
 .tf-flow.is-on { stroke-width: 2.8; stroke-dasharray: 8 6; animation: tf-dash 0.7s linear infinite; }
 .tf-flow.v.is-on { stroke: var(--vis); }
 .tf-flow.k.is-on { stroke: var(--kin); }
+.tf-flow.main { stroke-width: 3.4; }
+.tf-flow.main.is-on { stroke-width: 4.2; }
 .tf-ah.v.is-on { fill: var(--vis); }
 .tf-ah.k.is-on { fill: var(--kin); }
 @keyframes tf-dash { to { stroke-dashoffset: -14; } }
